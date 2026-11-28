@@ -1,10 +1,12 @@
 # Regex
 
-A regular expression (regex) describes the *shape* of a piece of text instead of its exact characters: "four digits, a hyphen, two digits", or "the word `nonce-` when no quote comes before it". Python's <a href="https://docs.python.org/3/library/re.html" target="_blank">`re`</a> module then answers whether a text has that shape, where, and which parts of it are worth keeping.
+A [regular expression (regex)](https://docs.python.org/3/howto/regex.html) describes a pattern of text rather than its exact characters: for example, "four digits, a hyphen, two digits", or "the token `nonce-` when it appears inside single quotes". Python's [`re`](https://docs.python.org/3/library/re.html) module uses these patterns to find matching text, check whether a match exists, and extract the parts that matter.
 
-`humble` needs them because almost everything it reads is text it does not control: header values sent by any server, the HTML of the response, the values typed by the user and its own analysis when it is converted to another format. Several checks ask questions that a plain comparison cannot answer, such as "is this hash wrapped in quotes?" or "which comma separates two cookies and which one belongs to a date?".
+``humble` needs regex because it processes text from sources it does not fully control: HTTP header values sent by remote servers, the HTML of their responses, values supplied by users, and its own analysis when that analysis is converted into different output formats. Some checks require more than a simple comparison. They need to identify patterns, extract specific values or distinguish between similar-looking pieces of text. For example, "is this CSP hash properly quoted?" or "which comma separates two cookies, and which one belongs to an `Expires` date?".
 
-The patterns shared by the checks and the exports live in a single tuple of `humble.py`, `RE_PATTERN`, and the code refers to them by position (e.g. `RE_PATTERN[17]`). This page explains each position: the function that needs it, what it does, the values it looks for and why `humble` needs that search.
+The regular expressions shared by Humble's checks and exports are stored in a single tuple in `humble.py`, named `RE_PATTERN`. The code accesses each pattern by its position in that tuple (e.g. `RE_PATTERN[17]`). This page documents every position: where the pattern is used, what it matches, which values it looks for and why Humble needs it.
+
+**Note:** The numeric positions used to reference patterns in `RE_PATTERN` are internal implementation details. They are documented here to help users understand Humble's source code and the purpose of each regular expression.
 <br/>
 <br/>
 Reading aid for the symbols used below:
