@@ -4,9 +4,9 @@ A [regular expression (regex)](https://docs.python.org/3/howto/regex.html) descr
 
 `humble` needs regex because it processes text from sources it does not fully control: HTTP header values sent by remote servers, the HTML of their responses, values supplied by users, and its own analysis when that analysis is converted into different output formats. Some checks require more than a simple comparison. They need to identify patterns, extract specific values or distinguish between similar-looking pieces of text. For example, "is this CSP hash properly quoted?" or "which comma separates two cookies, and which one belongs to an `Expires` date?".
 
-The regular expressions shared by humble's checks and exports are stored in a single tuple in `humble.py`, named `RE_PATTERN`. The code accesses each pattern by its position in that tuple (e.g. `RE_PATTERN[17]`). This page documents every position: where the pattern is used, what it matches, which values it looks for and why humble needs it.
+The regular expressions shared by `humble`'s checks and exports are stored in a single tuple in `humble.py`, named `RE_PATTERN`. The code accesses each pattern by its position in that tuple (e.g. `RE_PATTERN[17]`). This page documents every position: where the pattern is used, what it matches, which values it looks for and why `humble` needs it.
 
-**Note:** The numeric positions used to reference patterns in `RE_PATTERN` are internal implementation details. They are documented here to help users understand humble's source code and the purpose of each regular expression.
+**Note:** The numeric positions used to reference patterns in `RE_PATTERN` are internal implementation details. They are documented here to help users understand `humble`'s source code and the purpose of each regular expression.
 <br/>
 <br/>
 Reading aid for the symbols used below:
