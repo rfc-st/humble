@@ -2300,7 +2300,7 @@ examples:
 want to contribute?:
   How to                                      https://github.com/rfc-st/humble/blob/master/CONTRIBUTING.md
   Acknowledgements                            https://github.com/rfc-st/humble/#acknowledgements
-  References and unit tests                   https://humble.readthedocs.io
+  References, regex and unit tests            https://humble.readthedocs.io
 
 [fng_value]
 Value:
