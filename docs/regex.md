@@ -1,8 +1,6 @@
 # Regex
 
-A [regular expression (regex)](https://docs.python.org/3/howto/regex.html) describes a pattern of text rather than its exact characters: for example, "four digits, a hyphen, two digits", or "the token `nonce-` when it appears inside single quotes". Python's [`re`](https://docs.python.org/3/library/re.html) module uses these patterns to find matching text, check whether a match exists, and extract the parts that matter.
-
-`humble` needs regex because it processes text from sources it does not fully control: HTTP header values sent by remote servers, the HTML of their responses, values supplied by users, and its own analysis when that analysis is converted into different output formats. Some checks require more than a simple comparison. They need to identify patterns, extract specific values or distinguish between similar-looking pieces of text. For example, "is this CSP hash properly quoted?" or "which comma separates two cookies, and which one belongs to an `Expires` date?".
+`humble` needs to work with [regular expressions (regexes)](https://docs.python.org/3/howto/regex.html) using Python's [`re`](https://docs.python.org/3/library/re.html) module because it processes text from sources it does not fully control: HTTP header values sent by remote servers, the HTML of their responses, values supplied by users, and its own analysis when that analysis is converted into different output formats. Some checks require more than a simple comparison. They need to identify patterns, extract specific values or distinguish between similar-looking pieces of text. For example, "is this `Content-Security-Policy` hash properly quoted?" or "which comma separates one cookie from another, and which one belongs to an `Expires` date?".
 
 The regular expressions shared by `humble`'s checks and exports are stored in a single tuple in `humble.py`, named `RE_PATTERN`. The code accesses each pattern by its position in that tuple (e.g. `RE_PATTERN[17]`). This page documents every position: where the pattern is used, what it matches, which values it looks for and why `humble` needs it.
 
@@ -367,6 +365,6 @@ Reading aid for the symbols used below:
 <aside class="md-source-file">
 <span class="md-source-file__fact">
 Last updated on
-<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime"><em>November 28, 2026</em></span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime"><em>December 04, 2026</em></span>
 </span>
 </aside>
