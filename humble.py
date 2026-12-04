@@ -479,26 +479,29 @@ def print_l10n_file(args, l10n_file, *, slice_ln=False):
     sys.exit(0)
 
 
+def get_guides(args):
+    """Return the references of each security guideline, by its title."""
+    lang_idx = 1 if args.lang == "es" else 0
+    l10n_file = HUMBLE_FILES[L10N_IDXS["security_guides"][lang_idx]]
+    file_path = OS_PATH / HUMBLE_DIRS[1] / l10n_file
+    guides = file_path.read_text(encoding="utf8").split("\n\n[")[1:]
+    return dict(guide.rstrip().split("]\n", 1) for guide in guides)
+
+
 def print_guides_term(args, guide_term):
     """Print the security guidelines related to a term and exit.
 
     If no title includes the term (e.g. 'list'), the titles of all the
     guidelines are printed instead; related to `-g` option.
     """
-    lang_idx = 1 if args.lang == "es" else 0
-    l10n_file = HUMBLE_FILES[L10N_IDXS["security_guides"][lang_idx]]
-    file_path = OS_PATH / HUMBLE_DIRS[1] / l10n_file
-    guides = file_path.read_text(encoding="utf8").split("\n\n[")[1:]
-    related = [guide for guide in guides if guide_term.casefold() in
-               guide.partition("]")[0].casefold()]
-    if related:
-        for guide in related:
-            title, _, links = guide.rstrip().partition("\n")
-            print(f"\n {STYLE[0]}[{title}")
-            print("  " + links.replace("\n", "\n  "))
-    else:
+    guides = get_guides(args)
+    related = [title for title in guides if guide_term in title.casefold()]
+    if not related:
         print(f"\n{get_detail('[guides_list]', replace=True)}\n")
-        print("\n".join(f" {guide.partition(']')[0]}" for guide in guides))
+        print("\n".join(f" {title}" for title in guides))
+    for title in related:
+        print(f"\n {STYLE[0]}[{title}]")
+        print("  " + guides[title].replace("\n", "\n  "))
     sys.exit(0)
 
 
@@ -5022,7 +5025,8 @@ parser.add_argument("-f", nargs="?", const="", type=str,
                     dest="fingerprint_term", help="Print fingerprint \
 statistics; if 'FINGERPRINT_TERM' (E.g., 'Google') is omitted the top 20 \
 results will be printed")
-parser.add_argument("-g", nargs="?", const="", type=str, dest="guide_term",
+parser.add_argument("-g", nargs="?", const="", type=str.casefold,
+                    dest="guide_term",
                     help="Print guidelines for enabling security HTTP \
 response headers; add 'GUIDE_TERM' (E.g., 'Tomcat') or 'list' for all")
 parser.add_argument("-grd", dest="grades", action="store_true", help="Print \
