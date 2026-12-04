@@ -2153,6 +2153,9 @@ Your version   :
 [fng_top_2]
  headers of the source file.
 
+[guides_list]
+ References available; for example, '-g tomcat'
+
 [ua_available]
  Available User-Agents
 
@@ -2887,6 +2890,12 @@ Generator
 
 [test_security_guidelines]
  verify the security guidelines guide is displayed in Spanish.
+
+[test_security_guidelines_list]
+ verify the titles of the security guidelines are displayed for a term without results.
+
+[test_security_guidelines_term]
+ verify the security guidelines are displayed for a specific term.
 
 [test_server_error_response]
  verify an error message is displayed for HTTP 5xx status codes.

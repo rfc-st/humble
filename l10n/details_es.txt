@@ -2154,6 +2154,9 @@ Tu versión     :
 [fng_top_2]
  cabeceras del fichero fuente.
 
+[guides_list]
+ Referencias disponibles; ej. '-g tomcat'
+
 [ua_available]
  User-Agents disponibles
 
@@ -2865,6 +2868,12 @@ Generador
 
 [test_security_guidelines]
  verifica que la guía con directrices de seguridad se muestre correctamente.
+
+[test_security_guidelines_list]
+ verifica que se muestren los títulos de las directrices de seguridad para un término sin resultados.
+
+[test_security_guidelines_term]
+ verifica que las directrices de seguridad del término 'tomcat' se muestren correctamente.
 
 [test_server_error_response]
  verifica que se muestre mensaje de error ante códigos de estado HTTP 5xx.

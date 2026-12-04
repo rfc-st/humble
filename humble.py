@@ -479,6 +479,29 @@ def print_l10n_file(args, l10n_file, *, slice_ln=False):
     sys.exit(0)
 
 
+def print_guides_term(args, guide_term):
+    """Print the security guidelines related to a term and exit.
+
+    If no title includes the term (e.g. 'list'), the titles of all the
+    guidelines are printed instead; related to `-g` option.
+    """
+    lang_idx = 1 if args.lang == "es" else 0
+    l10n_file = HUMBLE_FILES[L10N_IDXS["security_guides"][lang_idx]]
+    file_path = OS_PATH / HUMBLE_DIRS[1] / l10n_file
+    guides = file_path.read_text(encoding="utf8").split("\n\n[")[1:]
+    related = [guide for guide in guides if guide_term.casefold() in
+               guide.partition("]")[0].casefold()]
+    if related:
+        for guide in related:
+            title, _, links = guide.rstrip().partition("\n")
+            print(f"\n {STYLE[0]}[{title}")
+            print("  " + links.replace("\n", "\n  "))
+    else:
+        print(f"\n{get_detail('[guides_list]', replace=True)}\n")
+        print("\n".join(f" {guide.partition(']')[0]}" for guide in guides))
+    sys.exit(0)
+
+
 def validate_testssl_uri(uri):
     """Check that the URI is well-formed before analyzing it.
 
@@ -4999,9 +5022,9 @@ parser.add_argument("-f", nargs="?", const="", type=str,
                     dest="fingerprint_term", help="Print fingerprint \
 statistics; if 'FINGERPRINT_TERM' (E.g., 'Google') is omitted the top 20 \
 results will be printed")
-parser.add_argument("-g", dest="guides", action="store_true", help="Print \
-guidelines for enabling security HTTP response headers on popular frameworks, \
-servers and services")
+parser.add_argument("-g", nargs="?", const="", type=str, dest="guide_term",
+                    help="Print guidelines for enabling security HTTP \
+response headers; add 'GUIDE_TERM' (E.g., 'Tomcat') or 'list' for all")
 parser.add_argument("-grd", dest="grades", action="store_true", help="Print \
 the checks to grade an analysis, along with advice for improvement")
 parser.add_argument("-H", dest="request_header", type=str, action="append\
@@ -5106,7 +5129,7 @@ if args.testssl_path is not None:
     if args.testssl_path[1:] not in ([], ["yes"]):
         print_error_detail("[args_testssl_yes]")
 
-if args.lang and not URL and not args.URL_A and not args.guides:
+if args.lang and not URL and not args.URL_A and args.guide_term is None:
     print_error_detail("[args_lang]")
 
 if args.output_file and args.output and URL:
@@ -5136,8 +5159,9 @@ elif headers_skipped:
     print_unsupported_headers(unsupported_headers) if unsupported_headers else\
         None
 
-if args.guides:
-    print_l10n_file(args, "security_guides", slice_ln=True)
+if args.guide_term is not None:
+    print_guides_term(args, args.guide_term) if args.guide_term else \
+        print_l10n_file(args, "security_guides", slice_ln=True)
 
 if args.testssl_path:
     testssl_command(args.testssl_path[0], URL,
