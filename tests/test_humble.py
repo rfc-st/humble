@@ -542,7 +542,7 @@ TEST_CFGS = {
         ["-u", TEST_URLS[2], "-if", PATHS["SECURE_SESSION_FORMAT"]],
         "Secure-Session-Registration (Incorrect Format)"),
     "test_security_guidelines": (["-g"], "headers-in-wordpress"),
-    "test_security_guidelines_list": (["-g", "list"], "a specific one"),
+    "test_security_guidelines_list": (["-g", "list"], "-g tomcat"),
     "test_security_guidelines_term": (["-g", "tomcat"],
                                       "HTTP_Header_Security_Filter"),
     "test_server_error_response": (["-u", f"{LOCAL_SERVER_URL}/status/502"],
