@@ -5023,7 +5023,7 @@ parser.add_argument("-of", dest="output_file", type=str, help="Exports \
 analysis to 'OUTPUT_FILE'; if omitted the default filename of the parameter \
 '-o' will be used")
 parser.add_argument("-op", dest="output_path", type=str, help="Exports \
-analysis to 'OUTPUT_PATH'; must be absolute. If omitted the PATH of \
+analysis to 'OUTPUT_PATH' (absolute or relative). If omitted the PATH of \
 'humble.py' will be used")
 parser.add_argument("-p", dest="proxy", type=str, help="Use a proxy for the \
 analysis. E.g., 'http://127.0.0.1:8080'. If no port is specified '8080' will \

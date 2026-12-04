@@ -40,9 +40,24 @@ https://www.adminbyaccident.com/security/how-to-harden-apache-http/
 https://geekflare.com/cybersecurity/apache-web-server-hardening-security/
 https://www.digitalocean.com/community/tutorials/recommended-steps-to-harden-apache-http-on-freebsd-12-0
 
+[Apache Tomcat]
+https://tomcat.apache.org/tomcat-11.0-doc/config/filter.html#HTTP_Header_Security_Filter
+
+[ASP.NET Core]
+https://asp.net-hacker.rocks/2025/07/23/web-api-headers.html
+
+[Caddy]
+https://caddyserver.com/docs/caddyfile/directives/header
+
 [Cloudflare]
 https://algustionesa.com/security-headers/
 https://developers.cloudflare.com/workers/examples/security-headers/
+
+[Django]
+https://cheatsheetseries.owasp.org/cheatsheets/Django_Security_Cheat_Sheet.html
+
+[Flask]
+https://flask.palletsprojects.com/en/stable/web-security/
 
 [Google Cloud]
 https://cloud.google.com/cdn/docs/web-security-best-practices
@@ -60,6 +75,13 @@ https://geekflare.com/cybersecurity/http-header-implementation/
 https://www.ryadel.com/en/iis-web-config-secure-http-response-headers-pass-securityheaders-io-scan/
 https://beaglesecurity.com/blog/article/hardening-server-security-by-implementing-security-headers.html
 
+[Netlify]
+https://docs.netlify.com/manage/routing/headers/
+https://docs.netlify.com/manage/security/content-security-policy/
+
+[Next.js]
+https://nextjs.org/docs/app/guides/content-security-policy
+
 [Nginx]
 https://www.acunetix.com/blog/web-security-zone/hardening-nginx/
 https://www.getpagespeed.com/server-setup/nginx-security-headers-the-right-way
@@ -69,15 +91,25 @@ https://blog.risingstack.com/node-js-security-checklist/
 https://blog.logrocket.com/using-helmet-node-js-secure-application/
 https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html
 
-[PHP]
+[PHP Frameworks]
 https://dcblog.dev/laravel-security-headers
 https://benjamincrozat.com/laravel-security-best-practices
 https://needlify.com/essential-symfony-security-best-practices-for-building-secure-web-applications/
+
+[Ruby on Rails]
+https://guides.rubyonrails.org/security.html#http-security-headers
 
 [Spring]
 https://www.baeldung.com/spring-security-csp
 https://docs.spring.io/spring-security/reference/servlet/exploits/headers.html
 https://docs.spring.io/spring-security/reference/features/exploits/headers.html
+
+[Traefik Proxy]
+https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/headers/#using-security-headers
+
+[Vercel]
+https://vercel.com/docs/cdn-security#security-headers
+https://vercel.com/docs/cdn-security/security-headers
 
 [WordPress]
 https://www.wpdownloadmanager.com/http-security-headers-on-wordpress/

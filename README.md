@@ -387,7 +387,7 @@ $ sudo apt install --only-upgrade humble
 usage: humble.py [-h] [-a] [-b] [-c] [-cicd [GRADE]] [-df] [-e [TESTSSL_PATH ...]] [-f [FINGERPRINT_TERM]] [-g] [-grd] [-H REQUEST_HEADER] [-if INPUT_FILE] [-l {es}] [-lic]
                  [-o {all,csv,html,json,md,pdf,txt,xlsx,xml}] [-of OUTPUT_FILE] [-op OUTPUT_PATH] [-p PROXY] [-r] [-s [SKIP_HEADERS ...]] [-u URL] [-ua USER_AGENT] [-v]
 
-'humble' (HTTP Headers Analyzer) | https://github.com/rfc-st/humble | v.2026-11-28
+'humble' (HTTP Headers Analyzer) | https://github.com/rfc-st/humble | v.2026-12-04
 
 options:
   -h, --help                                  show this help message and exit
@@ -406,7 +406,7 @@ options:
   -lic                                        Print the license for 'humble', along with permissions, limitations and conditions
   -o {all,csv,html,json,md,pdf,txt,xlsx,xml}  Export the analysis to the specified formats (separated by spaces); 'all' will export to all formats
   -of OUTPUT_FILE                             Exports analysis to 'OUTPUT_FILE'; if omitted the default filename of the parameter '-o' will be used
-  -op OUTPUT_PATH                             Exports analysis to 'OUTPUT_PATH'; must be absolute. If omitted the PATH of 'humble.py' will be used
+  -op OUTPUT_PATH                             Exports analysis to 'OUTPUT_PATH' (absolute or relative). If omitted the PATH of 'humble.py' will be used
   -p PROXY                                    Use a proxy for the analysis. E.g., 'http://127.0.0.1:8080'. If no port is specified '8080' will be used
   -r                                          Print HTTP response headers and a detailed analysis; '-b' parameter will take priority
   -s [SKIP_HEADERS ...]                       Skips 'deprecated/insecure' and 'missing' checks for the indicated 'SKIP_HEADERS' (separated by spaces)
@@ -633,7 +633,7 @@ Check <a href="https://github.com/rfc-st/humble/blob/master/additional/insecure.
 Any HTTP response header.
 
 ## Guidelines included to enable security HTTP headers
-* Amazon Web Services, Angular, Apache HTTP Server, Cloudflare, LiteSpeed Web Server, Microsoft Internet Information Services, Nginx, Node.js, Spring and  WordPress.
+* Amazon Web Services, Angular, Apache HTTP Server, Apache Tomcat, ASP.NET Core, Caddy, Cloudflare, Django, Flask, Google Cloud, LiteSpeed Web Server, Microsoft Azure, Microsoft Internet Information Services, Netlify, Next.js, Nginx, Node.js, PHP Frameworks, Ruby on Rails, Spring, Traefik Proxy, Vercel and WordPress.
 
 ## Further reading
 * Web browsers' experimental features, roadmaps, technology previews and trials:<br />
