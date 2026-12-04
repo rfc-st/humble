@@ -384,7 +384,7 @@ $ sudo apt install --only-upgrade humble
 (Linux)   $ python3 humble.py
 (macOS)   $ python3 humble.py
 
-usage: humble.py [-h] [-a] [-b] [-c] [-cicd [GRADE]] [-df] [-e [TESTSSL_PATH ...]] [-f [FINGERPRINT_TERM]] [-g] [-grd] [-H REQUEST_HEADER] [-if INPUT_FILE] [-l {es}] [-lic]
+usage: humble.py [-h] [-a] [-b] [-c] [-cicd [GRADE]] [-df] [-e [TESTSSL_PATH ...]] [-f [FINGERPRINT_TERM]] [-g [GUIDE_TERM]] [-grd] [-H REQUEST_HEADER] [-if INPUT_FILE] [-l {es}] [-lic]
                  [-o {all,csv,html,json,md,pdf,txt,xlsx,xml}] [-of OUTPUT_FILE] [-op OUTPUT_PATH] [-p PROXY] [-r] [-s [SKIP_HEADERS ...]] [-u URL] [-ua USER_AGENT] [-v]
 
 'humble' (HTTP Headers Analyzer) | https://github.com/rfc-st/humble | v.2026-12-04
@@ -398,7 +398,7 @@ options:
   -df                                         Do not follow redirects; if omitted the last redirection will be the one analyzed
   -e [TESTSSL_PATH ...]                       Print only TLS/SSL checks; requires the PATH of testssl (https://testssl.sh/); add 'yes' to skip the confirmation prompt
   -f [FINGERPRINT_TERM]                       Print fingerprint statistics; if 'FINGERPRINT_TERM' (E.g., 'Google') is omitted the top 20 results will be printed
-  -g                                          Print guidelines for enabling security HTTP response headers on popular frameworks, servers and services
+  -g [GUIDE_TERM]                             Print guidelines for enabling security HTTP response headers; add 'GUIDE_TERM' (E.g., 'Tomcat') or 'list' for all
   -grd                                        Print the checks to grade an analysis, along with advice for improvement
   -H REQUEST_HEADER                           Adds REQUEST_HEADER to the request; must be in double quotes and can be used multiple times, e.g. -H "Host: example.com"
   -if INPUT_FILE                              Analyzes 'INPUT_FILE': curl's '--dump-header' file or HTTP Archive (HAR) file
