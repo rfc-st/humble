@@ -44,7 +44,7 @@ Reading aid for the symbols used below:
 | [`RE_PATTERN[17]`](#re_pattern17) | Quoted hashes in `Content-Security-Policy` |
 | [`RE_PATTERN[18]`](#re_pattern18) | Unquoted hashes in `Content-Security-Policy` |
 | [`RE_PATTERN[19]`](#re_pattern19) | Directive name of each part of `Content-Security-Policy` |
-| [`RE_PATTERN[20]`](#re_pattern20) | Padding before a comma in response header values |
+| [`RE_PATTERN[20]`](#re_pattern20) | Repeated whitespace in response header values |
 | [`RE_PATTERN[21]`](#re_pattern21) | Totals of the analysis results (`-cicd`) |
 | [`RE_PATTERN[22]`](#re_pattern22) | Empty `<pre>` elements in the HTML export |
 | [`RE_PATTERN[23]`](#re_pattern23) | Unquoted nonces in `Content-Security-Policy` |
@@ -80,14 +80,14 @@ Reading aid for the symbols used below:
 ### RE_PATTERN[2]
 
 ```text
-\.\./|/\.\.|\\\.\.|\\\.\\|%2e%2e%2f|%252e%252e%252f|%c0%ae%c0%ae%c0%af|%uff0e%uff0e%u2215|%uff0e%uff0e%u2216
+(?i)\.\./|/\.\.|\.\.\\|\\\.\.|\\\.\\|%2e%2e%2f|%252e%252e%252f|%c0%ae%c0%ae%c0%af|%uff0e%uff0e%u2215|%uff0e%uff0e%u2216
 ```
 
 - **Needed by:** [`check_input_traversal`][humble.check_input_traversal] (`-of` and `-op` options).
-- **What it does:** looks for any of nine sequences used to climb out of a directory. The comparison is case-sensitive.
-- **Values it looks for:** `../`, `/..`, `\..` and `\.\`, plus encoded forms of `../`: URL-encoded (`%2e%2e%2f`), double URL-encoded (`%252e%252e%252f`), overlong UTF-8 (`%c0%ae%c0%ae%c0%af`) and Unicode-encoded (`%uff0e%uff0e%u2215`, `%uff0e%uff0e%u2216`).
+- **What it does:** looks for any of ten sequences used to climb out of a directory. `(?i)` makes the comparison ignore upper and lower case.
+- **Values it looks for:** `../`, `/..`, `..\`, `\..` and `\.\`, plus encoded forms of `../`: URL-encoded (`%2e%2e%2f`), double URL-encoded (`%252e%252e%252f`), overlong UTF-8 (`%c0%ae%c0%ae%c0%af`) and Unicode-encoded (`%uff0e%uff0e%u2215`, `%uff0e%uff0e%u2216`).
 - **Why `humble` needs it:** the file name and the path of an export are typed by the user; `humble` stops with an error instead of writing outside the intended directory.
-- **Matches:** `../reports`, `reports\..\etc`, `%2e%2e%2fetc`
+- **Matches:** `../reports`, `..\reports`, `reports\..\etc`, `%2e%2e%2fetc`, `%2E%2E%2Fetc`
 
 ### RE_PATTERN[3]
 
@@ -293,14 +293,14 @@ Reading aid for the symbols used below:
 ### RE_PATTERN[20]
 
 ```text
-\s{2,},
+\s{2,}
 ```
 
 - **Needed by:** [`strip_response_headers`][humble.strip_response_headers].
-- **What it does:** finds two or more whitespace characters followed by a comma; the whole match is replaced by one space.
-- **Values it looks for:** padding left before a comma in the value of any response header.
+- **What it does:** finds two or more consecutive whitespace characters; each run is replaced by one space.
+- **Values it looks for:** repeated spaces or tabs in the value of any response header, e.g. those left by a policy written across several lines.
 - **Why `humble` needs it:** header values are cleaned of extraneous whitespace once, before any check runs, so checks and exports work on the same clean value.
-- **Matches:** `max-age=31536000  , includeSubDomains`
+- **Matches:** `default-src 'self';   script-src 'self'`
 
 ### RE_PATTERN[21]
 

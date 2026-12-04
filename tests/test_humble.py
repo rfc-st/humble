@@ -616,11 +616,13 @@ HOSTILE_HEADERS = {
     "X-Powered-By": "PHP\x1b[2K\x1b[1A[OK] Nothing to report!\x1b[0m",
     "Server\x9b31m": "nginx",
     "Content-Type": "text/html; charset=utf-8",
+    "Permissions-Policy": "geolocation=()  , camera=()",
 }
 SANITIZED_HEADERS = {
     "X-Powered-By": "PHP\\x1b[2K\\x1b[1A[OK] Nothing to report!\\x1b[0m",
     "Server\\x9b31m": "nginx",
     "Content-Type": "text/html; charset=utf-8",
+    "Permissions-Policy": "geolocation=() , camera=()",
 }
 
 
