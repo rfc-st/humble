@@ -230,25 +230,25 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 .: (Linux) - Detailed analysis saved as JSON. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_google.com_20260613_184157_en.json">Example.</a><br />
 <p></p>
 <p align="center">
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_json_s.PNG" alt="(Linux) - Brief analysis saved as JSON">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_json_s.PNG" alt="(Linux) - Detailed analysis saved as JSON">
 </p>
 <br />
 .: (Linux) - Detailed analysis saved as XLSX. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_google.com_20260613_184337_en.xlsx">Example.</a><br />
 <p></p>
 <p align="center">
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_xlsx_s.PNG" alt="(Linux) - Brief analysis saved as XSLX">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_xlsx_s.PNG" alt="(Linux) - Detailed analysis saved as XLSX">
 </p>
 <br />
 .: (Linux) - Detailed analysis saved as XML. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_en.wikipedia.org_20261009_190901_en.xml">Example.</a><br />
 <p></p>
 <p align="center">
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_xml_s.PNG" alt="(Linux) - Brief analysis saved as XML">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_xml_s.PNG" alt="(Linux) - Detailed analysis saved as XML">
 </p>
 <br />
 .: (Linux) - Detailed analysis saved as Markdown. <a href="https://github.com/rfc-st/humble/blob/master/samples/humble_https_google.com_20261015_214202_en.md">Example.</a><br />
 <p></p>
 <p align="center">
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_md_s.PNG" alt="(Linux) - Brief analysis saved as Markdown">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_md_s.PNG" alt="(Linux) - Detailed analysis saved as Markdown">
 </p>
 <br />
 </details>
@@ -277,7 +277,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 .: (Linux) - All possible messages when checking for updates.<br />
 <p></p>
 <p align="center">
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_update.PNG" alt="(Windows) - Checking for updates">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_update.PNG" alt="(Linux) - All possible messages when checking for updates">
 </p>
 <br />
 
@@ -427,7 +427,7 @@ $ sudo apt install --only-upgrade humble
 usage: humble.py [-h] [-a] [-b] [-c] [-cicd [GRADE]] [-df] [-e [TESTSSL_PATH ...]] [-f [FINGERPRINT_TERM]] [-g [GUIDE_TERM]] [-grd] [-H REQUEST_HEADER] [-if INPUT_FILE] [-l {es}] [-lic]
                  [-o {all,csv,html,json,md,pdf,txt,xlsx,xml}] [-of OUTPUT_FILE] [-op OUTPUT_PATH] [-p PROXY] [-r] [-s [SKIP_HEADERS ...]] [-u URL] [-ua USER_AGENT] [-v]
 
-'humble' (HTTP Headers Analyzer) | https://github.com/rfc-st/humble | v.2026-12-04
+'humble' (HTTP Headers Analyzer) | https://github.com/rfc-st/humble | v.2026-12-06
 
 options:
   -h, --help                                  show this help message and exit
@@ -600,7 +600,7 @@ becomes a structured security debrief (tested on Claude Fable 5.1):
 
 *humble* has enabled the following workflows:
 
-- <a href="https://github.com/PyCQA/bandit-action" target="_blank">Bandit</a>, <a href="https://codeql.github.com/" target="_blank">CodeQl</a>, <a href="https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart-guide" target="_blank">Dependabot</a> and <a href="https://github.com/marketplace/actions/vulture-github-action" target="_blank">vulture.</a>
+- <a href="https://github.com/PyCQA/bandit-action" target="_blank">Bandit</a>, <a href="https://codeql.github.com/" target="_blank">CodeQL</a>, <a href="https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart-guide" target="_blank">Dependabot</a> and <a href="https://github.com/marketplace/actions/vulture-github-action" target="_blank">vulture.</a>
 
 It is also reviewed with the following extensions in Visual Studio Code:
 
