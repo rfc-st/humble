@@ -271,14 +271,22 @@
 # (Linux) https://git-scm.com/download/linux
 # (macOS) https://git-scm.com/download/mac
 
-# Set up a virtual environment (pending how to do it in Windows), download 'humble' and its dependencies
-# '/home/bluesman/humble_venv' is a example path for the virtual environment
+# Set up a virtual environment
+# Download 'humble' and its dependencies
+# (Linux) '/home/bluesman/humble_venv' is an example path for the virtual environment
 $ python3 -m venv /home/bluesman/humble_venv
 $ source /home/bluesman/humble_venv/bin/activate
 $ cd /home/bluesman/humble_venv/
 $ git clone https://github.com/rfc-st/humble.git
 $ cd humble
 $ pip3 install -r requirements.txt
+# (Windows, Command Prompt) 'C:\humble_venv' is an example path for the virtual environment
+$ py -m venv C:\humble_venv
+$ C:\humble_venv\Scripts\activate
+$ cd C:\humble_venv
+$ git clone https://github.com/rfc-st/humble.git
+$ cd humble
+$ pip install -r requirements.txt
 
 # Analyze! :). Linux and Windows examples
 $ python3 humble.py -u https://google.com
@@ -288,9 +296,13 @@ $ py humble.py -u https://google.com
 $ deactivate
 
 # Activate the virtual environment to analyze again with 'humble'
+# (Linux)
 $ cd /home/bluesman/humble_venv/
 $ source /home/bluesman/humble_venv/bin/activate
 $ cd humble
+# (Windows, Command Prompt)
+$ C:\humble_venv\Scripts\activate
+$ cd C:\humble_venv\humble
 
 # Updating 'humble' (weekly): activate the virtual environment and from 'humble' folder
 $ git pull
@@ -308,7 +320,7 @@ https://github.com/rfc-st/humble/releases
 ```bash
 # Install Docker and ensure it is running:
 # E.g. (Linux): https://www.kali.org/docs/containers/installing-docker-on-kali/
-# E.g. (macOs): https://docs.docker.com/desktop/setup/install/mac-install/
+# E.g. (macOS): https://docs.docker.com/desktop/setup/install/mac-install/
 # E.g. (Windows): https://docs.docker.com/desktop/setup/install/windows-install/
 
 # Clone the repository or download the latest release
@@ -340,21 +352,21 @@ Or if you'd prefer a faster way:
 ```bash
 $ docker run --rm ghcr.io/rfc-st/humble:dev -u https://google.com
 ```
-.: Analyze an URL and export results
+.: Analyze an URL and export results (saved in your current folder: '/out' is its name inside the container)
 
 ```bash
-# Linux / macOS / Git Bash
-$ docker run --rm -v $(pwd):/app ghcr.io/rfc-st/humble:dev -u https://google.com -o pdf
+# Linux / macOS
+$ docker run --rm -v $(pwd):/out ghcr.io/rfc-st/humble:dev -u https://google.com -o pdf -op /out
 ```
 
 ```bash
 # Windows (PowerShell)
-$ docker run --rm -v ${PWD}:/app ghcr.io/rfc-st/humble:dev -u https://google.com -o pdf
+$ docker run --rm -v ${PWD}:/out ghcr.io/rfc-st/humble:dev -u https://google.com -o pdf -op /out
 ```
 
 ```bash
 # Windows (Command Prompt)
-$ docker run --rm -v %cd%:/app ghcr.io/rfc-st/humble:dev -u https://google.com -o pdf
+$ docker run --rm -v %cd%:/out ghcr.io/rfc-st/humble:dev -u https://google.com -o pdf -op /out
 ```
 
 ## Installation & update (Kali Linux)
