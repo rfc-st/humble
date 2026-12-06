@@ -37,7 +37,7 @@ from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from contextlib import suppress
 from datetime import date, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from os import fsync
+from os import environ, fsync
 from pathlib import Path
 from platform import system
 from threading import Thread
@@ -52,14 +52,6 @@ import pytest
 from requests import Request
 from requests.adapters import HTTPAdapter
 from requests.exceptions import RequestException
-
-# To-Do: Enable code coverage in Windows
-WIN_COV_ERROR = (
-    "Code coverage is disabled on native Windows; try to run it through "
-    "Cygwin, MSYS2 or Windows Subsystem for Linux."
-)
-if system().lower() == "windows" and any("--cov" in arg for arg in sys.argv):
-    pytest.fail(WIN_COV_ERROR)
 
 ASSERT_STR = ["error", "Error"]
 EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
@@ -770,6 +762,7 @@ def run_test(args, expected_text, timeout=15):
             timeout=timeout,
             encoding="utf-8",
             errors="replace",
+            env={**environ, "PYTHONIOENCODING": "utf-8"},
             check=False,
         )
         output = result.stdout + result.stderr
@@ -796,15 +789,15 @@ def make_scenario_test(cfg_key):
     Each scenario becomes a real test named after its key, so pytest reports
     `test_humble.py::test_x` instead of `test_humble_scenarios[test_x]`.
     Scenarios with dedicated functions (`IGNORED_SCENARIOS`) are excluded to
-    avoid duplicate runs; testssl-related ones are skipped on Windows.
+    avoid duplicate runs; testssl-related ones are skipped on Windows: they
+    require a Unix environment.
     """
     def scenario_test():
         run_test(*TEST_CFGS[cfg_key])
     scenario_test.__name__ = cfg_key
     scenario_test.__doc__ = f"Execute the '{cfg_key}' scenario of TEST_CFGS."
-    if cfg_key.startswith("test_testssl"):
-        return TESTSSL_SKIP(scenario_test)
-    return scenario_test
+    return (TESTSSL_SKIP(scenario_test) if "testssl" in cfg_key
+            else scenario_test)
 
 
 for scenario_key in TEST_CFGS:
@@ -1914,7 +1907,7 @@ def cleanup_analysis_history():
         fsync(original_file.fileno())
 
 
-local_version = date.fromisoformat("2026-12-05")
+local_version = date.fromisoformat("2026-12-06")
 parser = ArgumentParser(
     formatter_class=lambda prog: RawDescriptionHelpFormatter(
         prog, max_help_position=34,
