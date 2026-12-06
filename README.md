@@ -137,6 +137,9 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble.PNG" alt="(Linux) - Detailed analysis in Spanish">
 </p>
 <br />
+<details>
+<summary><b>More analysis options</b> (7 screenshots)</summary>
+<br />
 .: (Linux) - Analysis of a raw response file. <a href="https://github.com/rfc-st/humble/raw/master/samples/github_input_file.txt">Example.</a><br />
 <br />
 
@@ -201,6 +204,11 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_guidelines.JPG" alt="(Windows) - Guidelines for enabling security HTTP response headers">
 </p>
 <br />
+</details>
+
+<details>
+<summary><b>Exports</b> (7 screenshots)</summary>
+<br />
 .: (Linux) - Brief analysis saved as CSV. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_facebook.com_20260613_183347_en.csv">Example.</a><br />
 <p></p>
 <p align="center">
@@ -243,6 +251,11 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_md_s.PNG" alt="(Linux) - Brief analysis saved as Markdown">
 </p>
 <br />
+</details>
+
+<details>
+<summary><b>History, statistics and updates</b> (4 screenshots)</summary>
+<br />
 .: (Linux) - Analysis history file: Date, URL, Enabled, Missing, Fingerprint, Deprecated/Insecure, Empty headers & Total warnings (the four previous totals).<br />
 <p></p>
 <p align="center">
@@ -268,6 +281,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 </p>
 <br />
 
+</details>
 
 ## Installation & update (Source code)
 
