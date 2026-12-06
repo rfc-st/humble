@@ -57,6 +57,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 
 ### Table of contents
 
+[Quick start](#quick-start)<br />
 [Features](#features)<br />
 [Screenshots](#screenshots)<br />
 [Installation & Update (Source code)](#installation--update-source-code)<br />
