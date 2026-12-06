@@ -66,13 +66,13 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 [Usage](#usage)<br />
 [Advanced Usage (Linux)](#advanced-usage-linux)<br />
 [Unit tests](#unit-tests)<br />
+[Global skip file](#global-humbleskip)<br />
 [Quality, style and security tools](#quality-style-and-security-tools)<br />
 [AI-assisted review](#ai-assisted-review)<br />
 [Checks: Missing Headers](#checks-missing-headers)<br />
 [Checks: Fingerprint Headers](#checks-fingerprint-headers)<br />
 [Checks: Deprecated Headers and Insecure Values](#checks-deprecated-headersprotocols-and-insecure-values)<br />
 [Checks: Empty Values](#checks-empty-values)<br />
-[Global skip file](#global-humbleskip)<br />
 [Guidelines included](#guidelines-included-to-enable-security-http-headers)<br />
 [Further Reading](#further-reading)<br />
 [Contribute](#contribute)<br />
