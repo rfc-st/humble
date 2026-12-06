@@ -60,7 +60,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 [Quick start](#quick-start)<br />
 [Features](#features)<br />
 [Commitment to quality](#commitment-to-quality)<br />
-[Screenshots](#screenshots)<br />s
+[Screenshots](#screenshots)<br />
 [Installation & Update (Source code)](#installation--update-source-code)<br />
 [Installation & Maintenance (Docker)](#installation--maintenance-docker)<br />
 [Installation & Update (Kali Linux)](#installation--update-kali-linux)<br />
