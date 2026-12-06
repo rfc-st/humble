@@ -59,7 +59,8 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 
 [Quick start](#quick-start)<br />
 [Features](#features)<br />
-[Screenshots](#screenshots)<br />
+[Commitment to quality](#commitment-to-quality)<br />
+[Screenshots](#screenshots)<br />s
 [Installation & Update (Source code)](#installation--update-source-code)<br />
 [Installation & Maintenance (Docker)](#installation--maintenance-docker)<br />
 [Installation & Update (Kali Linux)](#installation--update-kali-linux)<br />
@@ -106,6 +107,9 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 :heavy_check_mark: Can display [guidelines](#guidelines-included-to-enable-security-http-headers) for enabling security HTTP response headers on popular frameworks, servers, and services.<br />
 :heavy_check_mark: Can exclude HTTP response headers across all analyses via [humble.skip](#global-humbleskip) file.<br />
 :heavy_check_mark: [AI](#AI)-driven security triage and remediation guidance.<br />
+
+## Commitment to quality
+
 :heavy_check_mark: Includes over 200 [unit tests](#unit-tests) to help verify it works correctly in your environment; requires <a href="https://pypi.org/project/pytest/" target="_blank">pytest</a> and <a href="https://pypi.org/project/pytest-cov/">pytest-cov</a>.<br />
 :heavy_check_mark: Classes, functions and regular expressions documented at <a href="https://humble.readthedocs.io/en/latest/" target="_blank">Read the Docs</a>.<br />
 :heavy_check_mark: Code regularly audited with several quality, style and security [tools](#quality-style-and-security-tools).<br />
