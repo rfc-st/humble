@@ -42,6 +42,19 @@
 <br />
 <br />
 
+## Quick start
+
+```bash
+# Docker (nothing to install)
+$ docker run --rm ghcr.io/rfc-st/humble:dev -u https://google.com
+
+# Kali Linux
+$ sudo apt install humble
+$ humble -u https://google.com
+```
+
+From source code, or for more options: [Docker](#installation--maintenance-docker), [Kali Linux](#installation--update-kali-linux), [Source code](#installation--update-source-code) and [Usage](#usage).
+
 ### Table of contents
 
 [Features](#features)<br />
