@@ -3042,6 +3042,7 @@ def set_xlsx_content(final_filename, workbook):
     set_xlsx_format(fmts, col_wd, final_filename, worksheet)
     set_xlsx_width(col_wd, worksheet)
     worksheet.autofilter(0, 0, 0, 1)
+    worksheet.freeze_panes(1, 0)
 
 
 def set_xlsx_format(fmts, col_wd, final_filename, worksheet):
