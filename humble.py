@@ -77,7 +77,7 @@ Reference/Status/", "https://raw.githubusercontent.com/rfc-st/humble/master/\
 humble.py", "https://github.com/rfc-st/humble")
 DATE_FORMAT = "%Y/%m/%d - %H:%M:%S"
 current_time = datetime.now().astimezone().strftime(DATE_FORMAT)
-local_version = date.fromisoformat("2026-12-06")
+local_version = date.fromisoformat("2026-12-12")
 BANNER_VERSION = f"{URL_LIST[4]} | v.{local_version}"
 
 # Files, path resolution and system directories
@@ -857,17 +857,6 @@ def get_third_metrics(adj_url_ln):
                  for i in range(2, 7))
 
 
-def get_additional_metrics(adj_url_ln):
-    """Compute the total of analyses performed on a URL, by month and year.
-
-    Related to `-a` option.
-    """
-    avg_w = int(sum(int(line.split(" ; ")[-1]) for line in adj_url_ln) /
-                len(adj_url_ln))
-    year_a, avg_w_y, month_a = extract_date_metrics(adj_url_ln)
-    return (avg_w, year_a, avg_w_y, month_a)
-
-
 def extract_date_metrics(url_ln):
     """Extract totals, by month and year, from the analyses performed on a URL.
 
@@ -878,9 +867,9 @@ def extract_date_metrics(url_ln):
         year = int(line[:SLICE_INT[11]])
         year_cnt[year] += 1
         year_wng[year] += int(line.rsplit(" ; ", 1)[-1])
-    years_str = generate_date_groups(year_cnt, url_ln)
-    avg_wng_y = sum(year_wng.values()) // len(year_wng)
-    return years_str, avg_wng_y, year_wng
+    total_wng = sum(year_wng.values())
+    return (total_wng // len(url_ln), generate_date_groups(year_cnt, url_ln),
+            total_wng // len(year_wng))
 
 
 def generate_date_groups(year_cnt, url_ln):
@@ -994,7 +983,7 @@ def build_metrics(adj_url_ln, basic_m, detail_m):
     date ones, under localized headers; related to `-a` option.
     """
     total_a = len(adj_url_ln)
-    additional_m = get_additional_metrics(adj_url_ln)
+    additional_m = extract_date_metrics(adj_url_ln)
     analytics_w = get_analytics_length(SECTION_V[5:12])
     totals_m = {
         **basic_m,
@@ -1142,8 +1131,9 @@ def csp_analyze_content(csp_h, csp_dirs_vals, csp_dirs):
         print_details("[icsi_h]", "[icsi]", "d")
     if "=" in csp_h and all(elem not in csp_h for elem in t_csp_equal):
         print_details("[icsn_h]", "[icsn]", "d")
-    if csp_deprecated := csp_dirs.intersection(t_csp_dep):
-        csp_print_deprecated(csp_deprecated)
+    if csp_deprecated := sorted(csp_dirs.intersection(t_csp_dep)):
+        print_matched_details("[icsi_d]", "[icsi_d_s]", ", ".join(
+            f"'{value}'" for value in csp_deprecated), "[icsi_d_r]", 3)
     if "'strict-dynamic'" in csp_h:
         csp_check_ignored(csp_h)
     csp_check_missing(csp_dirs)
@@ -1217,18 +1207,13 @@ def csp_print_missing(csp_ref, csp_ref_brief, id_mode):
         print_details(csp_ref_brief, csp_ref, id_mode)
 
 
-def csp_broad_values(values):
-    """Return broad values in a `Content-Security-Policy` directive."""
-    return set(values).intersection(t_csp_broad)
-
-
 def csp_check_broad(csp_dirs_vals):
     """`Content-Security-Policy` header check related to broad values."""
     csp_broad_v, csp_broad_dirs = set(), set()
     for name, *values in csp_dirs_vals:
         if name.startswith("script-src") and "'strict-dynamic'" in values:
             continue
-        if broad := csp_broad_values(values):
+        if broad := set(values).intersection(t_csp_broad):
             csp_broad_v |= broad
             csp_broad_dirs.add(name)
     if csp_broad_v:
@@ -1394,29 +1379,6 @@ def csp_check_ip(csp_h):
             if ip_match != localhost_ip:
                 print_details("[icsipa_h]", "[icsipa]", "m")
                 break
-
-
-def csp_print_deprecated(csp_deprecated):
-    """`Content-Security-Policy` header check.
-
-    Print deprecated directives.
-    """
-    i_cnt[0] += 1
-    print_detail_r("[icsi_d]", is_red=True) if args.brief else \
-        csp_print_details(csp_deprecated, "[icsi_d]", "[icsi_d_s]",
-                          "[icsi_d_r]")
-
-
-def csp_print_details(csp_values, csp_title, csp_desc, csp_refs):
-    """Content-Security-Policy` header related.
-
-    Group the deprecated directives.
-    """
-    csp_values = ", ".join(f"'{value}'" for value in sorted(csp_values))
-    print_detail_r(csp_title, is_red=True)
-    print_detail_l(csp_desc)
-    print(csp_values)
-    print_detail(csp_refs, num_lines=3)
 
 
 def csp_check_unknown(csp_h):
@@ -1635,6 +1597,14 @@ def ctype_check_values(ctype_header):
     if any(elem in ctype_header for elem in t_ct_mime) and ("charset" not in
                                                             ctype_header):
         print_details("[ictlchar_h]", "[ictlchar]", "d")
+
+
+def digest_check_values(digest_header, prefix):
+    """Check the algorithms of a digest header; its l10n ids share `prefix`."""
+    if all(elem not in digest_header for elem in t_digest_sec):
+        print_details(f"[{prefix}_h]", f"[{prefix}]", "d")
+    if any(elem in digest_header for elem in t_digest_ins):
+        print_details(f"[{prefix}i_h]", f"[{prefix}i]", "d")
 
 
 def permissions_mask(text):
@@ -2163,13 +2133,13 @@ def print_details(short_d, long_d, id_mode, num_lines=None):
     i_cnt[0] += 1
 
 
-def print_matched_details(short_d, match_d, matches, long_d):
+def print_matched_details(short_d, match_d, matches, long_d, num_lines=1):
     """Print a finding along with the values that caused it."""
     print_detail_r(short_d, is_red=True)
     if not args.brief:
         print_detail_l(match_d)
         print(matches)
-        print_detail(long_d)
+        print_detail(long_d, num_lines)
     i_cnt[0] += 1
 
 
@@ -3215,8 +3185,8 @@ def json_detailed_actions(json_lns, json_miss):
     """
     return {
         "[0.": lambda: json_detailed_info(json_lns),
-        "[HTTP R": lambda: json_detailed_response(json_lns),
-        "[Cabeceras": lambda: json_detailed_response(json_lns),
+        "[HTTP R": lambda: json_detailed_format(json_lns),
+        "[Cabeceras": lambda: json_detailed_format(json_lns),
         "[1.": lambda: json_detailed_format(json_lns),
         "[2.": lambda: json_detailed_miss(json_lns, l_miss, *json_miss),
         "[3.": lambda: json_detailed_fng(json_lns, json_detailed_sources(2, 0)),
@@ -3266,16 +3236,6 @@ def json_detailed_info(json_lns):
     info = {get_detail("[json_gen]", replace=True): BANNER_VERSION}
     format_json(info, json_lns)
     return info
-
-
-def json_detailed_response(json_lns):
-    """Print the contents of HTTP response headers.
-
-    Related to `-o json` option.
-    """
-    return json_detailed_format_add(json_lns,
-                                    get_detail(JSON_L10N[0], replace=True),
-                                    get_detail(JSON_L10N[2], replace=True))
 
 
 def json_detailed_format_add(json_lns, header_t, value_t):
@@ -5652,11 +5612,7 @@ if header_eligible("connection-allowlist-report-only"):
         print_details("[icallri_h]", "[icallri]", "d")
 
 if header_eligible("content-digest"):
-    contdig_header = headers_l.get("content-digest", "")
-    if not any(elem in contdig_header for elem in t_digest_sec):
-        print_details("[icontdig_h]", "[icontdig]", "d")
-    if any(elem in contdig_header for elem in t_digest_ins):
-        print_details("[icontdigi_h]", "[icontdigi]", "d")
+    digest_check_values(headers_l["content-digest"], "icontdig")
 
 print_present("content-dpr", "[ixcdpr_h]", "[ixcdprd]", "d")
 
@@ -5822,8 +5778,7 @@ print_present("public-key-pins", "[ipkp_h]", "[ipkp]", "d")
 print_present("public-key-pins-report-only", "[ipkpr_h]", "[ipkp]", "d")
 
 if header_eligible("referrer-policy"):
-    referrer_header = headers_l.get("referrer-policy", "")
-    referrer_check_values(referrer_header)
+    referrer_check_values(headers_l["referrer-policy"])
 
 refresh_header = headers_l.get("refresh", "")
 if header_eligible("refresh") \
@@ -5837,11 +5792,7 @@ if header_eligible("reporting-endpoints") and "http:" in report_h:
     print_details("[irepe_h]", "[irepe]", "d")
 
 if header_eligible("repr-digest"):
-    repdig_header = headers_l.get("repr-digest", "")
-    if not any(elem in repdig_header for elem in t_digest_sec):
-        print_details("[irepdig_h]", "[irepdig]", "d")
-    if any(elem in repdig_header for elem in t_digest_ins):
-        print_details("[irepdigi_h]", "[irepdigi]", "d")
+    digest_check_values(headers_l["repr-digest"], "irepdig")
 
 seclft_header = headers_l.get("sec-private-state-token-lifetime", "")
 if header_eligible("sec-private-state-token-lifetime") \
@@ -5858,8 +5809,7 @@ if header_eligible("service-worker-allowed") and servwall_header == "/":
     print_details("[itwall_h]", "[itwall]", "m")
 
 if header_eligible("set-cookie"):
-    stc_header = headers_l.get("set-cookie", "")
-    stc_cookies = parse_cookie_attributes(stc_header)
+    stc_cookies = parse_cookie_attributes(headers_l["set-cookie"])
     check_cookie_values(stc_cookies, unsafe_scheme)
 
 setlogin_header = headers_l.get("set-login", "")
@@ -5914,20 +5864,12 @@ if header_eligible("transfer-encoding"):
 print_present("vary", "[ixvary_h]", "[ixvary]", "m")
 
 if header_eligible("want-content-digest"):
-    wcondig_header = headers_l.get("want-content-digest", "")
-    if not any(elem in wcondig_header for elem in t_digest_sec):
-        print_details("[iwcondig_h]", "[iwcondig]", "d")
-    if any(elem in wcondig_header for elem in t_digest_ins):
-        print_details("[iwcondigi_h]", "[iwcondigi]", "d")
+    digest_check_values(headers_l["want-content-digest"], "iwcondig")
 
 print_present("want-digest", "[ixwandig_h]", "[ixwandig]", "d")
 
 if header_eligible("want-repr-digest"):
-    wreprdig_header = headers_l.get("want-repr-digest", "")
-    if not any(elem in wreprdig_header for elem in t_digest_sec):
-        print_details("[iwreprdig_h]", "[iwreprdig]", "d")
-    if any(elem in wreprdig_header for elem in t_digest_ins):
-        print_details("[iwreprdigi_h]", "[iwreprdigi]", "d")
+    digest_check_values(headers_l["want-repr-digest"], "iwreprdig")
 
 print_present("warning", "[ixwar_h]", "[ixward]", "d")
 
@@ -6005,8 +5947,7 @@ print_present("x-webkit-csp", "[ixwcsp_h]", "[ixcsp]", "d", num_lines=5)
 print_present("x-webkit-csp-report-only", "[ixwcspr_h]", "[ixcspr]", "d")
 
 if header_eligible("x-xss-protection"):
-    xxss_header = headers_l["x-xss-protection"]
-    xxss_check_values(xxss_header)
+    xxss_check_values(headers_l["x-xss-protection"])
 
 print_section_end(i_cnt[0])
 

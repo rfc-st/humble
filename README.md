@@ -10,7 +10,7 @@
 <a target="_blank" href="https://devguide.python.org/versions/" title="Minimum Python version required to run this tool"><img src="https://img.shields.io/badge/Python-%3E%3D3.11-blue?labelColor=343b41"></a>
 <a target="_blank" href="LICENSE" title="License of this tool"><img src="https://img.shields.io/badge/License-MIT-blue.svg?labelColor=343b41"></a>
 <a target="_blank" href="https://github.com/rfc-st/humble/releases" title="Latest release of this tool"><img src="https://img.shields.io/github/v/release/rfc-st/humble?display_name=release&label=Latest%20Release&labelColor=343b41"></a>
-<a target="_blank" href="https://github.com/rfc-st/humble/commits/master" title="Latest commit of this tool"><img src="https://img.shields.io/badge/Latest_Commit-2026--12--06-blue.svg?labelColor=343b41"></a>
+<a target="_blank" href="https://github.com/rfc-st/humble/commits/master" title="Latest commit of this tool"><img src="https://img.shields.io/badge/Latest_Commit-2026--12--12-blue.svg?labelColor=343b41"></a>
 <a target="_blank" href="https://pkg.kali.org/pkg/humble" title="Official tool in Kali Linux"><img src="https://img.shields.io/badge/Kali%20Linux-Tool-blue?labelColor=343b41"></a><br />
 <a target="_blank" href="#" title="Featured on:"><img src="https://img.shields.io/badge/Featured%20on:-343b41"></a>
 <a target="_blank" href="https://artemis-scanner.readthedocs.io/en/latest/search.html?q=humble&check_keywords=yes&area=default" title="Artemis vulnerability scanner"><img src="https://img.shields.io/badge/Artemis-blue"></a>
@@ -59,7 +59,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 
 [Quick start](#quick-start)<br />
 [Features](#features)<br />
-[Commitment to quality](#commitment-to-quality)<br />
+[Quality and security](#quality-and-security)<br />
 [Screenshots](#screenshots)<br />
 [Installation & Update (Source code)](#installation--update-source-code)<br />
 [Installation & Maintenance (Docker)](#installation--maintenance-docker)<br />
@@ -108,7 +108,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 :heavy_check_mark: Can exclude HTTP response headers across all analyses via [humble.skip](#global-humbleskip) file.<br />
 :heavy_check_mark: [AI](#AI)-driven security triage and remediation guidance.<br />
 
-## Commitment to quality
+## Quality and security
 
 :heavy_check_mark: Includes over 200 [unit tests](#unit-tests) to help verify it works correctly in your environment; requires <a href="https://pypi.org/project/pytest/" target="_blank">pytest</a> and <a href="https://pypi.org/project/pytest-cov/">pytest-cov</a>.<br />
 :heavy_check_mark: Classes, functions and regular expressions documented at <a href="https://humble.readthedocs.io/en/latest/" target="_blank">Read the Docs</a>.<br />
@@ -119,7 +119,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 :heavy_check_mark: Regularly <a href="https://github.com/rfc-st/humble/commits/master" target="_blank">updated</a>.<br />
 :heavy_check_mark: Minimal <a href="https://github.com/rfc-st/humble/blob/master/requirements.txt" target="_blank">dependencies</a> required.<br />
 :heavy_check_mark: Developed in my spare time since 2020; feel free to integrate it into your projects. <b>No strings attached!</b>.<br />
-:heavy_check_mark: And <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_6.jpg">with</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA.PNG">the</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_4.JPG">approval</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_2.JPG">of</a> several AI</a> :smile:!.<br />
+:heavy_check_mark: And <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_6.jpg">with</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA.PNG">the</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_4.JPG">approval</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_2.JPG">of</a> several AI :smile:!.<br />
 
 ## Screenshots
 
