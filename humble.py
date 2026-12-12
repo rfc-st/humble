@@ -3193,8 +3193,7 @@ def json_detailed_actions(json_lns, json_miss):
         "[3.": lambda: json_detailed_fng(json_lns, json_detailed_sources(2, 0)),
         "[4.": lambda: json_detailed_ins(json_lns, json_detailed_sources(6, 2)),
         "[5.": lambda: json_detailed_empty(json_lns),
-        "[6.": lambda: json_detailed_format(json_lns[1:], is_compat=True,
-                                            is_l10n=True),
+        "[6.": lambda: json_detailed_format(json_lns[1:], is_compat=True),
         "[7.": lambda: json_detailed_results(json_lns),
     }
 
@@ -3254,12 +3253,12 @@ def json_detailed_format_add(json_lns, header_t, value_t):
     return result
 
 
-def json_detailed_format(json_lns, *, is_compat=False, is_l10n=False):
+def json_detailed_format(json_lns, *, is_compat=False):
     """Format lines in specific sections.
 
     Related to `-o json` option.
     """
-    l10n_txt = JSON_L10N[1] if is_l10n else JSON_L10N[2]
+    l10n_txt = JSON_L10N[1] if is_compat else JSON_L10N[2]
     header_t = get_detail(JSON_L10N[0], replace=True)
     value_t = get_detail(l10n_txt, replace=True)
     if is_compat:
