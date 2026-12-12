@@ -55,11 +55,20 @@ https://developers.cloudflare.com/workers/examples/security-headers/
 [Django]
 https://cheatsheetseries.owasp.org/cheatsheets/Django_Security_Cheat_Sheet.html
 
+[Envoy]
+https://gateway.envoyproxy.io/latest/tasks/traffic/http-response-headers/
+https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_conn_man/headers
+
 [Flask]
 https://flask.palletsprojects.com/en/stable/web-security/
 
 [Google Cloud]
 https://cloud.google.com/cdn/docs/web-security-best-practices
+
+[HAProxy]
+https://www.haproxy.com/blog/haproxy-and-http-strict-transport-security-hsts
+https://docs.openstack.org/openstack-ansible/latest/user/security/security-headers.html
+https://www.haproxy.com/documentation/haproxy-configuration-tutorials/proxying-essentials/http-rewrites/
 
 [LiteSpeed Web Server]
 https://docs.litespeedtech.com/lsws/security-headers/

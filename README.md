@@ -677,7 +677,7 @@ Check <a href="https://github.com/rfc-st/humble/blob/master/additional/insecure.
 Any HTTP response header.
 
 ## Guidelines included to enable security HTTP headers
-* Amazon Web Services, Angular, Apache HTTP Server, Apache Tomcat, ASP.NET Core, Caddy, Cloudflare, Django, Flask, Google Cloud, LiteSpeed Web Server, Microsoft Azure, Microsoft Internet Information Services, Netlify, Next.js, Nginx, Node.js, PHP Frameworks, Ruby on Rails, Spring, Traefik Proxy, Vercel and WordPress.
+* Amazon Web Services, Angular, Apache HTTP Server, Apache Tomcat, ASP.NET Core, Caddy, Cloudflare, Django, Envoy, Flask, Google Cloud, HAProxy, LiteSpeed Web Server, Microsoft Azure, Microsoft Internet Information Services, Netlify, Next.js, Nginx, Node.js, PHP Frameworks, Ruby on Rails, Spring, Traefik Proxy, Vercel and WordPress.
 
 ## Further reading
 * Web browsers' experimental features, roadmaps, technology previews and trials:<br />
