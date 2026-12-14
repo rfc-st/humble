@@ -594,11 +594,11 @@ $ npx skills add rfc-st/humble
 
 Once you've completed the steps above, *humble*'s raw analysis:
 
-<img src="https://raw.githubusercontent.com/rfc-st/humble/master/screenshots/ai_1.PNG" alt="Full analysis of https://google.com, including HTTP response headers">
+<img src="https://raw.githubusercontent.com/rfc-st/humble/master/screenshots/ai_1.PNG" alt="Full analysis of https://google.com">
 
-becomes a structured security debrief (tested on Claude Fable 5.1):
+becomes a structured security debrief (tested on Claude Fable 5.2):
 
-<img src="https://raw.githubusercontent.com/rfc-st/humble/master/screenshots/ai_2.PNG" alt="AI-debrief (Claude Fable 5.1)">
+<img src="https://raw.githubusercontent.com/rfc-st/humble/master/screenshots/ai_2.PNG" alt="AI-debrief (Claude Fable 5.2)">
 
 ## Quality, style and security tools
 
