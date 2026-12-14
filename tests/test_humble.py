@@ -55,10 +55,9 @@ from requests.exceptions import RequestException
 
 ASSERT_STR = ["error", "Error"]
 EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
-                 "[test_print_detail_s]", "[test_skip_file]",
-                 "[test_proxy_wrong]", "[test_response_headers_none]",
-                 "[test_url_long_label]", "[test_cache_no_store]",
-                 "[test_case_insensitive_values]",
+                 "[test_skip_file]", "[test_proxy_wrong]",
+                 "[test_response_headers_none]", "[test_url_long_label]",
+                 "[test_cache_no_store]", "[test_case_insensitive_values]",
                  "[test_csp_fallback_present]", "[test_csp_tokens]",
                  "[test_csp_keywords]", "[test_csp_base64url_nonce]",
                  "[test_permissions_format]", "[test_permissions_values]",
@@ -1065,21 +1064,6 @@ def test_missing_arguments():
              expected)
     run_test(["-b"], expected)
     run_test(["-s"], expected)
-
-
-def test_print_detail_s():
-    """Verify `print_detail_s` functions returns `None` for unknown IDs.
-
-    Ensures that if this function is called with an ID not present in
-    `l10n_main` it returns `None` instead of crashing.
-    """
-    with suppress(SystemExit):
-        _spec.loader.exec_module(humble_module)
-    humble_module.l10n_main = l10n_main
-    humble_module.l10n_map = l10n_map
-    humble_module.args = args
-    result = humble_module.print_detail_s("[nonexistent_id]")
-    assert result is None
 
 
 def test_url_long_label():

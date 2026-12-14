@@ -225,7 +225,6 @@ SECTIONS_EXPORT_STATES = {RESP_SECTION: (True, False, False),
                           "[6.": (False, False, True),
                           "[7.": (False, False, False)}
 STRINGS_BOLD = tuple(PDF_SECTION.keys())
-SECTIONS_EXPORT_PREFIXES = STRINGS_BOLD + RESP_SECTION
 URL_STRING = ("rfc-st", " URL   : ", "https://caniuse.com/")
 
 # Terminal ui, raw internals and styling
