@@ -546,7 +546,7 @@
 [icsi_d_r]
  Ref: https://content-security-policy.com/
  Ref: https://centralcsp.com/docs/csp-directives
- Ref: https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
+ Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
 
 [itrailer_d_r]
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Trailer

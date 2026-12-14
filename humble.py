@@ -77,7 +77,7 @@ Reference/Status/", "https://raw.githubusercontent.com/rfc-st/humble/master/\
 humble.py", "https://github.com/rfc-st/humble")
 DATE_FORMAT = "%Y/%m/%d - %H:%M:%S"
 current_time = datetime.now().astimezone().strftime(DATE_FORMAT)
-local_version = date.fromisoformat("2026-12-12")
+local_version = date.fromisoformat("2026-12-14")
 BANNER_VERSION = f"{URL_LIST[4]} | v.{local_version}"
 
 # Files, path resolution and system directories
@@ -196,6 +196,7 @@ HTML_TAGS = (
     'class="ko"', '    class="ko"', "<br>", "</pre></details></div><pre>",
     "</pre><br></body></html>", "<strong>", "</strong>",
     '&nbsp;<font color="', "</font><br><br>", "</font>", '<font color="',
+    '<span class="line">',
 )
 HTTP_SCHEMES_URL = ("http://", "https://")
 JSON_SECTION = ("0section", "0headers")
@@ -3718,7 +3719,7 @@ def generate_html():
     Source: `/additional/html_template.html`; related to `-o html` option.
     """
     html_shell = Path(PATHS["html_source"]).read_text(encoding="utf8")
-    html_replace = {"html_title": get_detail(METADATA_S[1]),
+    html_replace = {"html_lang": args.lang or "en",
                     "html_desc": get_detail("[pdf_meta_title]"),
                     "html_keywords": get_detail(METADATA_S[0]),
                     "humble_URL": URL_LIST[4],
@@ -3897,22 +3898,22 @@ def format_html_headers(ln, header_prefixes):
         if header_prefix in ln:
             header_name, _, header_value = ln.partition(":")
             ln = (f"{HTML_TAGS[4]}{header_name}{HTML_TAGS[5]}: "
-                  f"{header_value.strip()}\n")
-            ln = format_html_csp(ln)
+                  f"{header_value.strip()}")
+            ln = f"{HTML_TAGS[20]}{format_html_csp(ln)}{HTML_TAGS[5]}"
             break
     return ln
 
 
 def format_html_csp(ln):
-    """Bold `Content-Security-Policy` header directives.
+    """Bold `Content-Security-Policy` header directives, one per line.
 
     Related to `-o html` option.
     """
     if "content-security-policy" not in ln.casefold():
         return ln
     return RE_CSP_DIRS.sub(
-        lambda m: f"{m.group(1)}{HTML_TAGS[14]}{m.group(2)}{HTML_TAGS[15]}\
-{m.group(3)}", ln)
+        lambda m: f"{m.group(1)}{HTML_TAGS[11]}{HTML_TAGS[14]}{m.group(2)}\
+{HTML_TAGS[15]}{m.group(3)}", ln)
 
 
 def format_html_fingerprint(ln, l_fng):
@@ -3989,7 +3990,7 @@ def format_html_enabled(ln, html_final):
     ln = f"{HTML_TAGS[6]} {header}{HTML_TAGS[5]}"
     if sep:
         ln += f": {value}"
-    html_final.write(f"{format_html_csp(ln)}{HTML_TAGS[11]}")
+    html_final.write(f"{HTML_TAGS[20]}{format_html_csp(ln)}{HTML_TAGS[5]}")
     return ln, True
 
 
