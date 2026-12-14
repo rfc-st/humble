@@ -28,7 +28,6 @@
 # SOFTWARE.
 
 # Standard Library imports
-import binascii
 import operator
 import re
 import sys
@@ -446,20 +445,18 @@ def fng_statistics_term_content(fng_groups, fng_term, term_cnt, fng_incl):
     fng_pct = round(term_cnt / len(fng_incl) * 100, 2)
     print(f"{get_detail('[fng_add]', replace=True)} '{fng_term}': {fng_pct}%\
  ({term_cnt}{get_detail('[pdf_footer2]', replace=True)} {len(fng_incl)})")
-    fng_statistics_term_sorted(fng_incl, fng_term.lower(), fng_groups)
+    fng_statistics_term_sorted(fng_incl, fng_groups)
 
 
-def fng_statistics_term_sorted(fng_incl, fng_term, fng_groups):
+def fng_statistics_term_sorted(fng_incl, fng_groups):
     """Print the service associated with the term provided.
 
     In alphabetical order and terminate execution; related to `-f` option.
     """
     for content in fng_groups:
         print(f"\n [{STYLE[0]}{content}]")
-        content_lower = content.lower()
         for line in fng_incl:
-            line_lower = line.lower()
-            if content_lower in line_lower and fng_term in line_lower:
+            if f"({content})" in line:
                 print(f"  {line[:line.find('(')].strip()}")
     sys.exit(0)
 
@@ -938,8 +935,7 @@ def get_trends(adj_url_ln):
     max_secl = (get_max_lnlength(SECTION_S))-2
     trends = []
     for section, field_idx in zip(sections_t, fields_t, strict=True):
-        values = [int(parts[field_idx].strip()) for line in adj_url_ln
-                  if len(parts := line.strip().split(" ; ")) > field_idx]
+        values = [int(line.split(" ; ")[field_idx]) for line in adj_url_ln]
         trends.append(f"{(get_detail(section, replace=True).ljust(max_secl))}\
  {calculate_trends(values)}")
     return trends
@@ -1350,7 +1346,7 @@ def csp_base64_nonce(nonce, nonce_refs):
     b64nonce += "=" * (-len(b64nonce) % 4)
     try:
         nonce_len = len(b64decode(b64nonce, validate=True)) # nosec
-    except binascii.Error:
+    except ValueError:
         return csp_print_nonce(nonce, nonce_refs)
     return csp_print_nonce(nonce, nonce_refs) if \
         nonce_len < LENGTH_BOUNDS[2] else False
@@ -1884,7 +1880,7 @@ def delete_lines(*, unreliable=False):
     Nothing is removed with the `-cicd` option: no line is printed before
     the analysis in that mode.
     """
-    if args.cicd:
+    if args.cicd is not None:
         return
     if unreliable:
         sys.stdout.write(DELETED_LINES)
@@ -2181,9 +2177,7 @@ def print_detail_r(id_mode, *, is_red=False):
 
 def print_detail_s(id_mode, *, max_ln=False):
     """Print message with a leading newline, optionally keeping spaces."""
-    if (idx := l10n_map.get(id_mode)) is None:
-        return None
-    detail_ln = l10n_main[idx]
+    detail_ln = l10n_main[l10n_map[id_mode]]
     return f"\n{detail_ln.rstrip()}" if max_ln else f"\n{detail_ln.strip()}"
 
 
@@ -2354,7 +2348,7 @@ def check_frame_options(l_miss, present):
         frame-ancestors){:target="_blank"}, and preferred way.
     """
     if "x-frame-options" in present or "frame-ancestors" in \
-            headers_l.get("content-security-policy", ""):
+            headers_l.get("content-security-policy", "").casefold():
         return 0
     l_miss.append("X-Frame-Options")
     print_header("X-Frame-Options")
@@ -2690,9 +2684,7 @@ def sections_htmlpdf_all_export(line, states):
     for prefix, new_states in SECTIONS_EXPORT_STATES.items():
         if line.startswith(prefix):
             return "\n", ExportStates(*new_states)
-    if any(line.startswith(s) for s in SECTIONS_EXPORT_PREFIXES):
-        return "\n", states
-    return "", states
+    return ("\n", states) if line.startswith(STRINGS_BOLD) else ("", states)
 
 
 def format_htmlpdf_all_export(line, is_html, states):
@@ -2767,7 +2759,7 @@ def generate_txt(unreliable, tmp_filename):
 
     Related to `-o txt` option.
     """
-    if args.cicd:
+    if args.cicd is not None:
         threshold = args.cicd if isinstance(args.cicd, str) else None
         print_cicd_totals(tmp_filename, threshold)
     print_export_path(tmp_filename, unreliable)
@@ -2867,7 +2859,7 @@ def print_cicd_totals(tmp_filename, threshold_grade=None):
             encoding="utf8").splitlines() if ln.strip()]
         info_lines, totals = parse_cicd_sections(lines)
         threshold, failed = (threshold_cicd(threshold_grade, totals)
-                             if threshold_grade else (None, False))
+                             if threshold_grade is not None else (None, False))
         print(dumps(build_cicd_totals(tmp_filename, info_lines, totals,
                                       threshold=threshold),
                     indent=2, ensure_ascii=False))
@@ -3934,7 +3926,7 @@ def format_html_totals(ln, l_total):
 
     Related to `-o html` option.
     """
-    if not l_total or re.search(RE_PATTERN[11], ln):
+    if re.search(RE_PATTERN[11], ln):
         return ln
     unquoted_hit = '"' not in ln and any(i in ln for i in l_total)
     if unquoted_hit or "HTTP (" in ln or XFRAME_CHECK in ln:
@@ -3971,7 +3963,7 @@ def format_html_rest(html_final, ln, *, ctx):
     """
     ln, ln_enabled = format_html_enabled(ln, html_final)
     ln_rstrip = ln.rstrip("\n")
-    if ln and not ln_enabled:
+    if not ln_enabled:
         ln = format_html_headers(ln, ctx.header_prefixes)
         ln = format_html_fingerprint(ln, ctx.fng_sorted)
         ln = format_html_totals(ln, ctx.l_total)
@@ -4320,7 +4312,7 @@ def check_russian_scope():
     ??? note
         You can read my reasons [here](https://github.com/rfc-st/humble/blob/master/CODE_OF_CONDUCT.md#update-20220326){:target="_blank"}.
     """
-    domain = urlparse(URL).netloc.split(":")[0]
+    domain = urlparse(URL).netloc.split(":")[0].rstrip(".")
     try:
         sff = domain.encode("ascii").decode("idna")
     except UnicodeError:
@@ -4340,7 +4332,7 @@ def check_owasp_compliance(tmp_filename):
         header_dict = {name: value.rstrip() for name, value in (
             line.split(": ", 1) for line in
             islice(owasp_file, SLICE_INT[8], None))}
-    print_owasp_findings(header_dict, [name.lower() for name in header_dict])
+    print_owasp_findings(header_dict)
 
 
 def print_owasp_summary(missing, wrong):
@@ -4357,7 +4349,7 @@ def print_owasp_summary(missing, wrong):
     print(f" {wrong_txt:{max_len}} : {len(wrong)}")
 
 
-def print_owasp_findings(header_dict, header_list):
+def print_owasp_findings(header_dict):
     """Print `OWASP Secure Headers Project` check results.
 
     Related to `-c` option.
@@ -4369,7 +4361,7 @@ def print_owasp_findings(header_dict, header_list):
         print(f" {URL_STRING[1]}{URL}")
         print_detail("[comp_ref]", num_lines=2)
     print(align_info(info.getvalue()), end="")
-    missing_owasp = print_owasp_missing(header_list)
+    missing_owasp = print_owasp_missing(header_dict)
     wrong_owasp = print_owasp_wrong(header_dict)
     if wrong_owasp:
         print_owasp_rec(wrong_owasp, header_dict)
@@ -4378,14 +4370,14 @@ def print_owasp_findings(header_dict, header_list):
     print_detail("[comp_experimental]", 2)
 
 
-def print_owasp_missing(header_list):
+def print_owasp_missing(header_dict):
     """Print `OWASP Secure Headers Project` missing check results.
 
     Related to `-c` option.
     """
     print(f"\n{STYLE[0]}{get_detail('[comp_rec]')}{STYLE[5]}")
-    missing_owasp = [header.title() for header in header_list if header not in
-                     headers_l]
+    missing_owasp = [header for header in header_dict
+                     if header.lower() not in headers_l]
     if not missing_owasp:
         print(f"{STYLE[10]}  {get_detail(DIR_MSG[2])}{STYLE[5]}", end="")
         return []
@@ -4401,9 +4393,9 @@ def print_owasp_wrong(header_dict):
     Related to `-c` option.
     """
     wrong_owasp = sorted(
-        (header.title(), value)
-        for header, value in headers_l.items()
-        if value != header_dict.get(header.title(), value))
+        (header, headers_l[header.lower()])
+        for header, value in header_dict.items()
+        if headers_l.get(header.lower(), value) != value)
     print(f"\n\n{STYLE[0]}{get_detail('[comp_val]')}{STYLE[5]}")
     if not wrong_owasp:
         print(f"{STYLE[10]} {get_detail(DIR_MSG[2])}{STYLE[5]}", end="")
@@ -4762,7 +4754,7 @@ def parse_request_headers(request_headers):
         sys.exit(1)
     if args.user_agent and "user-agent" in map(str.lower, headers):
         print_error_detail("[args_useragent_header]", clean_lines=True)
-    if URL.startswith("http:") and not CREDENTIAL_HEADERS.isdisjoint(
+    if urlparse(URL).scheme == "http" and not CREDENTIAL_HEADERS.isdisjoint(
             map(str.casefold, headers)):
         print_error_detail("[e_credentials_http]", clean_lines=True)
     return headers
@@ -4843,7 +4835,7 @@ def sanitize_header_value(value):
     if value.isprintable():
         return value
     return "".join(
-        ch if ch.isprintable() or ch == " " else
+        ch if ch.isprintable() else
         (f"\\x{ord(ch):02x}" if ord(ch) <= LATIN1_MAX
          else f"\\u{ord(ch):04x}")
         for ch in value)
@@ -5099,7 +5091,7 @@ if args.lang and not URL and not args.URL_A and args.guide_term is None:
 
 if args.output_file and args.output and URL:
     check_input_traversal(args.output_file)
-elif args.output_file and (not args.output or not URL):
+elif args.output_file:
     print_error_detail("[args_customfile]")
 
 if args.output_path is not None:
@@ -5109,7 +5101,7 @@ if any([args.brief, args.output, args.proxy is not None, args.ret,
         args.redirects, args.skip_headers]) and URL is None:
     print_error_detail("[args_several]")
 
-skip_list, unsupported_headers, skip_set = [], [], set()
+skip_set = set()
 humble_skip_file = check_skip_file()
 headers_skipped = args.skip_headers or humble_skip_file
 
@@ -5138,7 +5130,7 @@ if args.URL_A:
 
 start = time()
 
-if not args.cicd:
+if args.cicd is None:
     if not args.compliance:
         detail = "[analysis_output]" if args.output else "[analysis]"
     else:
@@ -5152,7 +5144,7 @@ http_equiv = None
 if args.input_file is None:
     unreliable = False
     proxy = None
-    if args.proxy:
+    if args.proxy is not None:
         process_proxy_url(args.proxy)
         proxy = {"http": args.proxy, "https": args.proxy}
     custom_headers = REQ_HEADERS | {"User-Agent": ua_header}
@@ -5528,7 +5520,7 @@ t_robots = ("all", "archive", "follow", "index", "indexifembedded",
             "noindex", "none", "nopagereadaloud", "nositelinkssearchbox",
             "nosnippet", "notranslate", "noydir", "unavailable_after")
 
-unsafe_scheme = URL.startswith("http:")
+unsafe_scheme = urlparse(URL).scheme == "http"
 
 if header_eligible("accept-ch"):
     acceptch_header = {hint.strip().casefold()
@@ -5723,7 +5715,7 @@ if header_eligible("integrity-policy-report-only"):
                     ipol_ignored_values)
 
 connection_h = headers_l.get("connection", "").casefold().split(",")
-if header_eligible("keep-alive") and headers_l["keep-alive"] \
+if header_eligible("keep-alive") \
         and "keep-alive" not in map(str.strip, connection_h):
     print_details("[ickeep_h]", "[ickeep]", "d")
 
@@ -6009,7 +6001,7 @@ if not args.compliance:
 
 # Export analysis according to the scope (single format or all of them)
 if args.output:
-    final_filename = f"{str(tmp_filename)[:-5]}.{output_extension()}"
+    final_filename = export_filename
     sys.stdout = orig_stdout
     tmp_filename_content.close()
     check_export_scope()
