@@ -219,10 +219,10 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_csv_s.PNG" alt="(Linux) - Brief analysis saved as CSV">
 </p>
 <br />
-.: (Windows) - Detailed analysis saved as PDF. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_samsung.com_20260613_183612_en.pdf">Example.</a><br />
+.: (Linux) - Detailed analysis saved as PDF. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_en.wikipedia.org_20261215_200734_en.pdf">Example.</a><br />
 <p></p>
 <p align="center">
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_pdf_s.PNG" alt="(Windows) - Detailed analysis saved as PDF">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_pdf_s.PNG" alt="(Linux) - Detailed analysis saved as PDF">
 </p>
 <br />
 .: (Linux) - Detailed analysis saved as HTML. <a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/humble_https_en.wikipedia.org_20261214_182449_en.html">Example.</a><br />

@@ -49,6 +49,7 @@ from socket import create_connection, getaddrinfo
 from string import Template, ascii_letters, ascii_lowercase, digits
 from subprocess import PIPE, STDOUT, Popen
 from tempfile import TemporaryFile
+from textwrap import wrap
 from threading import Event, Thread
 from time import strftime, strptime, time
 from typing import NamedTuple, NoReturn
@@ -267,6 +268,8 @@ RE_PATTERN = (
     r"^([a-zA-Z0-9\-]+)", r"\s{2,}", r"^(.*?):\s+(\d+)\s+\((.*?)\)$",
     r"<pre(?:\s[^>]*)?>\s*</pre>", r"(?<!')(?i:nonce)-",
     r"(^[^\S\n]*\n)(?:[^\S\n]*(?:\n|$))+", r'^[^",]*(?:"[^"]*"[^",]*)*',
+    (r" \(humble_(?:pdf|sec)_style\)"
+     r"((?i:content-security-policy)[^:]*): (.*)"),
 )
 
 
@@ -3606,6 +3609,8 @@ def format_pdf_lines(line, pdf, ypos):
 
     Relatede to `-o pdf` option.
     """
+    if format_pdf_csp(line, pdf):
+        return
     if len(line) > LENGTH_BOUNDS[4]:
         chunks = [line[i:i + LENGTH_BOUNDS[4]] for i in range(0, len(line),
                                                               LENGTH_BOUNDS[4])]
@@ -3620,6 +3625,41 @@ def format_pdf_lines(line, pdf, ypos):
         return
     pdf.set_text_color(0, 0, 0)
     pdf.multi_cell(197, 6, text=line, align="L", new_y=ypos.LAST)
+
+
+def format_pdf_csp(line, pdf):
+    """Print a `Content-Security-Policy` header with a directive per line.
+
+    As in the HTML export (`format_html_csp`). Returns `False`, printing
+    nothing, if the line is not that header; related to `-o pdf` option.
+    """
+    if not (csp := re.match(RE_PATTERN[26], line)):
+        return False
+    header, value = csp.groups()
+    color_pdf_line(f"{header}:", PDF_COLORS[0 if STYLE[8] in line else 2],
+                   None, None, pdf)
+    pdf.set_text_color(0, 0, 0)
+    for directive in filter(
+            str.strip, RE_CSP_DIRS.sub(r"\1\n\2\3", value).split("\n")):
+        format_pdf_directive(directive, pdf)
+    pdf.ln(2)
+    return True
+
+
+def format_pdf_directive(directive, pdf):
+    """Print a CSP directive: its name in bold and its long lines wrapped.
+
+    Lines are wrapped on spaces and the next ones indented; related to
+    `-o pdf` option.
+    """
+    name = directive.partition(" ")[0].rstrip(";")
+    bold = len(name) if name in t_csp_dirs else 0
+    text = "\n   ".join(wrap(directive, 93, subsequent_indent="    ",
+                             break_on_hyphens=False))
+    pdf.set_font(style="B")
+    pdf.write(6, f"   {text[:bold]}")
+    pdf.set_font(style="")
+    pdf.write(6, f"{text[bold:]}\n")
 
 
 def set_pdf_chunks(chunks, pdf):

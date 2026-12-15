@@ -361,6 +361,18 @@ Reading aid for the symbols used below:
 - **Values it looks for:** the first list of a `Connection-Allowlist` value; in `("https://a.example" "https://b.example/x,y"), ("https://c.example")` it takes `("https://a.example" "https://b.example/x,y")`, since the first comma is inside a quoted pattern.
 - **Why `humble` needs it:** browsers only use that first list, so it is the one whose patterns and parameters are checked.
 
+### RE_PATTERN[26]
+
+```text
+ \(humble_(?:pdf|sec)_style\)((?i:content-security-policy)[^:]*): (.*)
+```
+
+- **Needed by:** [`format_pdf_csp`][humble.format_pdf_csp], called by [`format_pdf_lines`][humble.format_pdf_lines] (`-o pdf` option), matching from the start of the line.
+- **What it does:** finds a line that starts with a space and one of the internal markers `(humble_pdf_style)` or `(humble_sec_style)`, followed by a header whose name begins with `content-security-policy`, in any case, a colon and a space. It keeps the header name and its value.
+- **Values it looks for:** the `Content-Security-Policy` and `Content-Security-Policy-Report-Only` lines of the response headers and of the enabled security headers, when they include their value.
+- **Why `humble` needs it:** those lines are written to the PDF with one directive per line and the directives in bold, instead of being cut every 102 characters.
+- **Matches:** ` (humble_pdf_style)content-security-policy: default-src 'self'`
+
 <br />
 <aside class="md-source-file">
 <span class="md-source-file__fact">
