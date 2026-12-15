@@ -815,7 +815,7 @@ def get_analysis_metrics(all_analysis):
         adj_url_ln,
         get_basic_metrics(len(adj_url_ln), get_first_metrics(adj_url_ln)),
         {"[highlights]": "\n" + "\n".join(get_highlights(adj_url_ln)),
-         **get_trend_metrics(get_trends(adj_url_ln))})
+         **get_trend_metrics(adj_url_ln)})
 
 
 def get_first_metrics(adj_url_ln):
@@ -962,16 +962,14 @@ def calculate_trends(values):
         - `Worsening`: totals consistently increase
         - `Fluctuating`: No clear trend is detected; totals alternate
     """
-    if len(values) < LENGTH_BOUNDS[0]:
-        return print_detail_l("[t_insufficient]", analytics=True)
     trends_list = values[-5:]
     if all(x == trends_list[0] for x in trends_list):
         return print_detail_l("[t_stable]", analytics=True)
     inc_trend = sum(trends_list[i] > trends_list[i - 1] for i in range(1, 5))
     dec_trend = sum(trends_list[i] < trends_list[i - 1] for i in range(1, 5))
-    if dec_trend > inc_trend:
+    if not inc_trend:
         return print_detail_l("[t_improving]", analytics=True)
-    if inc_trend > dec_trend:
+    if not dec_trend:
         return print_detail_l("[t_worsening]", analytics=True)
     return print_detail_l("[t_fluctuating]", analytics=True)
 
@@ -1046,12 +1044,11 @@ def get_averages_metrics(analytics_w, third_m):
             "[average_ety]": f"{analytics_w[6]}{third_m[4]}\n"}
 
 
-def get_trend_metrics(fifth_m):
+def get_trend_metrics(adj_url_ln):
     """Print trend-related metrics details for a URL analysis."""
-    if "5" in fifth_m[0]:
-        trends_s = get_detail("[t_insufficient]")
-        return {"[trends]": "\n" + trends_s}
-    return {"[trends]": "\n" + "\n".join(fifth_m) + "\n"}
+    if len(adj_url_ln) < LENGTH_BOUNDS[0]:
+        return {"[trends]": "\n" + get_detail("[t_insufficient]")}
+    return {"[trends]": "\n" + "\n".join(get_trends(adj_url_ln)) + "\n"}
 
 
 def extract_global_metrics(all_analysis):
@@ -1384,18 +1381,18 @@ def csp_check_ip(csp_h):
 def csp_check_unknown(csp_h):
     """`Content-Security-Policy` header check related to unknown directives."""
     known_dirs = set(t_csp_dirs) | set(t_csp_dep)
-    unknown_dir = [
+    unknown_dir = {
         match[1] for directive in csp_h.split(";")
         if (match := re.match(RE_PATTERN[19], directive.strip()))
         and match[1] not in known_dirs
-    ]
+    }
     if unknown_dir:
         csp_print_values(unknown_dir, ("[icspiu_h]", "[icspiu]"), 3)
 
 
 def csp_ro_check_values(csp_ro_header):
     """Check the values of the `Content-Security-Policy-Report-Only` header."""
-    csp_ro_dirs = {directive.split()[0] for directive in
+    csp_ro_dirs = {directive.split()[0].casefold() for directive in
                    csp_ro_header.split(";") if directive.strip()}
     if matches_csp_ro := sorted(csp_ro_dirs.intersection(t_csp_ro_dep)):
         print_matched_details("[icsiro_d]", "[icsi_d_s]", ", ".join(
@@ -5686,7 +5683,7 @@ if header_eligible("content-type"):
 # https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/http-equiv#content-type
 if http_equiv:
     ctype_meta = [content.casefold() for name, content in http_equiv
-                  if "content-type" in name.casefold()]
+                  if name.casefold() == "content-type"]
     if ctype_meta and all(" ".join(val.replace(";", "; ").split())
                           != "text/html; charset=utf-8" for val in ctype_meta):
         print_details("[ictlmeta_h]", "[ictlmeta]", "m")
