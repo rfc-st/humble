@@ -76,7 +76,7 @@ Reference/Status/", "https://raw.githubusercontent.com/rfc-st/humble/master/\
 humble.py", "https://github.com/rfc-st/humble")
 DATE_FORMAT = "%Y/%m/%d - %H:%M:%S"
 current_time = datetime.now().astimezone().strftime(DATE_FORMAT)
-local_version = date.fromisoformat("2026-12-14")
+local_version = date.fromisoformat("2026-12-15")
 BANNER_VERSION = f"{URL_LIST[4]} | v.{local_version}"
 
 # Files, path resolution and system directories
@@ -174,6 +174,7 @@ CSV_SECTION = ("0section", "0headers", "1enabled", "2missing", "3fingerprint",
 DTD_CONTENT = """<!ELEMENT analysis (section+)>
 <!ATTLIST analysis version CDATA #REQUIRED>
 <!ATTLIST analysis generated CDATA #REQUIRED>
+<!ATTLIST analysis xml:lang CDATA #REQUIRED>
 <!ELEMENT section (entry | item)*>
 <!ATTLIST section name CDATA #REQUIRED>
 <!ELEMENT entry (item+)>
@@ -182,7 +183,7 @@ DTD_CONTENT = """<!ELEMENT analysis (section+)>
 <!ELEMENT value (#PCDATA)>
 """
 XML_PROLOGUE = (f'<?xml version="1.0" encoding="utf-8"?>\n'
-                f"<!DOCTYPE analysis [\n{DTD_CONTENT}]\n>\n").encode()
+                f"<!DOCTYPE analysis [\n{DTD_CONTENT}]>\n").encode()
 EXPORT_EXTENSIONS = (".csv", ".html", ".json", ".pdf", ".txt", ".xlsx", ".xml",
                      ".md")
 EXPORT_ORDER = ("txt", "csv", "json", "xlsx", "xml", "html", "pdf", "md")
@@ -4225,8 +4226,9 @@ def generate_xml(final_filename, temp_filename, *, export_all=False,
     """
     if content is None:
         content = Path(temp_filename).read_text(encoding="utf8")
-    root = ET.Element("analysis", {"version": BANNER_VERSION,
-                                   "generated": current_time})
+    root = ET.Element("analysis", {"version": str(local_version),
+                                   "generated": current_time,
+                                   "xml:lang": args.lang or "en"})
     for name, data in parse_analysis(content).items():
         add_xml_section(ET.SubElement(root, "section", {"name": name}), data)
     ET.indent(root)
