@@ -2086,10 +2086,7 @@ def print_extra_info(unreliable):
         id_mode = f"[http_{status_code}]"
         print_detail(id_mode, 0)
         print(f"{URL_LIST[2]}{status_code}")
-    elif (
-        status_code is not None and
-        ERROR_CODES_MIXED[0] <= status_code <= ERROR_CODES_MIXED[1]
-    ):
+    elif ERROR_CODES_MIXED[0] <= status_code <= ERROR_CODES_MIXED[1]:
         print(f"{get_detail('[http_4xx]', replace=True)} {status_code})")
     if unreliable:
         print(get_detail("[unreliable_analysis_note]", replace=True))
@@ -2365,7 +2362,7 @@ def print_empty_headers(headers):
     l_empty = [key for key in sorted(headers, key=str.casefold)
                if not headers[key]]
     for key in l_empty:
-        print_header(key.title())
+        print_header(key)
     return l_empty
 
 
@@ -2852,7 +2849,7 @@ def threshold_cicd(threshold_grade, totals):
 
 
 def print_cicd_totals(tmp_filename, threshold_grade=None):
-    """Print a JSON-formatted CI/CD summary and exits.
+    """Print a JSON-formatted CI/CD summary and exit.
 
     If `threshold_grade` is provided, appends a 'Security Gate' field and exits
     if the analysis grade does not reach that threshold; equal grades pass.
@@ -2877,7 +2874,7 @@ def parse_cicd_sections(lines):
     """Parse analysis output into CI/CD info and totals sections.
 
     Extracts metadata and scoring lines from the analysis, computes totals,
-    and appends the grade detail; related to `--cicd` option.
+    and appends the grade detail; related to `-cicd` option.
     """
     cicd_info_start = lines.index(next(line for line in lines if
                                        STRINGS_BOLD[0] in line))
@@ -2937,7 +2934,7 @@ def write_csv_content(csv_file, txt_source):
 
 def generate_csv(final_filename, temp_filename, *, to_xlsx=False,
                  export_all=False, content=None):
-    """Export to CSV and XSLX and exit.
+    """Export to CSV and XLSX and exit.
 
     Related to `-o csv` option.
     """
@@ -2968,7 +2965,7 @@ def parse_csv(csv_section, csv_source, csv_writer):
 
 
 def fix_xlsx_all_export(csv_filename, export_all):
-    """Apply the correct extension to the XSLX file.
+    """Apply the correct extension to the XLSX file.
 
     Related to `-o all` option.
     """
@@ -3069,9 +3066,9 @@ def choose_xlsx_format(fmts, cell_value, col_index, row_index, prev_section):
     Tracks section changes across rows to apply bold, hidden, or standard
     formatting; related to `-o xlsx` option.
     """
-    if row_index == 0 and col_index in (0, 1):
+    if row_index == 0:
         return fmts.bold, prev_section
-    if col_index == 0 and row_index > 0:
+    if col_index == 0:
         return (fmts.hidden, prev_section) if cell_value == prev_section \
             else (fmts.cell, cell_value)
     return fmts.cell, prev_section
@@ -3082,7 +3079,7 @@ def set_xlsx_width(col_wd, worksheet):
     for col_idx, width in col_wd.items():
         if col_idx == 0:
             actual_width = width
-        elif col_idx == 1:
+        else:
             col_a_width = col_wd.get(0, 0)
             adjusted_b_width = max(width + 2, col_a_width * 2)
             actual_width = min(adjusted_b_width, 100)
@@ -3607,7 +3604,7 @@ def set_pdf_links(i, pdf_string):
 def format_pdf_lines(line, pdf, ypos):
     """Identify lines, by length and content, to apply formatting.
 
-    Relatede to `-o pdf` option.
+    Related to `-o pdf` option.
     """
     if format_pdf_csp(line, pdf):
         return
@@ -3699,7 +3696,7 @@ def format_pdf_chunks(chunk, chunk_c, i, pdf):
 def color_pdf_line(line, hcolor, chunks, i, pdf):
     """Locate lines to which a specific color should be applied.
 
-    Relate to `-o pdf` option.
+    Related to `-o pdf` option.
     """
     colon_idx = line.find(": ")
     ln_final = apply_pdf_color(colon_idx, hcolor, line)

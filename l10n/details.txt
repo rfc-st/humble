@@ -2202,7 +2202,7 @@ Error: The HAR file does not contain any valid HTTP response headers.
 Error: The HAR file contains invalid JSON syntax.
 
 [args_lang]
-Error: The '-l' parameter requires the parameters '-u' or '-a'.
+Error: The '-l' parameter requires the parameters '-u', '-a' or '-g'.
 
 [args_useragent]
 Error: The '-ua' parameter requires the parameter '-u'.

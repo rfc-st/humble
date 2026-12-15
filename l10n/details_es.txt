@@ -2203,7 +2203,7 @@ Error: El fichero HAR no contiene cabeceras de respuesta HTTP válidas.
 Error: El fichero HAR contiene sintaxis JSON inválida.
 
 [args_lang]
-Error: Los parámetros '-c' y '-l' requieren de los parámetros '-u' o '-a'. El parámetro '-cicd' requiere el parámetro '-u'.
+Error: El parámetro '-l' requiere de los parámetros '-u', '-a' o '-g'.
 
 [args_useragent]
 Error: El parámetro '-ua' requiere el parámetro '-u'.
