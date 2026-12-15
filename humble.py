@@ -5204,7 +5204,7 @@ if args.output:
     tmp_filename_content = Path(tmp_filename).open("w", encoding="utf8") # noqa: SIM115
     sys.stdout = tmp_filename_content
     export_slice = SLICE_INT[4] if single_export() == "txt" else SLICE_INT[5]
-    export_filename = f"{str(tmp_filename)[:export_slice]}.{output_extension()}"
+    export_filename = f"{tmp_filename[:export_slice]}.{output_extension()}"
 
 # Section '0. Info & HTTP Response Headers'
 print_general_info(unreliable, export_filename)
@@ -5610,7 +5610,7 @@ print_present("attribution-reporting-register-trigger", "[iarrt_h]", "[iarrt]",
               "d")
 
 if header_eligible("cache-control"):
-    cache_header = headers_l.get("cache-control", "").casefold()
+    cache_header = headers_l["cache-control"].casefold()
     if not any(elem in cache_header for elem in t_cachev):
         print_details("[icachev_h]", "[icachev]", "d")
     if "no-store" not in cache_header:
@@ -5918,13 +5918,13 @@ if header_eligible("x-content-type-options"):
 # The short link for this header (https://tinyurl.com/dns-prefetch) resolves to
 # https://blog.compass-security.com/2016/10/bypassing-content-security-policy-with-dns-prefetching/
 if header_eligible("x-dns-prefetch-control") \
-        and headers_l.get("x-dns-prefetch-control") == "on":
+        and headers_l["x-dns-prefetch-control"] == "on":
     print_details("[ixdp_h]", "[ixdp]", "d")
 
 print_present("x-download-options", "[ixdow_h]", "[ixdow]", "m")
 
 if header_eligible("x-frame-options"):
-    xfo_header = headers_l.get("x-frame-options", "")
+    xfo_header = headers_l["x-frame-options"]
     if "," in xfo_header:
         print_details("[ixfo_h]", "[ixfo]", "m")
     if "allow-from" in xfo_header.casefold():
@@ -5935,7 +5935,7 @@ if header_eligible("x-frame-options"):
 print_present("x-pad", "[ixpad_h]", "[ixpad]", "d")
 
 if header_eligible("x-permitted-cross-domain-policies"):
-    permcross_header = headers_l.get("x-permitted-cross-domain-policies", "")
+    permcross_header = headers_l["x-permitted-cross-domain-policies"]
     if not any(elem in permcross_header for elem in t_permcross):
         print_details("[ixpermcross_h]", "[ixpermcross]", "d")
     if "all" in permcross_header:
@@ -5944,11 +5944,11 @@ if header_eligible("x-permitted-cross-domain-policies"):
         print_details("[ixpermcrossd_h]", "[ixpermcrossd]", "d")
 
 if header_eligible("x-pingback") \
-        and headers_l.get("x-pingback", "").endswith("xmlrpc.php"):
+        and headers_l["x-pingback"].endswith("xmlrpc.php"):
     print_details("[ixpb_h]", "[ixpb]", "d")
 
 if header_eligible("x-robots-tag"):
-    robots_header = headers_l.get("x-robots-tag", "").casefold()
+    robots_header = headers_l["x-robots-tag"].casefold()
     if not any(elem in robots_header for elem in t_robots):
         print_details("[ixrobv_h]", "[ixrobv]", "m")
     if "all" in robots_header:
