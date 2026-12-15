@@ -231,7 +231,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_html_s.PNG" alt="(Linux) - Detailed analysis saved as HTML">
 </p>
 <br />
-.: (Linux) - Detailed analysis saved as JSON. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_google.com_20260613_184157_en.json">Example.</a><br />
+.: (Linux) - Detailed analysis saved as JSON. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_google.com_20261215_191102_en.json">Example.</a><br />
 <p></p>
 <p align="center">
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_json_s.PNG" alt="(Linux) - Detailed analysis saved as JSON">

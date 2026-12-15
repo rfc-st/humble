@@ -3284,13 +3284,9 @@ def json_detailed_miss(json_lns, l_miss, json_miss_h, json_miss_d,
 
     Related to `-o json` option.
     """
-    result = json_detailed_group(
+    return json_detailed_group(
         json_lns, lambda line: line in l_miss or line.startswith("(*)"),
         (json_miss_h, json_miss_d, json_miss_r))
-    for e in result:
-        if len(e[json_miss_d]) == 1:
-            e[json_miss_d] = e[json_miss_d][0]
-    return result
 
 
 def json_detailed_fng(json_lns, fingerprint_set):

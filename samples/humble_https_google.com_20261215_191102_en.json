@@ -1,9 +1,13 @@
 {
     "[0. Info]": {
-        "Generator": "https://github.com/rfc-st/humble | v.2026-06-13",
-        "Date": "2026/06/13 - 18:41:57",
+        "Generator": "https://github.com/rfc-st/humble | v.2026-12-15",
+        "Date": "2026/12/15 - 19:11:02",
         "URL": "https://google.com",
-        "File": "humble_https_google.com_20260613_184157_en.json"
+        "Final URL": "https://www.google.com/ (1 redirect)",
+        "Final IP": "142.251.157.119",
+        "Final Code": "200",
+        "Note": "The final URL redirect was analyzed; use the '-df' parameter to change this behavior.",
+        "File": "humble_https_google.com_20261215_191102_en.json"
     },
     "[1. Enabled HTTP Security Headers]": [
         {
@@ -12,7 +16,7 @@
         },
         {
             "Header": "Content-Security-Policy-Report-Only",
-            "Value": "object-src 'none';base-uri 'self';script-src 'nonce-hdlivt7hK-51FrWeiFW5Uw' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp"
+            "Value": "object-src 'none';base-uri 'self';script-src 'nonce-hzoqkvsVMprRJv08Hlon1w' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp"
         },
         {
             "Header": "Content-Type",
@@ -36,7 +40,7 @@
         },
         {
             "Header": "Set-Cookie",
-            "Value": "AEC=AaJma5vcrBnhcs15eEB546YdDpsbL0RPkFx_4HZq2UMQMNk8d3Z3wJVl-w; expires=Thu, 10-Dec-2026 16:41:58 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, __Secure-ENID=34.SE=UE9KRFGzgTIU0upeob16u24rEbC7l7jO8zSGbaW1b_yQu6pPqt_db87t5WC5aqpDnFDzjNV_s_-PM5g_U4nEz25feUNWz1U61HFiqWtmCIm4o9KGVGONgg-TzFq2JOkhtvkMnvRiNGj5B388-TEHMOP4iF83837mf_9Plu0VNn-9E_xrLq7tgqk-Dg0IjzRNn8lOB3gm3nyLy0IBrJH-xJQdt4nmWKWC4KYWG1YMdx_r_4scOn-05vgwV3-8lg; expires=Wed, 14-Jul-2027 09:00:16 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, __Secure-BUCKET=CFE; expires=Thu, 10-Dec-2026 16:41:58 GMT; path=/; domain=.google.com; Secure; HttpOnly"
+            "Value": "SEARCH_SAMESITE=CgQIwqIB; expires=Sun, 13-Jun-2027 18:11:02 GMT; path=/; domain=.google.com; SameSite=strict, AEC=Aaa9EJryrA1jGro3V8Fe5rNALgibckTHg9cPuBN5vd04fJyqF76qLHEIXA; expires=Sun, 13-Jun-2027 18:11:02 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, __Secure-ENID=CpMCCAISxQEBY3DFev6is1w5p86xlA9QeDQBWE0P-PnV-WlFUW74PB2UGSQ-nORr3dCo5tTeJdPr08kbhpbFDKENcRMUC3_dwZF660ghVdVJAPpCOcYCFp0T9D8e_LnjdzvfojyV2m4xo4ssdvXmlab60pbIEJkbzmNsFbzuTdJFnCImVYzfTTPnwgRGlkpbWi_90TnEYyqgx1pCMlfXRSDY0s63k6Cb9jDxmQmXqIHMZEyz7WzhOXa7qM9tj_HuKw2dm0tgCUJ5LLa90CgCMkUB-wj8alj6j77nN8oDlhutcSMSoAwk58X8dgQ8b8IbrqcK3ymE4KRJvJzPx-xDNIeTQ8pSHdUT-qpS7fEV5mzB1xXV1A0; expires=Sat, 15-Jan-2028 10:29:20 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax"
         },
         {
             "Header": "Strict-Transport-Security",
@@ -47,72 +51,90 @@
             "Value": "SAMEORIGIN"
         },
         {
-            "Header": "X-Xss-Protection",
+            "Header": "X-XSS-Protection",
             "Value": "0"
         }
     ],
     "[2. Missing HTTP Security Headers]": [
         {
             "Header": "Clear-Site-Data",
-            "Details": "Clears browsing data (cookies, storage, cache) associated with the requesting website.",
+            "Details": [
+                "Clears browsing data (cookies, storage, cache) associated with the requesting website."
+            ],
             "References": [
                 "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Clear-Site-Data"
             ]
         },
         {
             "Header": "Cross-Origin-Embedder-Policy",
-            "Details": "Prevents documents and workers from loading non-same-origin requests unless allowed.",
+            "Details": [
+                "Prevents documents and workers from loading non-same-origin requests unless allowed."
+            ],
             "References": [
                 "https://mdn.io/Cross-Origin-Embedder-Policy"
             ]
         },
         {
             "Header": "Cross-Origin-Resource-Policy",
-            "Details": "Protect servers against certain cross-origin or cross-site embedding of the returned source.",
+            "Details": [
+                "Protect servers against certain cross-origin or cross-site embedding of the returned source."
+            ],
             "References": [
                 "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cross-Origin_Resource_Policy"
             ]
         },
         {
             "Header": "Content-Security-Policy",
-            "Details": "Detect and mitigate Cross Site Scripting (XSS) and data injection attacks, among others.",
+            "Details": [
+                "Detect and mitigate Cross Site Scripting (XSS) and data injection attacks, among others."
+            ],
             "References": [
                 "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy"
             ]
         },
         {
             "Header": "Integrity-Policy",
-            "Details": "Blocks certain resource types without Subresource Integrity metadata.",
+            "Details": [
+                "Blocks certain resource types without Subresource Integrity metadata."
+            ],
             "References": [
                 "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Integrity-Policy"
             ]
         },
         {
             "Header": "(*) NEL",
-            "Details": "Enables web applications to declare a reporting policy to report errors.",
+            "Details": [
+                "Enables web applications to declare a reporting policy to report errors."
+            ],
             "References": [
                 "https://scotthelme.co.uk/network-error-logging-deep-dive/"
             ]
         },
         {
             "Header": "Referrer-Policy",
-            "Details": "Controls how much referrer information should be included with requests.",
+            "Details": [
+                "Controls how much referrer information should be included with requests."
+            ],
             "References": [
                 "https://scotthelme.co.uk/a-new-security-header-referrer-policy/"
             ]
         },
         {
             "Header": "X-Content-Type-Options",
-            "Details": "Indicate that MIME types in the \"Content-Type\" headers should be followed.",
+            "Details": [
+                "Indicate that MIME types in the \"Content-Type\" headers should be followed."
+            ],
             "References": [
                 "https://mdn.io/X-Content-Type-Options"
             ]
         },
         {
             "Header": "X-Permitted-Cross-Domain-Policies",
-            "Details": "Limit which data external resources (e.g. Adobe Flash/PDF documents), can access on the domain.",
+            "Details": [
+                "Limit which data external resources (e.g. Adobe Flash/PDF documents), can access on the domain."
+            ],
             "References": [
-                "https://owasp.github.io/www-project-secure-headers/response-headers/"
+                "https://secure-headers-project.owasp.org/response-headers/"
             ]
         }
     ],
@@ -124,9 +146,18 @@
     ],
     "[4. Deprecated HTTP Response Headers/Protocols and Insecure Values]": [
         {
+            "Issue": "Accept-CH (Deprecated Values)",
+            "Details": [
+                "These values are deprecated: 'sec-ch-ua-full-version'"
+            ],
+            "References": [
+                "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-CH"
+            ]
+        },
+        {
             "Issue": "Cache-Control (Recommended Values)",
             "Details": [
-                "Enable 'no-cache' and 'no-store' if there are sensitive data in the URL analyzed."
+                "Enable 'no-store' if there are sensitive data in the URL analyzed."
             ],
             "References": [
                 "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
@@ -144,7 +175,7 @@
         {
             "Issue": "Content-Security-Policy-Report-Only (Ignored Header)",
             "Details": [
-                "Use the 'report-to' directive or this header has no effect."
+                "Use 'report-to' exclusively to report policy violations."
             ],
             "References": [
                 "https://mdn.io/Content-Security-Policy-Report-Only"
@@ -178,26 +209,23 @@
             ]
         },
         {
+            "Issue": "Set-Cookie (Insecure Attributes)",
+            "Details": [
+                "Review the cookie 'SEARCH_SAMESITE'.",
+                "'Secure' and 'HttpOnly' must be set on any cookie associated with sensitive data."
+            ],
+            "References": [
+                "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+            ]
+        },
+        {
             "Issue": "Strict-Transport-Security (Recommended Values)",
             "Details": [
                 "Add 'includeSubDomains' and 'max-age' (with 31536000 -one year- as minimum)."
             ],
             "References": [
-                "https://https.cio.gov/hsts/",
+                "https://www.getpagespeed.com/server-setup/security/nginx-hsts",
                 "https://mdn.io/Strict-Transport-Security"
-            ]
-        },
-        {
-            "Issue": "X-XSS-Protection (Deprecated Header)",
-            "Details": [
-                "This header is deprecated in the major web browsers.",
-                "Instead, enforce a strict \"Content-Security-Policy\" header."
-            ],
-            "References": [
-                "https://web.dev/articles/strict-csp",
-                "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP#strict_csp",
-                "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-XSS-Protection",
-                "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/CSP"
             ]
         }
     ],
@@ -208,7 +236,7 @@
     "[6. Browser Compatibility for Enabled HTTP Security Headers]": [
         {
             "Header": "Cache-Control",
-            "Reference": "https://caniuse.com/?search=Cache-Control"
+            "Reference": "https://caniuse.com/mdn-http_headers_cache-control"
         },
         {
             "Header": "Content-Security-Policy-Report-Only",
@@ -216,23 +244,19 @@
         },
         {
             "Header": "Content-Type",
-            "Reference": "https://caniuse.com/?search=Content-Type"
+            "Reference": "https://caniuse.com/mdn-http_headers_content-type"
         },
         {
             "Header": "Cross-Origin-Opener-Policy",
-            "Reference": "https://caniuse.com/?search=Cross-Origin-Opener-Policy"
+            "Reference": "https://caniuse.com/mdn-http_headers_cross-origin-opener-policy"
         },
         {
             "Header": "Permissions-Policy",
-            "Reference": "https://caniuse.com/?search=Permissions-Policy"
-        },
-        {
-            "Header": "Report-To",
-            "Reference": "https://caniuse.com/?search=Report-To"
+            "Reference": "https://caniuse.com/mdn-http_headers_permissions-policy"
         },
         {
             "Header": "Set-Cookie",
-            "Reference": "https://caniuse.com/?search=Set-Cookie"
+            "Reference": "https://caniuse.com/mdn-http_headers_set-cookie"
         },
         {
             "Header": "Strict-Transport-Security",
@@ -240,21 +264,17 @@
         },
         {
             "Header": "X-Frame-Options",
-            "Reference": "https://caniuse.com/?search=X-Frame-Options"
-        },
-        {
-            "Header": "X-XSS-Protection",
-            "Reference": "https://caniuse.com/?search=X-XSS-Protection"
+            "Reference": "https://caniuse.com/mdn-http_headers_x-frame-options"
         }
     ],
     "[7. Analysis Results]": {
-        "Duration": "Done in 0.4 seconds! (changes with respect to the last analysis in parentheses)",
+        "Duration": "Done in 0.38 seconds! (changes with respect to the last analysis in parentheses)",
         "Enabled headers": "11 (First Analysis)",
         "Missing headers": "9 (First Analysis)",
         "Fingerprint headers": "1 (First Analysis)",
-        "Deprecated/Insecure headers": "8 (First Analysis)",
+        "Deprecated/Insecure headers": "9 (First Analysis)",
         "Empty headers": "0 (First Analysis)",
-        "Findings to review": "18 (First Analysis)",
+        "Findings to review": "19 (First Analysis)",
         "Analysis Grade": "D (Review 'Deprecated/Insecure headers')",
         "'(*)' meaning": "Experimental HTTP response directive or header",
         "'(*)' ref": "https://mdn.io/Experimental_deprecated_obsolete",
