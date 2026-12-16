@@ -289,7 +289,10 @@ def check_python_version():
 
 def mask_proxy_credentials(proxy_url):
     """Replace the credentials of a proxy URL with asterisks, if any."""
-    userinfo = urlparse(proxy_url).netloc.rpartition("@")[0]
+    if not proxy_url:
+        return proxy_url
+    target = proxy_url if "://" in proxy_url else f"//{proxy_url}"
+    userinfo = urlparse(target).netloc.rpartition("@")[0]
     if not userinfo:
         return proxy_url
     mask = "****:****" if ":" in userinfo else "****"
