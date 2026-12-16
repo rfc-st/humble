@@ -96,7 +96,7 @@ https://www.acunetix.com/blog/web-security-zone/hardening-nginx/
 https://www.getpagespeed.com/server-setup/nginx-security-headers-the-right-way
 
 [Node.js]
-https://blog.risingstack.com/node-js-security-checklist/
+https://newhost.co.za/blog/security-headers-nextjs-nodejs
 https://blog.logrocket.com/using-helmet-node-js-secure-application/
 https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html
 

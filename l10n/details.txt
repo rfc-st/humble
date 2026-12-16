@@ -1781,7 +1781,7 @@ HTTP Response Headers
 [itwall]
  The '/' scope is too permissive; consider narrowing it.
  Ref: https://mdn.io/Service-Worker-Allowed
- Ref: https://www.zeepalm.com/blog/service-worker-security-best-practices-2024-guide
+ Ref: https://progressivewebapps.com/security/service-worker-security/
 
 [ixpermcrossu]
  The value 'all' could permit any cross-domain requests from Flash and PDF documents.

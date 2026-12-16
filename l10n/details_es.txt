@@ -1782,7 +1782,7 @@ Cabeceras de respuesta HTTP
 [itwall]
  El ámbito '/' es muy permisivo; evalúa el acotarlo.
  Ref: https://mdn.io/Service-Worker-Allowed
- Ref: https://www.zeepalm.com/blog/service-worker-security-best-practices-2024-guide
+ Ref: https://progressivewebapps.com/security/service-worker-security/
 
 [ixpermcrossu]
  El valor 'all' permite peticiones de documentos Flash y PDF entre dominios.

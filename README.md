@@ -625,7 +625,7 @@ And is regularly audited manually using the following tools (for each of them, I
 - <a href="https://github.com/zizmorcore/zizmor" target="_blank">zizmor</a>: `zizmor --offline .github/workflows --min-severity high --no-progress`
 
 
-<a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/20261216_1927_audit-report.html">Example</a> of one of these audits.
+<a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/20261216_2023_audit-report.html">Example</a> of one of these audits.
 
 ## AI-assisted review
 
