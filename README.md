@@ -618,7 +618,7 @@ And is regularly audited manually using the following tools (for each of them, I
 - <a href="https://github.com/joerick/pyinstrument" target="_blank">pyinstrument</a>: `python -m pyinstrument -r html humble.py -u https://google.com`
 - <a href="https://github.com/rubik/radon" target="_blank">radon</a>: `radon cc humble.py -s -a`
 - <a href="https://github.com/dosisod/refurb" target="_blank">Refurb</a>: `refurb humble.py --python-version 3.11`
-- <a href="https://github.com/koalaman/shellcheck" target="_blank">ShellCheck</a>: `shellcheck internal/releases.sh internal/security.sh`
+- <a href="https://github.com/koalaman/shellcheck" target="_blank">ShellCheck</a>: `shellcheck internal/releases.sh internal/audit.sh`
 - <a href="https://github.com/sourcery-ai/sourcery" target="_blank">Sourcery</a>: `sourcery review --config sourcery-security.yaml --verbose humble.py`
 - <a href="https://github.com/netromdk/vermin" target="_blank">vermin</a>: `vermin -t=3.11- --eval-annotations --backport argparse --backport ipaddress --backport typing --no-parse-comments humble.py`
 - <a href="https://github.com/jendrikseipp/vulture" target="_blank">vulture</a>: `vulture --min-confidence 60 humble.py`
