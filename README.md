@@ -622,8 +622,10 @@ And is regularly audited manually using the following tools (for each of them, I
 - <a href="https://github.com/sourcery-ai/sourcery" target="_blank">Sourcery</a>: `sourcery review --config sourcery-security.yaml --verbose humble.py`
 - <a href="https://github.com/netromdk/vermin" target="_blank">vermin</a>: `vermin -t=3.11- --eval-annotations --backport argparse --backport ipaddress --backport typing --no-parse-comments humble.py`
 - <a href="https://github.com/jendrikseipp/vulture" target="_blank">vulture</a>: `vulture --min-confidence 60 humble.py`
+- <a href="https://github.com/zizmorcore/zizmor" target="_blank">zizmor</a>: `zizmor --offline .github/workflows --min-severity high --no-progress`
 
-<a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/20261215_2120_audit-report.html">Example</a> of one of these audits.
+
+<a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/20261216_1927_audit-report.html">Example</a> of one of these audits.
 
 ## AI-assisted review
 
