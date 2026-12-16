@@ -147,7 +147,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 .: (Linux) - Analysis of a raw response file. <a href="https://github.com/rfc-st/humble/raw/master/samples/github_input_file.txt">Example.</a><br />
 <br />
 
-> **Tip:** <a target="_blank" href="https://curl.se/docs/manpage.html#-D">Generating</a> a raw response file; requires curl <a target="_blank" href="https://curl.se/ch/8.16.0.html">8.16</a> or higher:
+> **Tip:** <a target="_blank" href="https://curl.se/docs/manpage.html#-D">Generating</a> a raw response file requires curl <a target="_blank" href="https://curl.se/ch/8.16.0.html">8.16</a> or higher:
 > ```bash
 > curl --dump-header github_input_file.txt https://github.com --out-null -s
 > ```
