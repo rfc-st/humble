@@ -250,6 +250,7 @@ STYLE = (
 TESTSSL_OPTIONS = ("-f", "-g", "-p", "-U", "-s", "--hints")
 
 # Regular expressions patterns
+# https://humble.readthedocs.io/en/latest/regex.html
 RE_PATTERN = (
     r"\((.*?)\)",
     r"(?:(?:\d{1,3}\.){3}\d{1,3}|(?:[0-9A-Fa-f]{0,4}:){2,7}[0-9A-Fa-f]{0,4})",
@@ -5802,7 +5803,7 @@ print_present("public-key-pins", "[ipkp_h]", "[ipkp]", "d")
 print_present("public-key-pins-report-only", "[ipkpr_h]", "[ipkp]", "d")
 
 if header_eligible("referrer-policy"):
-    referrer_check_values(headers_l["referrer-policy"])
+    referrer_check_values(headers_l["referrer-policy"].casefold())
 
 refresh_header = headers_l.get("refresh", "")
 if header_eligible("refresh") \
