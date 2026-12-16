@@ -13,9 +13,9 @@ jobs:
       security-events: write
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Run Vulture
-      uses: gtkacz/vulture-action@1.0.0
+      uses: gtkacz/vulture-action@4b3c4c00a694b2ed650946f80420dbfc69e9ff1b # 1.0.0
       with:
         src: 'humble.py'
         args: '. --min-confidence 60 --exclude "tests,docs"'
