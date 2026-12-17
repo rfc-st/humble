@@ -13,6 +13,7 @@ permissions: {}
 
 jobs:
   bandit-scan:
+    name: Scan
     runs-on: ubuntu-latest
     permissions:
       contents: read
