@@ -14,6 +14,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
 
     - uses: PyCQA/bandit-action@044eb14cd9d9e339d23c8f6511f217824a10a256 # main 2026-10, adds 'python-version' input
       with:
