@@ -77,7 +77,7 @@ Reference/Status/", "https://raw.githubusercontent.com/rfc-st/humble/master/\
 humble.py", "https://github.com/rfc-st/humble")
 DATE_FORMAT = "%Y/%m/%d - %H:%M:%S"
 current_time = datetime.now().astimezone().strftime(DATE_FORMAT)
-local_version = date.fromisoformat("2026-12-16")
+local_version = date.fromisoformat("2026-12-17")
 BANNER_VERSION = f"{URL_LIST[4]} | v.{local_version}"
 
 # Files, path resolution and system directories
@@ -5497,8 +5497,7 @@ t_proxy_auth = ("AWS4-HMAC-SHA256", "Basic", "Bearer", "Concealed", "Digest",
 # https://www.w3.org/TR/referrer-policy/#information-leakage
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
 t_ref_secure = ("same-origin", "strict-origin",
-                "strict-origin-when-cross-origin", "no-referrer",
-                "no-referrer-when-downgrade")
+                "strict-origin-when-cross-origin", "no-referrer")
 t_ref_values = ("no-referrer", "no-referrer-when-downgrade", "origin",
                 "origin-when-cross-origin", "same-origin", "strict-origin",
                 "strict-origin-when-cross-origin", "unsafe-url")
