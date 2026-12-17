@@ -1157,10 +1157,8 @@ def csp_check_values(csp_h, csp_dirs, csp_values):
         print_matched_details("[icskq_h]", "[icskq_s]", ", ".join(
             f"'{keyword}'" for keyword in unquoted), "[icskq]")
     csp_check_hashes(csp_h)
-    if "nonce-" in csp_h.lower():
-        csp_check_nonces(csp_h)
-    if re.search(RE_PATTERN[1], csp_h):
-        csp_check_ip(csp_h)
+    csp_check_nonces(csp_h)
+    csp_check_ip(csp_h)
 
 
 def csp_check_ignored(csp_header):
@@ -1370,11 +1368,9 @@ def csp_print_nonce(nonce, nonce_refs):
 def csp_check_ip(csp_h):
     """`Content-Security-Policy` header check related to IP address values."""
     localhost_ip = ip_address("127.0.0.1")
-    ip_matches = re.findall(RE_PATTERN[1], csp_h)
-    for match in ip_matches:
+    for match in re.findall(RE_PATTERN[1], csp_h):
         with suppress(ValueError):
-            ip_match = ip_address(match)
-            if ip_match != localhost_ip:
+            if ip_address(match) != localhost_ip:
                 print_details("[icsipa_h]", "[icsipa]", "m")
                 break
 
@@ -1563,13 +1559,14 @@ def sts_check_values(sts_header, sts_age, unsafe_scheme):
 
 def referrer_check_values(referrer_header):
     """Check the values of the `Referrer-Policy` header."""
+    ref_values = {value.strip() for value in referrer_header.split(",")}
     if "," in referrer_header:
         print_details("[irefd_h]", "[irefd]", "d")
-    if all(elem not in referrer_header for elem in t_ref_secure):
+    if ref_values.isdisjoint(t_ref_secure):
         print_details("[iref_h]", "[iref]", "d")
-    if "unsafe-url" in referrer_header:
+    if "unsafe-url" in ref_values:
         print_details("[irefi_h]", "[irefi]", "d")
-    if all(elem not in referrer_header for elem in t_ref_values):
+    if ref_values.isdisjoint(t_ref_values):
         print_details("[irefn_h]", "[irefn]", "d")
 
 
@@ -1599,9 +1596,11 @@ def ctype_check_values(ctype_header):
 
 def digest_check_values(digest_header, prefix):
     """Check the algorithms of a digest header; its l10n ids share `prefix`."""
-    if all(elem not in digest_header for elem in t_digest_sec):
+    algorithms = {member.partition("=")[0].strip()
+                  for member in digest_header.split(",")}
+    if algorithms.isdisjoint(t_digest_sec):
         print_details(f"[{prefix}_h]", f"[{prefix}]", "d")
-    if any(elem in digest_header for elem in t_digest_ins):
+    if not algorithms.isdisjoint(t_digest_ins):
         print_details(f"[{prefix}i_h]", f"[{prefix}i]", "d")
 
 
@@ -4549,13 +4548,9 @@ def normalize_output_file(filename):
     """
     base_name = Path(filename).name
     while base_name.lower().endswith(EXPORT_EXTENSIONS):
-        dot_index = base_name.rfind(".")
-        if dot_index <= 0:
-            break
-        base_name = base_name[:dot_index]
+        base_name = base_name[:base_name.rfind(".")]
     if not base_name or base_name.startswith("."):
-        delete_lines()
-        print_error_detail("[export_filename_error]")
+        print_error_detail("[export_filename_error]", clean_lines=True)
     return base_name
 
 
@@ -4755,20 +4750,10 @@ def process_requests_exception(exception):
 
 
 def process_http_error(r):
-    """Print error messages based on HTTP response code during analysis.
-
-    ??? tip
-        `requests` is lazy-loaded to avoid unnecessary overhead.
-    """
-    import requests
-
-    try:
-        r.raise_for_status()
-    except requests.exceptions.HTTPError:
-        status = r.status_code
-        l10n_id = f"[server_{status}]"
-        if ERROR_CODES_MIXED[2] <= status <= ERROR_CODES_MIXED[4]:
-            process_server_error(status, l10n_id)
+    """Print error messages based on HTTP response code during analysis."""
+    status = r.status_code
+    if ERROR_CODES_MIXED[2] <= status <= ERROR_CODES_MIXED[4]:
+        process_server_error(status, f"[server_{status}]")
 
 
 def parse_request_headers(request_headers):
@@ -5324,7 +5309,7 @@ t_csdata = ("cache", "clientHints", "cookies", "executionContexts",
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Digest
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Want-Repr-Digest
 t_digest_sec = ("sha-256", "sha-512")
-t_digest_ins = ("adler", "crc32c", "md5", "sha-1", "unixsum", "unixcksum")
+t_digest_ins = ("adler", "crc32c", "md5", "sha", "unixsum", "unixcksum")
 
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding
 t_cencoding = ("br", "compress", "dcb", "dcz", "deflate", "gzip", "x-gzip",
