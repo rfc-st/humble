@@ -1,8 +1,6 @@
 name: "CodeQL"
 
-permissions:
-  contents: read
-  security-events: write
+permissions: {}
 
 on:
   push:
@@ -17,6 +15,9 @@ jobs:
   analyze:
     name: Analyze
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
 
     steps:
     - name: Checkout repository
