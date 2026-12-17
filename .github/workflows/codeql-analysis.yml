@@ -2,6 +2,10 @@ name: "CodeQL"
 
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   push:
     branches: [master, ]
@@ -17,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      security-events: write
+      security-events: write # Upload the CodeQL results to code scanning
 
     steps:
     - name: Checkout repository

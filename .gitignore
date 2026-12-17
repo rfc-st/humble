@@ -1,3 +1,5 @@
 .vscode/
 internal/
 humble.code-workspace
+codeaudit-report.html
+sourcery-security.yaml
