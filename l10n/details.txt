@@ -1769,7 +1769,7 @@ HTTP Response Headers
  Ref: https://www.w3.org/TR/dbsc/#header-secure-session-registration
 
 [isecsregu_s]
- Browsers ignore algorithms other than 'ES256', 'RS256' and 'none': 
+ Browsers ignore algorithms other than 'ES256', 'ES384', 'RS256' and 'none': 
 
 [isecsregu]
  Ref: https://w3c.github.io/webappsec-dbsc/#header-secure-session-registration

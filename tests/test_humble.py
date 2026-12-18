@@ -1407,10 +1407,10 @@ def test_secure_session_values():
         check=False,
     )
     output = result.stdout + result.stderr
-    assert (""": '(ES384);path="/alt"', 'ES256;path="/bare"', """
+    assert (""": '(PS256);path="/alt"', 'ES256;path="/bare"', """
             """'(RS256);challenge="c2"', """
             """'(ES256 none);path="/p";challenge=c3'\n""") in output
-    assert "'none': 'ES384'\n" in output
+    assert "'none': 'PS256'\n" in output
     assert "(Incorrect Format)" not in output
 
 

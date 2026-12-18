@@ -5298,9 +5298,10 @@ t_csdata = ("cache", "clientHints", "cookies", "executionContexts",
 t_digest_sec = ("sha-256", "sha-512")
 t_digest_ins = ("adler", "crc32c", "md5", "sha", "unixsum", "unixcksum")
 
+# https://www.iana.org/assignments/http-parameters#content-coding
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding
-t_cencoding = ("br", "compress", "dcb", "dcz", "deflate", "gzip", "x-gzip",
-               "zstd")
+t_cencoding = ("aes128gcm", "br", "compress", "dcb", "dcz", "deflate", "exi",
+               "gzip", "pack200-gzip", "x-compress", "x-gzip", "zstd")
 
 # https://wicg.github.io/connection-allowlists/#security
 # https://centralcsp.com/en/docs/web-security/policies/connection-allowlist
@@ -5360,7 +5361,7 @@ t_coepr = ("require-corp", "unsafe-none")
 # https://html.spec.whatwg.org/dev/browsers.html#the-coop-headers
 # https://html.spec.whatwg.org/multipage/browsers.html#cross-origin-opener-policies
 t_coop = ("noopener-allow-popups", "same-origin", "same-origin-allow-popups",
-          "same-origin-plus-COEP", "unsafe-none")
+          "unsafe-none")
 
 # https://mdn.io/Cross-Origin-Resource-Policy
 t_corp = ("cross-origin", "same-origin", "same-site")
@@ -5435,22 +5436,22 @@ t_per_ft = ("accelerometer", "all-screens-capture", "ambient-light-sensor",
             "ch-ua-wow64", "ch-viewport-height", "ch-viewport-width",
             "ch-width", "clipboard-read", "clipboard-write",
             "compute-pressure", "controlled-frame", "cross-origin-isolated",
-            "deferred-fetch", "deferred-fetch-minimal", "device-attributes",
-            "digital-credentials-create", "digital-credentials-get",
-            "direct-sockets", "direct-sockets-multicast", "display-capture",
-            "encrypted-media", "execution-while-not-rendered",
-            "execution-while-out-of-viewport", "focus-without-user-activation",
-            "fullscreen", "gamepad", "geolocation", "gyroscope", "haptics",
-            "hid", "identity-credentials-get", "idle-detection",
-            "keyboard-map", "language-detector", "language-model",
-            "local-fonts", "local-network", "local-network-access",
-            "loopback-network", "magnetometer", "manual-text",
-            "media-playback-while-not-visible", "mediasession", "microphone",
-            "midi", "monetization", "navigation-override",
-            "on-device-speech-recognition", "otp-credentials", "payment",
-            "picture-in-picture", "private-state-token-issuance",
-            "private-state-token-redemption", "publickey-credentials-create",
-            "publickey-credentials-get",
+            "cross-origin-storage", "deferred-fetch", "deferred-fetch-minimal",
+            "device-attributes", "digital-credentials-create",
+            "digital-credentials-get", "direct-sockets",
+            "direct-sockets-multicast", "display-capture", "encrypted-media",
+            "execution-while-not-rendered", "execution-while-out-of-viewport",
+            "focus-without-user-activation", "fullscreen", "gamepad",
+            "geolocation", "gyroscope", "haptics", "hid",
+            "identity-credentials-get", "idle-detection", "keyboard-map",
+            "language-detector", "language-model", "local-fonts",
+            "local-network", "local-network-access", "loopback-network",
+            "magnetometer", "manual-text", "media-playback-while-not-visible",
+            "mediasession", "microphone", "midi", "monetization",
+            "navigation-override", "on-device-speech-recognition",
+            "otp-credentials", "payment", "picture-in-picture",
+            "private-state-token-issuance", "private-state-token-redemption",
+            "publickey-credentials-create", "publickey-credentials-get",
             "publickey-credentials-remote-client-data-json", "rewriter",
             "screen-wake-lock", "semantic-embedder", "serial", "smart-card",
             "speaker-selection", "storage-access", "sub-apps", "summarizer",
@@ -5478,7 +5479,7 @@ t_ref_values = ("no-referrer", "no-referrer-when-downgrade", "origin",
 t_refresh = ("QA==", "@")
 
 # https://w3c.github.io/webappsec-dbsc/
-t_secsreg = ("ES256", "RS256", "none")
+t_secsreg = ("ES256", "ES384", "RS256", "none")
 SECSREG_STRINGS = {"authorization": '"', "challenge": '"', "path": ""}
 
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
@@ -5495,8 +5496,7 @@ t_support_mode = ("credentialed-prerender", "fenced-frame",
                   "uncredentialed-prerender")
 
 # https://www.w3.org/TR/edge-arch/
-t_surrogate = ("content", "extension-directive", "max-age", "no-store",
-               "no-store-remote")
+t_surrogate = ("content", "max-age", "no-store", "no-store-remote")
 
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Trailer
 t_trailer = ("authorization", "cache-control", "content-encoding",

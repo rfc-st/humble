@@ -1770,7 +1770,7 @@ Cabeceras de respuesta HTTP
  Ref: https://www.w3.org/TR/dbsc/#header-secure-session-registration
 
 [isecsregu_s]
- Los navegadores ignoran los algoritmos distintos de 'ES256', 'RS256' y 'none': 
+ Los navegadores ignoran los algoritmos distintos de 'ES256', 'ES384', 'RS256' y 'none': 
 
 [isecsregu]
  Ref: https://w3c.github.io/webappsec-dbsc/#header-secure-session-registration
