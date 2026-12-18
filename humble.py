@@ -716,7 +716,7 @@ def print_analysis_results(totals, max_secl):
     for idx, (literal, total) in enumerate(zip(SECTION_S, totals, strict=True)):
         print(f"{print_detail_s(literal, max_ln=True):<{max_secl}} {total}",
               end="")
-        if idx == 0 and en_cnt == 0:
+        if idx == en_cnt == 0:
             val1 = print_detail_s("[enabled_cnt_w]", max_ln=True)
             val2 = get_detail("[enabled_cnt_wt]")
             print(f"{val1:<{max_secl}} {val2}", end="")
@@ -2095,8 +2095,6 @@ def print_response_headers():
     print_detail_r("[0headers]")
     if not headers:
         print_nosec_headers(enabled=False)
-        print("\n")
-        return
     key_style = (STYLE[6] if single_export() == "pdf" else "") if args.output \
         else STYLE[2]
     for key in sorted(headers, key=str.casefold):
@@ -2397,8 +2395,7 @@ def check_input_traversal(user_input):
 
     Exit if one is found; related to `-of` and `-op` options.
     """
-    input_traversal_ptrn = re.compile(RE_PATTERN[2])
-    if input_traversal_ptrn.search(user_input):
+    if re.search(RE_PATTERN[2], user_input):
         print(f"\n{get_detail('[args_input_traversal]', replace=True)}\
 : ('{user_input}')")
         sys.exit(1)
@@ -3682,9 +3679,7 @@ def format_pdf_chunks(chunk, chunk_c, i, pdf):
     """
     if i > 0:
         chunk = f" {chunk}"
-    if chunk_c == PDF_COLORS[2]:
-        return chunk
-    if i == 1:
+    if i == 1 and chunk_c != PDF_COLORS[2]:
         pdf.set_y(pdf.get_y() - 1)
     return chunk
 
@@ -4410,7 +4405,6 @@ def print_owasp_missing(header_dict):
                      if header.lower() not in headers_l]
     if not missing_owasp:
         print(f"{STYLE[10]}  {get_detail(DIR_MSG[2])}{STYLE[5]}", end="")
-        return []
     for header in missing_owasp:
         prefix = "(*) " if header == "Permissions-Policy" else ""
         print(f"{STYLE[1]}  {prefix}{header}{STYLE[5]}")
@@ -5115,11 +5109,10 @@ if any([args.brief, args.output, args.proxy is not None, args.ret,
 
 skip_set = set()
 humble_skip_file = check_skip_file()
-headers_skipped = args.skip_headers or humble_skip_file
 
 if args.skip_headers == []:
     print_error_detail("[args_skipped]")
-elif headers_skipped:
+elif args.skip_headers or humble_skip_file:
     insecure_headers = get_insecure_checks()
     unsupported_headers, skip_list = \
         get_skipped_unsupported_headers(args.skip_headers, insecure_headers,
@@ -5799,7 +5792,7 @@ if header_eligible("repr-digest"):
 
 seclft_header = headers_l.get("sec-private-state-token-lifetime", "")
 if header_eligible("sec-private-state-token-lifetime") \
-        and not seclft_header.isdigit():
+        and not (seclft_header.isascii() and seclft_header.isdigit()):
     print_details("[iseclft_h]", "[iseclft]", "d")
 
 if header_eligible("secure-session-registration"):
