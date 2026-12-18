@@ -1135,7 +1135,7 @@ def test_unreliable_analysis(capsys):
                          side_effect=slow_request), \
             patch.object(humble_module,
                          "process_http_response") as mock_process:
-        humble_module.process_http_request(None, None, {})
+        humble_module.process_http_request(None, {})
     expected = get_detail("[unreliable_analysis]", replace=True).strip()
     assert expected in capsys.readouterr().out
     assert mock_process.call_args[0][2] is True

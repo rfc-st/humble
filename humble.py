@@ -622,8 +622,7 @@ def get_analysis_results():
     analysis_totals = save_analysis_results(t_cnt)
     current = [en_cnt, m_cnt, f_cnt, i_cnt[0], e_cnt, t_cnt]
     analysis_diff = compare_analysis_results(analysis_totals, current)
-    en_cnt_w = "1" if en_cnt == 0 else None
-    format_analysis_results(*analysis_diff, en_cnt_w=en_cnt_w, t_cnt=t_cnt)
+    format_analysis_results(*analysis_diff, t_cnt=t_cnt)
     analysis_grade = grade_analysis(en_cnt, m_cnt, f_cnt, i_cnt, e_cnt)
     print(get_detail(analysis_grade))
     print_detail("[experimental_header]", 3)
@@ -699,7 +698,7 @@ def compare_analysis_results(analysis_totals, current_counts):
     ]
 
 
-def format_analysis_results(*diff, en_cnt_w, t_cnt):
+def format_analysis_results(*diff, t_cnt):
     """Format differences in the analysis.
 
     Between the last and the current one for the same URL.
@@ -709,15 +708,15 @@ def format_analysis_results(*diff, en_cnt_w, t_cnt):
     totals = [f"{val:>2} ({diff[i]}){new_ln[i]}" for i, val in
               enumerate(results)]
     max_secl = get_max_lnlength(SECTION_S)
-    print_analysis_results(totals, max_secl, en_cnt_w)
+    print_analysis_results(totals, max_secl)
 
 
-def print_analysis_results(totals, max_secl, en_cnt_w):
+def print_analysis_results(totals, max_secl):
     """Print the totals for the current analysis."""
     for idx, (literal, total) in enumerate(zip(SECTION_S, totals, strict=True)):
         print(f"{print_detail_s(literal, max_ln=True):<{max_secl}} {total}",
               end="")
-        if idx == 0 and en_cnt_w:
+        if idx == 0 and en_cnt == 0:
             val1 = print_detail_s("[enabled_cnt_w]", max_ln=True)
             val2 = get_detail("[enabled_cnt_wt]")
             print(f"{val1:<{max_secl}} {val2}", end="")
@@ -4495,8 +4494,6 @@ def analyze_input_file(input_file):
     Related to `-if` option.
     """
     file_path = Path(input_file)
-    input_headers = {}
-    status_code = 0
     try:
         if not file_path.is_file():
             print_error_detail("[args_inputnotfound]")
@@ -4508,9 +4505,7 @@ def analyze_input_file(input_file):
                 print_error_detail("[args_harlines]")
             return input_headers, False, status_code
         with file_path.open(encoding="utf8") as input_source:
-            input_headers, status_code = parse_input_file(
-                input_headers, input_source, status_code,
-            )
+            input_headers, status_code = parse_input_file(input_source)
     except UnicodeDecodeError:
         print_error_detail("[args_inputunicode]")
     except OSError:
@@ -4518,7 +4513,7 @@ def analyze_input_file(input_file):
     return input_headers, False, status_code
 
 
-def parse_input_file(input_headers, input_source, status_code):
+def parse_input_file(input_source):
     """Parse the headers and values of the last response in the file.
 
     A file can hold several responses, one per redirect (e.g. curl with
@@ -4526,6 +4521,7 @@ def parse_input_file(input_headers, input_source, status_code):
 
     Related to `-if` option.
     """
+    input_headers, status_code = {}, 0
     content = input_source.read()
     status_line, *lines = content[content.rfind("\nHTTP/") + 1:].split("\n")
     parts = status_line.split()
@@ -4805,7 +4801,7 @@ def process_request_headers(request_headers):
     return headers, malformed_headers
 
 
-def process_http_request(unreliable, proxy, custom_headers):
+def process_http_request(proxy, custom_headers):
     """Perform an HTTP request using a background thread.
 
     It manages response processing and ensure the target URL is reachable within
@@ -4833,9 +4829,9 @@ def process_http_request(unreliable, proxy, custom_headers):
 
     thread = Thread(target=worker, daemon=True)
     thread.start()
-    if not done.wait(timeout=REQ_TIMEOUT - REQ_WARNING):
+    unreliable = not done.wait(timeout=REQ_TIMEOUT - REQ_WARNING)
+    if unreliable:
         print(get_detail("[unreliable_analysis]"))
-        unreliable = True
     if not done.wait(timeout=REQ_TIMEOUT):
         delete_lines()
         print_error_detail("[e_timeout]", clean_lines=True)
@@ -5159,7 +5155,6 @@ final_url, redirect_count, insecure_hops = None, 0, 0
 added_request_headers = {}
 http_equiv = None
 if args.input_file is None:
-    unreliable = False
     proxy = None
     if args.proxy is not None:
         process_proxy_url(args.proxy)
@@ -5170,7 +5165,7 @@ if args.input_file is None:
         custom_headers.update(added_request_headers)
     (headers, status_code, unreliable, body, is_html, final_url,
      redirect_count, insecure_hops) = (
-        process_http_request(unreliable, proxy, custom_headers)
+        process_http_request(proxy, custom_headers)
     )
     if body and is_html:
         http_equiv = re.findall(RE_PATTERN[8], body, re.IGNORECASE)
