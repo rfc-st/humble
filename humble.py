@@ -3942,7 +3942,7 @@ def format_html_fingerprint(ln, l_fng):
 
     Related to `-o html` option.
     """
-    if ":" in ln or HTML_TAGS[9] in ln or HTML_TAGS[10] in ln:
+    if ":" in ln or HTML_TAGS[9] in ln:
         return ln
     ln_cf = ln.casefold() if args.brief else ln
     if any(i in ln_cf for i in l_fng):
@@ -4441,10 +4441,9 @@ def print_owasp_rec(wrong_owasp, header_dict):
     Related to `-c` option.
     """
     print(f"\n\n{STYLE[0]}{get_detail('[comp_rec_val]')}{STYLE[5]}")
-    for header, _ in sorted(wrong_owasp):
+    for header, _ in wrong_owasp:
         prefix = "(*) " if header == "Permissions-Policy" else ""
-        if rec_val := header_dict.get(header):
-            print(f"{STYLE[10]}  {prefix}{header}{STYLE[4]}: {rec_val}")
+        print(f"{STYLE[10]}  {prefix}{header}{STYLE[4]}: {header_dict[header]}")
 
 
 def parse_har_file(file_path):
