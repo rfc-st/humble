@@ -1,8 +1,6 @@
 colorama>=0.4.6
 defusedcsv>=3.0.0
 fpdf2>=2.8.8
-pytest>=9.0.3
-pytest-cov>=6.2.1
 requests>=2.33.0
 tldextract>=5.1.2
 urllib3>=2.8.0

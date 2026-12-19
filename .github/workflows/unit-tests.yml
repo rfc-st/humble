@@ -26,7 +26,7 @@ jobs:
       with:
         python-version: '3.11'
     - name: Install dependencies
-      run: pip install -r requirements.txt
+      run: pip install -r requirements.txt -r requirements-test.txt
     - name: Run the unit tests
       working-directory: tests
       run: python test_humble.py -l en

@@ -318,6 +318,7 @@ $ git clone https://github.com/rfc-st/humble.git
 $ cd humble
 $ pip install -r requirements.txt
 
+# (Optional) The unit tests need two more dependencies: see the 'Unit tests' section
 # Analyze! :). Linux and Windows examples
 $ python3 humble.py -u https://google.com
 $ py humble.py -u https://google.com
@@ -512,6 +513,13 @@ $ datasets=('https://facebook.com' 'https://github.com' 'https://www.spacex.com'
 > - https://google.com
 > - https://microsoft.com
 
+.: Install the dependencies of the unit tests (only needed once).<br />
+```
+$ cd <humble dir>
+(Linux)   $ pip3 install -r requirements-test.txt
+(Windows) $ pip install -r requirements-test.txt
+```
+
 .: (Linux) - All tests passed successfully (showing all messages in English).<br />
 ```
 $ cd <humble dir>
@@ -614,7 +622,7 @@ And is regularly audited manually using the following tools (for each of them, I
 - <a href="https://github.com/nocomplexity/codeaudit" target="_blank">Codeaudit</a>: `codeaudit filescan humble.py --n`
 - <a href="https://github.com/rohaquinlop/complexipy" target="_blank">Complexipy</a>: `complexipy . --exclude /home/bluesman/humble/tests`
 - <a href="https://github.com/opengrep/opengrep" target="_blank">opengrep</a>: `opengrep scan --taint-intrafile --config /home/bluesman/opengrep-rules/python humble.py`
-- <a href="https://github.com/pypa/pip-audit" target="_blank">pip-audit</a>: `pip-audit -r requirements.txt`
+- <a href="https://github.com/pypa/pip-audit" target="_blank">pip-audit</a>: `pip-audit -r requirements.txt -r requirements-test.txt`
 - <a href="https://github.com/joerick/pyinstrument" target="_blank">pyinstrument</a>: `python -m pyinstrument -r html humble.py -u https://google.com`
 - <a href="https://github.com/rubik/radon" target="_blank">radon</a>: `radon cc humble.py -s -a`
 - <a href="https://github.com/dosisod/refurb" target="_blank">Refurb</a>: `refurb humble.py --python-version 3.11`

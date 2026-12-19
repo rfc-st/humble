@@ -373,7 +373,6 @@ Reading aid for the symbols used below:
 - **Why `humble` needs it:** those lines are written to the PDF with one directive per line and the directives in bold, instead of being cut every 102 characters.
 - **Matches:** ` (humble_pdf_style)content-security-policy: default-src 'self'`
 
-
 ### RE_PATTERN[27]
 
 ```text
