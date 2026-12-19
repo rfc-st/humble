@@ -77,7 +77,7 @@ Reference/Status/", "https://raw.githubusercontent.com/rfc-st/humble/master/\
 humble.py", "https://github.com/rfc-st/humble")
 DATE_FORMAT = "%Y/%m/%d - %H:%M:%S"
 current_time = datetime.now().astimezone().strftime(DATE_FORMAT)
-local_version = date.fromisoformat("2026-12-18")
+local_version = date.fromisoformat("2026-12-19")
 BANNER_VERSION = f"{URL_LIST[4]} | v.{local_version}"
 
 # Files, path resolution and system directories
@@ -2772,11 +2772,11 @@ def build_cicd_info(info_lines):
     return info
 
 
-def build_cicd_totals(tmp_filename, info_lines, totals, threshold=None):
+def build_cicd_totals(tmp_filename, info_lines, totals, threshold):
     """Build the CI/CD totals from analysis metadata and section totals.
 
-    If `threshold` is provided, appends a 'Security Gate' field with pass/fail
-    status; related to `-cicd GRADE` option.
+    If `threshold` is not `None`, appends a 'Security Gate' field with
+    pass/fail status; related to `-cicd GRADE` option.
     """
     return {
         get_detail("[cicd_info]", replace=True): build_cicd_info(info_lines),
@@ -2792,6 +2792,7 @@ def build_cicd_totals(tmp_filename, info_lines, totals, threshold=None):
             if threshold is not None else {}
         ),
     }
+
 
 def fetch_cicd_grade(totals):
     """Fetch the analysis grade from the totals.
@@ -2926,7 +2927,7 @@ def write_csv_content(csv_file, txt_source):
 
 
 def generate_csv(final_filename, temp_filename, *, to_xlsx=False,
-                 export_all=False, content=None):
+                 export_all, content):
     """Export to CSV and XLSX and exit.
 
     Related to `-o csv` option.
@@ -2971,7 +2972,7 @@ def fix_xlsx_all_export(csv_filename, export_all):
                                             encoding="utf8")
 
 
-def generate_xlsx(final_filename, temp_filename, *, export_all=False):
+def generate_xlsx(final_filename, temp_filename, *, export_all):
     """XLSX spreadsheet export of the analysis and exit.
 
     Related to `-o xlsx` option.
@@ -3108,8 +3109,7 @@ def parse_sections(txt_sections, writer):
     return data
 
 
-def generate_json(final_filename, temp_filename, *, export_all=False,
-                  content=None):
+def generate_json(final_filename, temp_filename, *, export_all, content):
     """JSON export of a brief or detailed analysis and exit.
 
     Related to `-o json` option.
@@ -3449,15 +3449,13 @@ def set_pdf_file(pdf):
 
 def set_pdf_metadata(pdf):
     """Set metadata values for a PDF export; related to `-o pdf` option."""
-    title = f"{get_detail('[pdf_meta_title]', replace=True)} {URL}"
-    git_urlc = BANNER_VERSION
-    pdf.set_author(git_urlc)
-    pdf.set_creator(git_urlc)
+    pdf.set_author(BANNER_VERSION)
+    pdf.set_creator(BANNER_VERSION)
     pdf.set_keywords(get_detail(METADATA_S[0], replace=True))
-    pdf.set_lang(get_detail("[pdf_meta_language]"))
+    pdf.set_lang(get_detail("[pdf_meta_language]", replace=True))
     pdf.set_subject(get_detail(METADATA_S[1], replace=True))
-    pdf.set_title(title)
-    pdf.set_producer(git_urlc)
+    pdf.set_title(f"{get_detail('[pdf_meta_title]', replace=True)} {URL}")
+    pdf.set_producer(BANNER_VERSION)
 
 
 def set_pdf_content(content, ctx):
@@ -4220,8 +4218,7 @@ def parse_md(content):
     return re.sub(MD_BLANKS, "\n\n", "\n".join(markdown)).rstrip() + "\n"
 
 
-def generate_md(final_filename, temp_filename, *, export_all=False,
-                content=None):
+def generate_md(final_filename, temp_filename, *, export_all, content):
     """Markdown export of a brief or detailed analysis and exit.
 
     Related to `-o md` option.
@@ -4232,8 +4229,7 @@ def generate_md(final_filename, temp_filename, *, export_all=False,
     finalize_export(final_filename, temp_filename, "md", export_all)
 
 
-def generate_xml(final_filename, temp_filename, *, export_all=False,
-                 content=None):
+def generate_xml(final_filename, temp_filename, *, export_all, content):
     """XML export of a brief or detailed analysis, related to `-o xml` option.
 
     Sections, entries and values follow the structure of the JSON export.
@@ -4651,11 +4647,10 @@ def build_http_session(*, with_credentials=False):
             kwargs["ssl_context"] = context
             return super().init_poolmanager(*args, **kwargs)
 
-    session = (build_credentials_session() if with_credentials else
-               requests.Session())
-    session.mount("https://",
-                  HTTPAdapter() if with_credentials else SSLContextAdapter())
-    session.mount("http://", HTTPAdapter())
+    if with_credentials:
+        return build_credentials_session()
+    session = requests.Session()
+    session.mount("https://", SSLContextAdapter())
     return session
 
 
