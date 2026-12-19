@@ -52,6 +52,7 @@ import pytest
 from requests import Request
 from requests.adapters import HTTPAdapter
 from requests.exceptions import RequestException
+from requests.utils import get_netrc_auth
 
 ASSERT_STR = ["error", "Error"]
 EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
@@ -81,10 +82,10 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_export_path_kept]", "[test_export_filename]",
                  "[test_export_html_scheme]", "[test_export_pdf_markers]",
                  "[test_credentials_downgrade]",
-                 "[test_credentials_cookie_redirect]", "[test_clean_values]",
-                 "[test_uncommon_values]", "[test_uncommon_values_http]",
-                 "[test_meta_values]", "[test_brief_findings]",
-                 "[test_permissions_features]"]
+                 "[test_credentials_cookie_redirect]", "[test_netrc_ignored]",
+                 "[test_clean_values]", "[test_uncommon_values]",
+                 "[test_uncommon_values_http]", "[test_meta_values]",
+                 "[test_brief_findings]", "[test_permissions_features]"]
 HUMBLE_TESTS_DIR = Path(__file__).parent
 HUMBLE_TEMP_HISTORY = HUMBLE_TESTS_DIR / "analysis_h.txt"
 HUMBLE_TEMP_PREFIX = "humble_"
@@ -1703,6 +1704,18 @@ def test_credentials_cookie_redirect():
     session.rebuild_auth(other_host, response)
     assert same_host.headers.get("Cookie") == "session=1"
     assert "Cookie" not in other_host.headers
+
+
+def test_netrc_ignored(tmp_path, monkeypatch):
+    """Verify credentials stored in a netrc file are never sent."""
+    (tmp_path / ".netrc").write_text(
+        "machine example.com login test password test\n", encoding="utf8")
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    monkeypatch.delenv("NETRC", raising=False)
+    with suppress(SystemExit):
+        _spec.loader.exec_module(humble_module)
+    assert get_netrc_auth("https://example.com/") is None
 
 
 def test_clean_values():

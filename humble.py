@@ -43,6 +43,7 @@ from io import StringIO
 from ipaddress import ip_address
 from itertools import chain, islice, takewhile
 from json import dump, dumps, load
+from os import environ
 from pathlib import Path
 from shutil import which
 from socket import create_connection, getaddrinfo
@@ -147,6 +148,8 @@ REQ_TIMEOUT = 15
 REQ_WARNING = 6
 BODY_LIMIT = 65536
 XFRAME_CHECK = "X-Frame-Options ("
+# 'requests' must not send the credentials stored in a netrc file
+environ["NETRC"] = ""
 
 # Index matching, localization (l10n) and sections
 DIR_MSG = ("[icsp_s]", "[icsp_si]", "[no_warnings]")

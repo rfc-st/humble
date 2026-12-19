@@ -2824,6 +2824,9 @@ Generador
 [test_credentials_cookie_redirect]
  verifica que la cabecera de petición 'Cookie' se mantenga en las redirecciones al mismo host y se descarte al cambiar de host.
 
+[test_netrc_ignored]
+ verifica que nunca se envíen las credenciales guardadas en un fichero netrc.
+
 [test_clean_values]
  verifica que los valores correctos de varias cabeceras no generen hallazgos.
 
