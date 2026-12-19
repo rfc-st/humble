@@ -120,6 +120,7 @@ EXP_HEADERS = (
 )
 FORCED_CIPHERS = "HIGH:!DH:!aNULL"
 CREDENTIAL_HEADERS = frozenset({"authorization", "cookie"})
+REDIRECT_HEADERS = frozenset({"cookie", "proxy-authorization", "user-agent"})
 REQ_EXCEPTIONS = {
     "ChunkedEncodingError": "[e_chunk]",
     "ConnectionError": "[e_connection]",
@@ -274,6 +275,8 @@ RE_PATTERN = (
     r"(^[^\S\n]*\n)(?:[^\S\n]*(?:\n|$))+", r'^[^",]*(?:"[^"]*"[^",]*)*',
     (r" \(humble_(?:pdf|sec)_style\)"
      r"((?i:content-security-policy)[^:]*): (.*)"),
+    (r"(?i)^[^:]*(?:auth|credential|key|password|secret|session|token)|"
+     r"(?<![\w-])(?=[a-z_-]*\d)[\w-]{20,}"),
 )
 
 
@@ -4622,12 +4625,10 @@ def build_http_session(*, with_credentials=False):
         (`CREDENTIAL_HEADERS`), which must never travel in cleartext.
 
     ??? tip
-        `ssl`, `requests` and `HTTPAdapter` are lazy-loaded to avoid unnecessary
-        overhead.
+        `ssl` and `HTTPAdapter` are lazy-loaded to avoid unnecessary overhead.
     """
     import ssl
 
-    import requests
     from requests.adapters import HTTPAdapter
 
     class SSLContextAdapter(HTTPAdapter):
@@ -4650,19 +4651,20 @@ def build_http_session(*, with_credentials=False):
             kwargs["ssl_context"] = context
             return super().init_poolmanager(*args, **kwargs)
 
-    if with_credentials:
-        return build_credentials_session()
-    session = requests.Session()
-    session.mount("https://", SSLContextAdapter())
+    session = build_credentials_session(with_credentials=with_credentials)
+    if not with_credentials:
+        session.mount("https://", SSLContextAdapter())
     return session
 
 
-def build_credentials_session():
-    """Build the session used when the request headers include credentials.
+def build_credentials_session(*, with_credentials=True):
+    """Build the session that keeps credentials on the analyzed host.
 
-    It refuses redirects to HTTP URLs and keeps the `Cookie` request header
-    on redirects to the same host (`requests` drops it on every hop), with
-    the host rule applied to the `Authorization` header (`should_strip_auth`).
+    Request headers that look like credentials (`strip_request_headers`) are
+    not sent on redirects to another host or from HTTPS to HTTP, the rule of
+    the `Authorization` header (`should_strip_auth`). With `with_credentials`
+    it also refuses redirects to HTTP URLs and keeps the `Cookie` request
+    header on redirects to the same host (`requests` drops it on every hop).
 
     ??? tip
         `requests` is lazy-loaded to avoid unnecessary overhead.
@@ -4670,19 +4672,29 @@ def build_credentials_session():
     import requests
 
     class CredentialsSession(requests.Session):
-        """Session that refuses to follow redirects to HTTP URLs."""
+        """Session that keeps credentials off HTTP URLs and other hosts."""
 
         def rebuild_auth(self, prepared_request, response):
             """Raise an exception before credentials are sent over HTTP."""
-            if prepared_request.url.startswith("http:"):
+            if with_credentials and prepared_request.url.startswith("http:"):
                 raise CredentialsDowngradeError
             super().rebuild_auth(prepared_request, response)
-            cookie = response.request.headers.get("Cookie")
-            if cookie and not self.should_strip_auth(response.request.url,
-                                                     prepared_request.url):
-                prepared_request.headers["Cookie"] = cookie
+            if self.should_strip_auth(response.request.url,
+                                      prepared_request.url):
+                strip_request_headers(prepared_request.headers)
+            elif with_credentials and "Cookie" in response.request.headers:
+                prepared_request.headers["Cookie"] = (
+                    response.request.headers["Cookie"])
 
     return CredentialsSession()
+
+
+def strip_request_headers(headers):
+    """Remove the request headers that look like credentials."""
+    for name in [name for name, value in headers.items()
+                 if name.casefold() not in REDIRECT_HEADERS
+                 and re.search(RE_PATTERN[27], f"{name}:{value}")]:
+        del headers[name]
 
 
 def make_http_request(custom_headers, proxy):

@@ -2849,6 +2849,9 @@ Generator
 [test_netrc_ignored]
  verify credentials stored in a netrc file are never sent.
 
+[test_request_headers_redirect]
+ verify request headers that look like credentials are not sent to another host.
+
 [test_clean_values]
  verify legal values of several headers raise no findings.
 

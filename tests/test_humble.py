@@ -83,9 +83,10 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_export_html_scheme]", "[test_export_pdf_markers]",
                  "[test_credentials_downgrade]",
                  "[test_credentials_cookie_redirect]", "[test_netrc_ignored]",
-                 "[test_clean_values]", "[test_uncommon_values]",
-                 "[test_uncommon_values_http]", "[test_meta_values]",
-                 "[test_brief_findings]", "[test_permissions_features]"]
+                 "[test_request_headers_redirect]", "[test_clean_values]",
+                 "[test_uncommon_values]", "[test_uncommon_values_http]",
+                 "[test_meta_values]", "[test_brief_findings]",
+                 "[test_permissions_features]"]
 HUMBLE_TESTS_DIR = Path(__file__).parent
 HUMBLE_TEMP_HISTORY = HUMBLE_TESTS_DIR / "analysis_h.txt"
 HUMBLE_TEMP_PREFIX = "humble_"
@@ -1716,6 +1717,28 @@ def test_netrc_ignored(tmp_path, monkeypatch):
     with suppress(SystemExit):
         _spec.loader.exec_module(humble_module)
     assert get_netrc_auth("https://example.com/") is None
+
+
+def test_request_headers_redirect():
+    """Verify request headers that look like credentials keep their host."""
+    with suppress(SystemExit):
+        _spec.loader.exec_module(humble_module)
+    session = humble_module.build_http_session()
+    headers = {"Origin": "https://a.example", "User-Agent": "a" * 19 + "1",
+               "X-Api-Key": "value", "X-Custom": "b" * 19 + "2"}
+    response = MagicMock()
+    response.request = Request("GET", "https://example.com/").prepare()
+    same_host = Request("GET", "https://example.com/final",
+                        headers=headers).prepare()
+    other_host = Request("GET", "https://other.example/",
+                         headers=headers).prepare()
+    http_host = Request("GET", "http://example.com/", headers=headers).prepare()
+    session.rebuild_auth(same_host, response)
+    session.rebuild_auth(other_host, response)
+    session.rebuild_auth(http_host, response)
+    assert list(same_host.headers) == list(headers)
+    assert list(other_host.headers) == ["Origin", "User-Agent"]
+    assert list(http_host.headers) == ["Origin", "User-Agent"]
 
 
 def test_clean_values():

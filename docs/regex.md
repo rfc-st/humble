@@ -373,6 +373,19 @@ Reading aid for the symbols used below:
 - **Why `humble` needs it:** those lines are written to the PDF with one directive per line and the directives in bold, instead of being cut every 102 characters.
 - **Matches:** ` (humble_pdf_style)content-security-policy: default-src 'self'`
 
+
+### RE_PATTERN[27]
+
+```text
+(?i)^[^:]*(?:auth|credential|key|password|secret|session|token)|(?<![\w-])(?=[a-z_-]*\d)[\w-]{20,}
+```
+
+- **Needed by:** [`strip_request_headers`][humble.strip_request_headers], called by [`build_credentials_session`][humble.build_credentials_session] (`-H` option), on each request header written as `name:value`.
+- **What it does:** finds a header whose name contains `auth`, `credential`, `key`, `password`, `secret`, `session` or `token`, in any case, or a run of 20 or more letters, digits, `_` and `-` that includes at least one digit.
+- **Values it looks for:** request headers that look like credentials, by their name (`X-Api-Key`, `PRIVATE-TOKEN`) or by their value (API keys, hashes, JWT).
+- **Why `humble` needs it:** those headers are not sent when a redirect leads to another host or from HTTPS to HTTP, so a secret typed for one site never reaches a different one.
+- **Matches:** `X-Api-Key:value`, `X-Custom:0123456789abcdef0123`
+
 <br />
 <aside class="md-source-file">
 <span class="md-source-file__fact">
