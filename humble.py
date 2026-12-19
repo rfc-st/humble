@@ -4622,13 +4622,15 @@ def build_http_session(*, with_credentials=False):
 
         They are enforced, and redirects to HTTP URLs refused, when the
         request headers (`-H` option) include credentials
-        (`CREDENTIAL_HEADERS`), which must never travel in cleartext.
+        (`credential_request`), which must never travel in cleartext.
 
     ??? tip
-        `ssl` and `HTTPAdapter` are lazy-loaded to avoid unnecessary overhead.
+        `ssl`, `requests` and `HTTPAdapter` are lazy-loaded to avoid unnecessary
+        overhead.
     """
     import ssl
 
+    import requests
     from requests.adapters import HTTPAdapter
 
     class SSLContextAdapter(HTTPAdapter):
@@ -4651,20 +4653,21 @@ def build_http_session(*, with_credentials=False):
             kwargs["ssl_context"] = context
             return super().init_poolmanager(*args, **kwargs)
 
-    session = build_credentials_session(with_credentials=with_credentials)
-    if not with_credentials:
-        session.mount("https://", SSLContextAdapter())
+    if with_credentials:
+        return build_credentials_session()
+    session = requests.Session()
+    session.mount("https://", SSLContextAdapter())
     return session
 
 
-def build_credentials_session(*, with_credentials=True):
-    """Build the session that keeps credentials on the analyzed host.
+def build_credentials_session():
+    """Build the session used when the request headers include credentials.
 
-    Request headers that look like credentials (`strip_request_headers`) are
-    not sent on redirects to another host or from HTTPS to HTTP, the rule of
-    the `Authorization` header (`should_strip_auth`). With `with_credentials`
-    it also refuses redirects to HTTP URLs and keeps the `Cookie` request
-    header on redirects to the same host (`requests` drops it on every hop).
+    It refuses redirects to HTTP URLs. On redirects to another host the
+    request headers that look like credentials are not sent
+    (`strip_request_headers`), the rule of the `Authorization` header
+    (`should_strip_auth`); on the others the `Cookie` request header is kept
+    (`requests` drops it on every hop).
 
     ??? tip
         `requests` is lazy-loaded to avoid unnecessary overhead.
@@ -4676,13 +4679,13 @@ def build_credentials_session(*, with_credentials=True):
 
         def rebuild_auth(self, prepared_request, response):
             """Raise an exception before credentials are sent over HTTP."""
-            if with_credentials and prepared_request.url.startswith("http:"):
+            if prepared_request.url.startswith("http:"):
                 raise CredentialsDowngradeError
             super().rebuild_auth(prepared_request, response)
             if self.should_strip_auth(response.request.url,
                                       prepared_request.url):
                 strip_request_headers(prepared_request.headers)
-            elif with_credentials and "Cookie" in response.request.headers:
+            elif "Cookie" in response.request.headers:
                 prepared_request.headers["Cookie"] = (
                     response.request.headers["Cookie"])
 
@@ -4695,6 +4698,14 @@ def strip_request_headers(headers):
                  if name.casefold() not in REDIRECT_HEADERS
                  and re.search(RE_PATTERN[27], f"{name}:{value}")]:
         del headers[name]
+
+
+def credential_request(headers):
+    """Check if the request headers are credentials or look like them."""
+    return not CREDENTIAL_HEADERS.isdisjoint(map(str.casefold, headers)) or any(
+        name.casefold() not in REDIRECT_HEADERS
+        and re.search(RE_PATTERN[27], f"{name}:{value}")
+        for name, value in headers.items())
 
 
 def make_http_request(custom_headers, proxy):
@@ -4710,8 +4721,7 @@ def make_http_request(custom_headers, proxy):
     from urllib3 import disable_warnings
 
     disable_warnings()
-    with_credentials = not CREDENTIAL_HEADERS.isdisjoint(map(str.casefold,
-                                                             custom_headers))
+    with_credentials = credential_request(custom_headers)
     try:
         r = build_http_session(with_credentials=with_credentials).get(
             URL,
@@ -4770,8 +4780,7 @@ def parse_request_headers(request_headers):
         sys.exit(1)
     if args.user_agent and "user-agent" in map(str.lower, headers):
         print_error_detail("[args_useragent_header]", clean_lines=True)
-    if urlparse(URL).scheme == "http" and not CREDENTIAL_HEADERS.isdisjoint(
-            map(str.casefold, headers)):
+    if urlparse(URL).scheme == "http" and credential_request(headers):
         print_error_detail("[e_credentials_http]", clean_lines=True)
     return headers
 

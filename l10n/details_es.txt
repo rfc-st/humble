@@ -1119,10 +1119,10 @@ Cabeceras de respuesta HTTP
  Error: Al descodificar el contenido de la respuesta.
 
 [e_downgrade]
- Error: Redirección a una URL HTTP rechazada; las cabeceras de petición 'Authorization' o 'Cookie' (parámetro '-H') no deben enviarse en claro.
+ Error: Redirección a una URL HTTP rechazada; las cabeceras de petición con credenciales (parámetro '-H') no deben enviarse en claro.
 
 [e_credentials_http]
- Error: Las cabeceras de petición 'Authorization' o 'Cookie' (parámetro '-H') requieren una URL HTTPS; no deben enviarse en claro.
+ Error: Las cabeceras de petición con credenciales (parámetro '-H') requieren una URL HTTPS; no deben enviarse en claro.
 
 [e_mschema]
  Error: Incluye un esquema válido ('http://' o 'https://') en la URL.

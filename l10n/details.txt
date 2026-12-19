@@ -1118,10 +1118,10 @@ HTTP Response Headers
  Error: Failed to decode response content.
 
 [e_downgrade]
- Error: Redirect to an HTTP URL refused; 'Authorization' or 'Cookie' request headers ('-H' option) must not be sent in cleartext.
+ Error: Redirect to an HTTP URL refused; request headers with credentials ('-H' option) must not be sent in cleartext.
 
 [e_credentials_http]
- Error: 'Authorization' or 'Cookie' request headers ('-H' option) require an HTTPS URL; they must not be sent in cleartext.
+ Error: Request headers with credentials ('-H' option) require an HTTPS URL; they must not be sent in cleartext.
 
 [e_mschema]
  Error: Include a valid scheme ('http://' or 'https://') in the URL.

@@ -654,6 +654,11 @@ HELPER_CASES = (
     ("count_insecure_hops", (["http://a.com", "https://a.com"],), 0),
     ("count_insecure_hops", (["http://a.com", "https://a.com",
                               "http://a.com"],), 1),
+    ("credential_request", ({"X-Api-Key": "value"},), True),
+    ("credential_request", ({"X-Custom": "b" * 19 + "2"},), True),
+    ("credential_request", ({"cookie": "a=b"},), True),
+    ("credential_request", ({"Origin": "https://a.com",
+                             "User-Agent": "a" * 19 + "1"},), False),
     ("csp_valid_hash", ("sha256", "hum=ble"), False),
     ("csp_valid_hash", ("sha256", "hümble"), False),
     ("csp_valid_hash",
@@ -1723,7 +1728,7 @@ def test_request_headers_redirect():
     """Verify request headers that look like credentials keep their host."""
     with suppress(SystemExit):
         _spec.loader.exec_module(humble_module)
-    session = humble_module.build_http_session()
+    session = humble_module.build_credentials_session()
     headers = {"Origin": "https://a.example", "User-Agent": "a" * 19 + "1",
                "X-Api-Key": "value", "X-Custom": "b" * 19 + "2"}
     response = MagicMock()
@@ -1732,14 +1737,10 @@ def test_request_headers_redirect():
                         headers=headers).prepare()
     other_host = Request("GET", "https://other.example/",
                          headers=headers).prepare()
-    http_host = Request("GET", "http://example.com/", headers=headers).prepare()
     session.rebuild_auth(same_host, response)
     session.rebuild_auth(other_host, response)
-    session.rebuild_auth(http_host, response)
     assert list(same_host.headers) == list(headers)
     assert list(other_host.headers) == ["Origin", "User-Agent"]
-    assert list(http_host.headers) == ["Origin", "User-Agent"]
-
 
 def test_clean_values():
     """Verify legal values of several headers raise no findings."""
