@@ -484,60 +484,87 @@ want to contribute?:
 
 ## Advanced usage (Linux)
 
+<details>
+<summary><b>Advanced usage examples</b> (7 screenshots)</summary>
+<br />
+
 .: Show only the deprecated headers/protocols and insecure values.<br />
 
 ```
 $ python3 humble.py -u https://en.wikipedia.org/ | sed -n '/\[4/,/^\[5/ { /^\[5/!p }' | sed '$d' | sed $'1i \n'
 ```
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_3.jpg" alt="Show only the deprecated headers/protocols and insecure values (Linux)">
 
+<p align="center">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_3.jpg" alt="Show only the deprecated headers/protocols and insecure values (Linux)">
+</p>
+<br />
 
 .: Check for HTTP client errors (4XX).<br />
 
 ```
 $ python3 humble.py -u https://www.google.com/404 | grep -A1 -B5 'Note : \|Nota : ' --color=never
 ```
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_4.jpg" alt="Check for HTTP client errors (4XX) (Linux)">
 
+<p align="center">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_4.jpg" alt="Check for HTTP client errors (4XX) (Linux)">
+</p>
+<br />
 
 .: Analyze multiple URLs and save the results as PDFs; thanks <a href="https://www.linkedin.com/in/eduardo-boronat/">Eduardo</a> for this example!.<br />
 
 ```
 $ datasets=('https://facebook.com' 'https://github.com' 'https://www.spacex.com'); for dataset in "${datasets[@]}"; do python3 humble.py -u "$dataset" -o pdf; done
 ```
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_5.jpg" alt="Analyze multiple URLs and save the results as PDFs">
 
+<p align="center">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_5.jpg" alt="Analyze multiple URLs and save the results as PDFs">
+</p>
+<br />
 
 .: Show only the grade of an analysis.<br />
 
 ```
 $ python3 humble.py -u https://en.wikipedia.org -b | awk -F': +' '/Analysis Grade/ {print "\n" $2}'
 ```
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_6.jpg" alt="Show only the grade of an analysis">
 
+<p align="center">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_6.jpg" alt="Show only the grade of an analysis">
+</p>
+<br />
 
 .: Show all the findings of a single header, with their details and references.<br />
 
 ```
 $ python3 humble.py -u https://en.wikipedia.org | awk -v RS= -v ORS='\n\n' 'BEGIN {printf "\n"} /Content-Security-Policy \(/'
 ```
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_7.jpg" alt="Show all the findings of a single header, with their details and references">
 
+<p align="center">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_7.jpg" alt="Show all the findings of a single header, with their details and references">
+</p>
+<br />
 
 .: Count the deprecated/insecure findings per header.<br />
 
 ```
 $ python3 humble.py -u https://google.com -b | sed -n '/^\[4\./,/^\[5\./p' | grep -oE '[A-Za-z0-9-]+ \(' | tr -d ' (' | sort | uniq -c | sort -rn | sed $'1i \n'
 ```
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_8.jpg" alt="Count the deprecated/insecure findings per header">
 
+<p align="center">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_8.jpg" alt="Count the deprecated/insecure findings per header">
+</p>
+<br />
 
 .: List the missing headers in a single line, separated by commas.<br />
 
 ```
 $ python3 humble.py -u https://en.wikipedia.org -b | sed -n '/^\[2\./,/^\[3\./p' | grep -v '^\[' | sed '/^$/d; s/^ (\*)//; s/^ //' | paste -sd, - | sed $'1i \n'
 ```
+
+<p align="center">
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_9.jpg" alt="List the missing headers in a single line, separated by commas">
+</p>
+<br />
+</details>
 
 
 ## Unit tests
