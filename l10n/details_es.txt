@@ -357,7 +357,7 @@
 
 [idig]
  Esta cabecera está obsoleta.
- Ref: https://http.dev/digest
+ Ref: https://www.rfc-editor.org/rfc/rfc9530.html#section-1.3
 
 [idocp_h]
  Document-Policy (Sin directivas adecuadas)
@@ -1465,8 +1465,8 @@ Cabeceras de respuesta HTTP
  Y no permita esquemas inseguros, sin encriptar: 
 
 [icsh_b]
- Ref: https://http.dev/wss
  Ref: https://www.cloudflare.com/learning/ssl/why-is-http-not-secure/
+ Ref: https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html
 
 [icsw]
  Y limite orígenes permisivos: 
@@ -1782,7 +1782,7 @@ Cabeceras de respuesta HTTP
 [itwall]
  El ámbito '/' es muy permisivo; evalúa el acotarlo.
  Ref: https://mdn.io/Service-Worker-Allowed
- Ref: https://progressivewebapps.com/security/service-worker-security/
+ Ref: https://w3c.github.io/ServiceWorker/#path-restriction
 
 [ixpermcrossu]
  El valor 'all' permite peticiones de documentos Flash y PDF entre dominios.
