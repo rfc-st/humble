@@ -507,6 +507,39 @@ $ datasets=('https://facebook.com' 'https://github.com' 'https://www.spacex.com'
 ```
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_5.jpg" alt="Analyze multiple URLs and save the results as PDFs">
 
+
+.: Show only the grade of an analysis.<br />
+
+```
+$ python3 humble.py -u https://en.wikipedia.org -b | awk -F': +' '/Analysis Grade/ {print "\n" $2}'
+```
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_6.jpg" alt="Show only the grade of an analysis">
+
+
+.: Show all the findings of a single header, with their details and references.<br />
+
+```
+$ python3 humble.py -u https://en.wikipedia.org | awk -v RS= -v ORS='\n\n' 'BEGIN {printf "\n"} /Content-Security-Policy \(/'
+```
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_7.jpg" alt="Show all the findings of a single header, with their details and references">
+
+
+.: Count the deprecated/insecure findings per header.<br />
+
+```
+$ python3 humble.py -u https://google.com -b | sed -n '/^\[4\./,/^\[5\./p' | grep -oE '[A-Za-z0-9-]+ \(' | tr -d ' (' | sort | uniq -c | sort -rn | sed $'1i \n'
+```
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_8.jpg" alt="Count the deprecated/insecure findings per header">
+
+
+.: List the missing headers in a single line, separated by commas.<br />
+
+```
+$ python3 humble.py -u https://en.wikipedia.org -b | sed -n '/^\[2\./,/^\[3\./p' | grep -v '^\[' | sed '/^$/d; s/^ (\*)//; s/^ //' | paste -sd, - | sed $'1i \n'
+```
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_adv_linux_9.jpg" alt="List the missing headers in a single line, separated by commas">
+
+
 ## Unit tests
 > [!IMPORTANT]
 > Before running unit tests and code coverage ensure that the following domains are accessible and that the *tests* folder has permission to create and delete files and folders:
