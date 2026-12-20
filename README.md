@@ -61,21 +61,21 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 [Features](#features)<br />
 [Quality and security](#quality-and-security)<br />
 [Screenshots](#screenshots)<br />
-[Installation & Update (Source code)](#installation--update-source-code)<br />
-[Installation & Maintenance (Docker)](#installation--maintenance-docker)<br />
-[Installation & Update (Kali Linux)](#installation--update-kali-linux)<br />
+[Installation & update (Source code)](#installation--update-source-code)<br />
+[Installation & maintenance (Docker)](#installation--maintenance-docker)<br />
+[Installation & update (Kali Linux)](#installation--update-kali-linux)<br />
 [Usage](#usage)<br />
-[Advanced Usage (Linux)](#advanced-usage-linux)<br />
+[Advanced usage (Linux)](#advanced-usage-linux)<br />
 [Unit tests](#unit-tests)<br />
 [Global skip file](#global-humbleskip)<br />
 [Quality, style and security tools](#quality-style-and-security-tools)<br />
 [AI-assisted review](#ai-assisted-review)<br />
-[Checks: Missing Headers](#checks-missing-headers)<br />
-[Checks: Fingerprint Headers](#checks-fingerprint-headers)<br />
-[Checks: Deprecated Headers and Insecure Values](#checks-deprecated-headersprotocols-and-insecure-values)<br />
-[Checks: Empty Values](#checks-empty-values)<br />
+[Checks: missing headers](#checks-missing-headers)<br />
+[Checks: fingerprint headers](#checks-fingerprint-headers)<br />
+[Checks: deprecated headers/protocols and insecure values](#checks-deprecated-headersprotocols-and-insecure-values)<br />
+[Checks: empty values](#checks-empty-values)<br />
 [Guidelines included](#guidelines-included-to-enable-security-http-headers)<br />
-[Further Reading](#further-reading)<br />
+[Further reading](#further-reading)<br />
 [Contribute](#contribute)<br />
 [Acknowledgements](#acknowledgements)<br />
 [License](#license)<br />
@@ -341,7 +341,7 @@ $ git pull
 
 # Updating 'humble' (Release): activate the virtual environment, download the latest source code file
 # and decompress it in the 'humble' folder, overwriting files
-https://github.com/rfc-st/humble/releases
+# https://github.com/rfc-st/humble/releases
 ```
 
 ## Installation & maintenance (Docker)
@@ -357,7 +357,7 @@ https://github.com/rfc-st/humble/releases
 
 # Clone the repository or download the latest release
 $ git clone https://github.com/rfc-st/humble.git
-https://github.com/rfc-st/humble/releases
+# https://github.com/rfc-st/humble/releases
 
 # Build the Docker image inside the 'humble' folder: providing the TAG as the latest Release of 'humble' (e.g. 1.70)
 # https://github.com/rfc-st/humble/releases (On Windows, this may require running the terminal with admin privileges)
@@ -692,14 +692,13 @@ And is regularly audited manually using the following tools (for each of them, I
 - <a href="https://github.com/sourcery-ai/sourcery" target="_blank">Sourcery</a>: `sourcery review --config sourcery-security.yaml --verbose humble.py`
 - <a href="https://github.com/netromdk/vermin" target="_blank">vermin</a>: `vermin -t=3.11- --eval-annotations --backport argparse --backport ipaddress --backport typing --no-parse-comments humble.py`
 - <a href="https://github.com/jendrikseipp/vulture" target="_blank">vulture</a>: `vulture --min-confidence 60 humble.py`
-- <a href="https://github.com/zizmorcore/zizmor" target="_blank">zizmor</a>: `zizmor --no-progress --persona pedantic --gh-token "$(gh auth token)" .
-`
+- <a href="https://github.com/zizmorcore/zizmor" target="_blank">zizmor</a>: `zizmor --no-progress --persona pedantic --gh-token "$(gh auth token)" .`
 
 <a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/20261217_1915_audit-report.html">Example</a> of one of these audits.
 
 ## AI-assisted review
 
-I have maintained *humble* on my own since <a href="https://github.com/rfc-st/humble/commit/471d157531ca725655989647074baed03e4ad9d9" target="_blank">2020</a>. A few months ago (summer of 2026) I started reviewing it in working sessions with an AI model, Claude Fable 5 (and its subsequent models), because I wanted a second reviewer that would question my code as hard as I do.
+I have maintained *humble* on my own since <a href="https://github.com/rfc-st/humble/commit/471d157531ca725655989647074baed03e4ad9d9" target="_blank">2020</a>. In the summer of 2026 I started reviewing it in working sessions with an AI model, Claude Fable 5 (and its subsequent models), because I wanted a second reviewer that would question my code as hard as I do.
 
 **Is *humble* vibe-coded?:** the response from Claude Fable 5, following our sessions: _No. Vibe coding is accepting code you have not read. What I saw in these sessions is the opposite: every suggestion I made was read line by line, questioned, measured and tested before it was accepted, and many were sent back or rejected. More than once the author caught my mistakes because he knows how his tool behaves better than I do. *humble* existed for years before I saw a line of it, and it is still his code: I was a reviewer he argued with, not the one writing the tool_.
 
@@ -779,8 +778,8 @@ Thanks for downloading _humble_, for trying it and for your time!.
 * <a href="https://stackoverflow.com/users/8665970/aniket-navlur">Aniket Navlur</a> for <a href="https://stackoverflow.com/questions/19596750/is-there-a-way-to-clear-your-printed-text-in-python/52590238#52590238">this</a> gem.
 * <a href="https://github.com/Azathothas">Azathothas</a> for reporting <a href="https://github.com/rfc-st/humble/issues/4">this</a> bug.
 * <a href="https://github.com/bulaktm">bulaktm</a> for <a href="https://github.com/rfc-st/humble/issues/5">this</a> suggestion.
-* <a href="https://github.com/confuciussayuhm">confuciussayuhm </a> for <a href="https://github.com/rfc-st/humble/pull/23">this</a> suggestion.
-* <a href="https://github.com/cr4zyfish">cr4zyfish </a> for some of <a href="https://github.com/rfc-st/humble/issues/19">these</a> suggestions.
+* <a href="https://github.com/confuciussayuhm">confuciussayuhm</a> for <a href="https://github.com/rfc-st/humble/pull/23">this</a> suggestion.
+* <a href="https://github.com/cr4zyfish">cr4zyfish</a> for some of <a href="https://github.com/rfc-st/humble/issues/19">these</a> suggestions.
 * <a href="https://github.com/dajiaohuang">dajiaohuang</a> for <a href="https://github.com/rfc-st/humble/issues/64">this</a> and <a href="https://github.com/rfc-st/humble/issues/65">this</a>.
 * <a href="https://parrotsec.org/team/">danterolle</a> for <a href="https://github.com/rfc-st/humble/commit/88a4e5e930083801b0ea2f4ab5f51730f72c9ebf">this</a>.
 * <a href="https://www.linkedin.com/in/david-boronat/">David</a> for believing in the usefulness of this tool.
@@ -798,8 +797,8 @@ Thanks for downloading _humble_, for trying it and for your time!.
 * MichaelMVS for <a href="https://github.com/rfc-st/humble/commit/5af86d1">this</a>.
 * <a href="https://github.com/MikeAnast">MikeAnast</a> for <a href="https://github.com/rfc-st/humble/pull/22">several</a> suggestions.
 * <a href="https://github.com/multipartninja">multipartninja</a> for <a href="https://github.com/rfc-st/humble/issues/35">this</a> and <a href="https://github.com/rfc-st/humble/issues/36">this</a>.
-* <a href="https://github.com/n3bojs4">n3bojs4</a>, <a href="https://github.com/ehlewis">ehlewis</a> and <a href="https://github.com/dkadev">dkadev</a> for <a href="https://github.com/rfc-st/humble/issues/7">this</a> and <a href="https://github.com/rfc-st/humble/pull/16">this</a>.
 * <a href="https://github.com/n1j0">n1j0</a> for <a href="https://github.com/rfc-st/humble/issues/50">this</a> and <a href="https://github.com/rfc-st/humble/issues/41">this</a>.
+* <a href="https://github.com/n3bojs4">n3bojs4</a>, <a href="https://github.com/ehlewis">ehlewis</a> and <a href="https://github.com/dkadev">dkadev</a> for <a href="https://github.com/rfc-st/humble/issues/7">this</a> and <a href="https://github.com/rfc-st/humble/pull/16">this</a>.
 * <a href="https://www.kali.org/about-us/">Sophie Brun</a> for keeping 'humble' updated in <a href="https://pkg.kali.org/pkg/humble">Kali Linux</a> and for <a href="https://github.com/rfc-st/humble/commit/88a4e5e930083801b0ea2f4ab5f51730f72c9ebf">this</a>.
 * <a href="https://github.com/stanley101music">stanley101music</a> for <a href="https://github.com/rfc-st/humble/issues/14">this</a>, <a href="https://github.com/rfc-st/humble/issues/15">this</a> and <a href="https://github.com/rfc-st/humble/issues/17">this</a>!.
 * <a href="https://github.com/sujeito-operator">sujeito-operator</a> for <a href="https://github.com/rfc-st/humble/pull/61">this</a>.
