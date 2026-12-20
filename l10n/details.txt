@@ -1466,7 +1466,7 @@ HTTP Response Headers
 [icsh_b]
  Ref: https://www.cloudflare.com/learning/ssl/why-is-http-not-secure/
  Ref: https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html
- 
+
 [icsw]
  And limit permissive sources: 
 
@@ -2284,10 +2284,10 @@ Path
 
 [epilog_content]
 examples:
-  -u URL -a                                   Print statistics of the analysis performed against the URL
   -u URL -b                                   Analyzes the URL and prints overall findings
   -u URL -b -o csv                            Analyzes the URL and exports overall findings to CSV format
   -u URL -cicd A                              Analyzes the URL and prints CI/CD results, warning if they do not reach an 'A' grade
+  -u URL -if headers.txt                      Analyzes the HTTP response headers stored in the 'headers.txt' file
   -u URL -l es                                Analyzes the URL and prints (in Spanish) detailed findings
   -u URL -o pdf                               Analyzes the URL and exports detailed findings to PDF format
   -u URL -o html -of test                     Analyzes the URL and exports detailed findings to HTML format and 'test' filename
@@ -2297,6 +2297,7 @@ examples:
   -u URL -r                                   Analyzes the URL and prints detailed findings along with HTTP response headers
   -u URL -s ETag NEL                          Analyzes the URL and skips 'deprecated/insecure' and 'missing' checks for 'ETag' and 'NEL' headers
   -u URL -ua 4                                Analyzes the URL using the fourth User-Agent of 'additional/user_agents.txt' file
+  -u URL -a                                   Print statistics of the analysis performed against the URL
   -a -l es                                    Print statistics (in Spanish) of the analysis performed against all URLs
   -f Google                                   Print HTTP fingerprint headers related to the term 'Google'
 

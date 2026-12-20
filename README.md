@@ -431,7 +431,7 @@ $ sudo apt install --only-upgrade humble
 usage: humble.py [-h] [-a] [-b] [-c] [-cicd [GRADE]] [-df] [-e [TESTSSL_PATH ...]] [-f [FINGERPRINT_TERM]] [-g [GUIDE_TERM]] [-grd] [-H REQUEST_HEADER] [-if INPUT_FILE] [-l {es}] [-lic]
                  [-o {all,csv,html,json,md,pdf,txt,xlsx,xml}] [-of OUTPUT_FILE] [-op OUTPUT_PATH] [-p PROXY] [-r] [-s [SKIP_HEADERS ...]] [-u URL] [-ua USER_AGENT] [-v]
 
-'humble' (HTTP Headers Analyzer) | https://github.com/rfc-st/humble | v.2026-12-06
+'humble' (HTTP Headers Analyzer) | https://github.com/rfc-st/humble | v.2026-12-20
 
 options:
   -h, --help                                  show this help message and exit
@@ -442,15 +442,15 @@ options:
   -df                                         Do not follow redirects; if omitted the last redirection will be the one analyzed
   -e [TESTSSL_PATH ...]                       Print only TLS/SSL checks; requires the PATH of testssl (https://testssl.sh/); add 'yes' to skip the confirmation prompt
   -f [FINGERPRINT_TERM]                       Print fingerprint statistics; if 'FINGERPRINT_TERM' (E.g., 'Google') is omitted the top 20 results will be printed
-  -g [GUIDE_TERM]                             Print guidelines for enabling security HTTP response headers; add 'GUIDE_TERM' (E.g., 'Tomcat') or 'list' for all
+  -g [GUIDE_TERM]                             Print guidelines for enabling security HTTP response headers; add 'GUIDE_TERM' (E.g., 'Tomcat') or 'list' for their titles
   -grd                                        Print the checks to grade an analysis, along with advice for improvement
   -H REQUEST_HEADER                           Adds REQUEST_HEADER to the request; must be in double quotes and can be used multiple times, e.g. -H "Host: example.com"
-  -if INPUT_FILE                              Analyzes 'INPUT_FILE': curl's '--dump-header' file or HTTP Archive (HAR) file
+  -if INPUT_FILE                              Analyzes 'INPUT_FILE': curl's '--dump-header' file or HTTP Archive (HAR) file; requires the '-u' parameter
   -l {es}                                     Defines the language for displaying analysis, errors and messages; if omitted, will be printed in English
   -lic                                        Print the license for 'humble', along with permissions, limitations and conditions
   -o {all,csv,html,json,md,pdf,txt,xlsx,xml}  Export the analysis to the specified formats (separated by spaces); 'all' will export to all formats
   -of OUTPUT_FILE                             Exports analysis to 'OUTPUT_FILE'; if omitted the default filename of the parameter '-o' will be used
-  -op OUTPUT_PATH                             Exports analysis to 'OUTPUT_PATH' (absolute or relative). If omitted the PATH of 'humble.py' will be used
+  -op OUTPUT_PATH                             Exports analysis to 'OUTPUT_PATH' (absolute or relative); if omitted the current directory will be used
   -p PROXY                                    Use a proxy for the analysis. E.g., 'http://127.0.0.1:8080'. If no port is specified '8080' will be used
   -r                                          Print HTTP response headers and a detailed analysis; '-b' parameter will take priority
   -s [SKIP_HEADERS ...]                       Skips 'deprecated/insecure' and 'missing' checks for the indicated 'SKIP_HEADERS' (separated by spaces)
@@ -459,10 +459,10 @@ options:
   -v, --version                               Checks for updates at https://github.com/rfc-st/humble
 
 examples:
-  -u URL -a                                   Print statistics of the analysis performed against the URL
   -u URL -b                                   Analyzes the URL and prints overall findings
   -u URL -b -o csv                            Analyzes the URL and exports overall findings to CSV format
   -u URL -cicd A                              Analyzes the URL and prints CI/CD results, warning if they do not reach an 'A' grade
+  -u URL -if headers.txt                      Analyzes the HTTP response headers stored in the 'headers.txt' file
   -u URL -l es                                Analyzes the URL and prints (in Spanish) detailed findings
   -u URL -o pdf                               Analyzes the URL and exports detailed findings to PDF format
   -u URL -o html -of test                     Analyzes the URL and exports detailed findings to HTML format and 'test' filename
@@ -472,6 +472,7 @@ examples:
   -u URL -r                                   Analyzes the URL and prints detailed findings along with HTTP response headers
   -u URL -s ETag NEL                          Analyzes the URL and skips 'deprecated/insecure' and 'missing' checks for 'ETag' and 'NEL' headers
   -u URL -ua 4                                Analyzes the URL using the fourth User-Agent of 'additional/user_agents.txt' file
+  -u URL -a                                   Print statistics of the analysis performed against the URL
   -a -l es                                    Print statistics (in Spanish) of the analysis performed against all URLs
   -f Google                                   Print HTTP fingerprint headers related to the term 'Google'
 

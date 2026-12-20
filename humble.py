@@ -244,7 +244,7 @@ PERM_KEY_FIRST = frozenset(f"{ascii_lowercase}*")
 PERM_STRING_CHARS = frozenset(map(chr, range(0x20, 0x7F))) - {'"', "\\"}
 PERM_TOKEN_CHARS = frozenset(f"!#$%&'*+-.^_`|~:/{ascii_letters}{digits}")
 SECONDS_BOUNDS = (86400, 31536000)
-SLICE_INT = (30, 43, 25, 24, -4, -5, 46, 31, 6, 21, 10, 4, 21)
+SLICE_INT = (30, 43, 25, 24, -4, -5, 46, 31, 6, 21, 10, 4, 22)
 STYLE = (
     Style.BRIGHT, f"{Style.BRIGHT}{Fore.RED}", Fore.CYAN, Style.NORMAL,
     Style.RESET_ALL, Fore.RESET, "(humble_pdf_style)",
@@ -5006,14 +5006,15 @@ results will be printed")
 parser.add_argument("-g", nargs="?", const="", type=str.casefold,
                     dest="guide_term",
                     help="Print guidelines for enabling security HTTP \
-response headers; add 'GUIDE_TERM' (E.g., 'Tomcat') or 'list' for all")
+response headers; add 'GUIDE_TERM' (E.g., 'Tomcat') or 'list' for their titles")
 parser.add_argument("-grd", dest="grades", action="store_true", help="Print \
 the checks to grade an analysis, along with advice for improvement")
 parser.add_argument("-H", dest="request_header", type=str, action="append\
 ", help='Adds REQUEST_HEADER to the request;  must be in double quotes and can\
  be used multiple times, e.g. -H "Host: example.com"')
 parser.add_argument("-if", dest="input_file", type=str, help="Analyzes \
-'INPUT_FILE': curl's '--dump-header' file or HTTP Archive (HAR) file")
+'INPUT_FILE': curl's '--dump-header' file or HTTP Archive (HAR) file; requires \
+the '-u' parameter")
 parser.add_argument("-l", dest="lang", choices=["es"], help="Defines the \
 language for displaying analysis, errors and messages; if omitted, will be \
 printed in English")
@@ -5028,8 +5029,8 @@ parser.add_argument("-of", dest="output_file", type=str, help="Exports \
 analysis to 'OUTPUT_FILE'; if omitted the default filename of the parameter \
 '-o' will be used")
 parser.add_argument("-op", dest="output_path", type=str, help="Exports \
-analysis to 'OUTPUT_PATH' (absolute or relative). If omitted the PATH of \
-'humble.py' will be used")
+analysis to 'OUTPUT_PATH' (absolute or relative); if omitted the current \
+directory will be used")
 parser.add_argument("-p", dest="proxy", type=str, help="Use a proxy for the \
 analysis. E.g., 'http://127.0.0.1:8080'. If no port is specified '8080' will \
 be used")
