@@ -8,7 +8,7 @@ metadata:
   author-github: rfc-st
   author-email: rafael.fcucalon@gmail.com
   homepage: https://github.com/rfc-st/humble
-  version: "1.70"
+  version: "1.71"
 ---
 
 # SKILL.MD: The 'humble' Cybersecurity Analyst Knowledge Base
