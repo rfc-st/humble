@@ -2557,10 +2557,12 @@ def header_eligible(header):
 
 
 def print_request_headers(added_request_headers):
-    """Print requested HTTP request headers."""
+    """Print requested HTTP request headers, masking their credentials."""
     print_detail_l("[analysis_request_note]")
     request_headers = ", ".join(
-        f"{header!r}: {value!r}"
+        f"{header!r}: '****'" if header.casefold() in CREDENTIAL_HEADERS
+        or re.search(RE_PATTERN[27], f"{header}:{value}")
+        else f"{header!r}: {value!r}"
         for header, value in added_request_headers.items()
     )
     print(f" {request_headers}")

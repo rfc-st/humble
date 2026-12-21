@@ -2830,6 +2830,9 @@ Generador
 [test_request_headers_redirect]
  verifica que las cabeceras de petición que parecen credenciales no se envíen a otro host.
 
+[test_request_headers_masked]
+ verifica que las cabeceras de petición con credenciales se enmascaren en el análisis.
+
 [test_clean_values]
  verifica que los valores correctos de varias cabeceras no generen hallazgos.
 

@@ -2853,6 +2853,9 @@ Generator
 [test_request_headers_redirect]
  verify request headers that look like credentials are not sent to another host.
 
+[test_request_headers_masked]
+ verify request headers with credentials are masked in the analysis.
+
 [test_clean_values]
  verify legal values of several headers raise no findings.
 

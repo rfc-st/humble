@@ -381,10 +381,10 @@ Reading aid for the symbols used below:
 (?i)^[^:]*(?:auth|credential|key|password|secret|session|token)|(?<![\w-])(?=[a-z_-]*\d)[\w-]{20,}
 ```
 
-- **Needed by:** [`credential_request`][humble.credential_request], called by [`make_http_request`][humble.make_http_request] and [`parse_request_headers`][humble.parse_request_headers], and [`strip_request_headers`][humble.strip_request_headers], called by [`build_credentials_session`][humble.build_credentials_session] (`-H` option), on each request header written as `name:value`.
+- **Needed by:** [`credential_request`][humble.credential_request], called by [`make_http_request`][humble.make_http_request] and [`parse_request_headers`][humble.parse_request_headers]; [`strip_request_headers`][humble.strip_request_headers], called by [`build_credentials_session`][humble.build_credentials_session]; and [`print_request_headers`][humble.print_request_headers], called by [`print_extended_info`][humble.print_extended_info] (`-H` option), on each request header written as `name:value`.
 - **What it does:** finds a header whose name contains `auth`, `credential`, `key`, `password`, `secret`, `session` or `token`, in any case, or a run of 20 or more letters, digits, `_` and `-` that includes at least one digit.
 - **Values it looks for:** request headers that look like credentials, by their name (`X-Api-Key`, `PRIVATE-TOKEN`) or by their value (API keys, hashes, JWT).
-- **Why `humble` needs it:** those headers require an HTTPS URL with a valid certificate, and are not sent when a redirect leads to another host, so a secret typed for one site never travels in cleartext or reaches a different one.
+- **Why `humble` needs it:** those headers require an HTTPS URL with a valid certificate, and are not sent when a redirect leads to another host, so a secret typed for one site never travels in cleartext or reaches a different one; their values are also printed as `****` in the analysis and its exports.
 - **Matches:** `X-Api-Key:value`, `X-Custom:0123456789abcdef0123`
 
 <br />

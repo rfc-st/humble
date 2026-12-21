@@ -83,7 +83,8 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_export_html_scheme]", "[test_export_pdf_markers]",
                  "[test_credentials_downgrade]",
                  "[test_credentials_cookie_redirect]", "[test_netrc_ignored]",
-                 "[test_request_headers_redirect]", "[test_clean_values]",
+                 "[test_request_headers_redirect]",
+                 "[test_request_headers_masked]", "[test_clean_values]",
                  "[test_uncommon_values]", "[test_uncommon_values_http]",
                  "[test_meta_values]", "[test_brief_findings]",
                  "[test_permissions_features]"]
@@ -1741,6 +1742,21 @@ def test_request_headers_redirect():
     session.rebuild_auth(other_host, response)
     assert list(same_host.headers) == list(headers)
     assert list(other_host.headers) == ["Origin", "User-Agent"]
+
+
+def test_request_headers_masked(capsys):
+    """Verify request headers with credentials are masked in the analysis."""
+    with suppress(SystemExit):
+        _spec.loader.exec_module(humble_module)
+    humble_module.l10n_main, humble_module.args = l10n_main, args
+    humble_module.l10n_map = l10n_map
+    humble_module.print_request_headers(
+        {"Authorization": "Bearer secret", "Cookie": "sid=secret",
+         "X-Api-Key": "secret", "Origin": "https://a.example"})
+    output = capsys.readouterr().out
+    assert "secret" not in output
+    assert "'Origin': 'https://a.example'" in output
+
 
 def test_clean_values():
     """Verify legal values of several headers raise no findings."""
