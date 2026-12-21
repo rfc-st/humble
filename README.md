@@ -294,23 +294,57 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 # Install python3 and python3-pip:
 # (Windows) https://www.python.org/downloads/windows/
 # (Linux) if not available, install them: e.g. Synaptic, apt, dnf, yum ...
+# (Linux) Debian-based distributions also need 'python3-venv' to set up the virtual environment
 # (macOS) https://www.python.org/downloads/macos/
 
 # Install Git:
 # (Windows) https://git-scm.com/download/win
 # (Linux) https://git-scm.com/download/linux
 # (macOS) https://git-scm.com/download/mac
+```
+
+```bash
+# Linux / macOS
 
 # Set up a virtual environment
 # Download 'humble' and its dependencies
-# (Linux) '/home/bluesman/humble_venv' is an example path for the virtual environment
+# '/home/bluesman/humble_venv' is an example path for the virtual environment; on macOS use one under '/Users'
 $ python3 -m venv /home/bluesman/humble_venv
 $ source /home/bluesman/humble_venv/bin/activate
 $ cd /home/bluesman/humble_venv/
 $ git clone https://github.com/rfc-st/humble.git
 $ cd humble
 $ pip3 install -r requirements.txt
-# (Windows, Command Prompt) 'C:\humble_venv' is an example path for the virtual environment
+
+# (Optional) The unit tests need two more dependencies: see the 'Unit tests' section
+
+# Analyze! :)
+$ python3 humble.py -u https://google.com
+
+# Good practice: deactivate the virtual environment after you have finished using 'humble'
+$ deactivate
+
+# Activate the virtual environment to analyze again with 'humble'
+$ cd /home/bluesman/humble_venv/
+$ source /home/bluesman/humble_venv/bin/activate
+$ cd humble
+
+# Updating 'humble' (weekly): activate the virtual environment and from 'humble' folder
+$ git pull
+$ pip3 install -r requirements.txt
+
+# Updating 'humble' (Release): activate the virtual environment, download the latest source code file
+# and decompress it in the 'humble' folder, overwriting files
+# https://github.com/rfc-st/humble/releases
+$ pip3 install -r requirements.txt
+```
+
+```bash
+# Windows (Command Prompt)
+
+# Set up a virtual environment
+# Download 'humble' and its dependencies
+# 'C:\humble_venv' is an example path for the virtual environment
 $ py -m venv C:\humble_venv
 $ C:\humble_venv\Scripts\activate
 $ cd C:\humble_venv
@@ -320,28 +354,24 @@ $ pip install -r requirements.txt
 
 # (Optional) The unit tests need two more dependencies: see the 'Unit tests' section
 
-# Analyze! :). Linux and Windows examples
-$ python3 humble.py -u https://google.com
+# Analyze! :)
 $ py humble.py -u https://google.com
 
 # Good practice: deactivate the virtual environment after you have finished using 'humble'
 $ deactivate
 
 # Activate the virtual environment to analyze again with 'humble'
-# (Linux)
-$ cd /home/bluesman/humble_venv/
-$ source /home/bluesman/humble_venv/bin/activate
-$ cd humble
-# (Windows, Command Prompt)
 $ C:\humble_venv\Scripts\activate
 $ cd C:\humble_venv\humble
 
 # Updating 'humble' (weekly): activate the virtual environment and from 'humble' folder
 $ git pull
+$ pip install -r requirements.txt
 
 # Updating 'humble' (Release): activate the virtual environment, download the latest source code file
 # and decompress it in the 'humble' folder, overwriting files
 # https://github.com/rfc-st/humble/releases
+$ pip install -r requirements.txt
 ```
 
 ## Installation & maintenance (Docker)
