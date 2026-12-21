@@ -71,11 +71,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 [AI skill: security debrief of an analysis](#ai-skill)<br />
 [Quality, style and security tools](#quality-style-and-security-tools)<br />
 [AI-assisted review of the code](#ai-assisted-review)<br />
-[Checks: enabled headers](#checks-enabled-headers)<br />
-[Checks: missing headers](#checks-missing-headers)<br />
-[Checks: fingerprint headers](#checks-fingerprint-headers)<br />
-[Checks: deprecated headers/protocols and insecure values](#checks-deprecated-headersprotocols-and-insecure-values)<br />
-[Checks: empty values](#checks-empty-values)<br />
+[Checks](#checks)<br />
 [Guidelines included](#guidelines-included-to-enable-security-http-headers)<br />
 [Further reading](#further-reading)<br />
 [Contribute](#contribute)<br />
@@ -85,10 +81,10 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 
 ## Features
 
-:heavy_check_mark: Covers 66 [enabled](#checks-enabled-headers) security-related HTTP response headers.<br />
-:heavy_check_mark: 15 [checks](#checks-missing-headers) for missing security-related HTTP response headers (the ones I consider essential).<br />
-:heavy_check_mark: 1294 [checks](#checks-fingerprint-headers) for fingerprinting through HTTP response headers.<br />
-:heavy_check_mark: 188 [checks](#checks-deprecated-headersprotocols-and-insecure-values) for deprecated HTTP response headers/protocols or with insecure/wrong values.<br />
+:heavy_check_mark: Covers 66 [enabled](#checks) security-related HTTP response headers.<br />
+:heavy_check_mark: 15 [checks](#checks) for missing security-related HTTP response headers (the ones I consider essential).<br />
+:heavy_check_mark: 1294 [checks](#checks) for fingerprinting through HTTP response headers.<br />
+:heavy_check_mark: 188 [checks](#checks) for deprecated HTTP response headers/protocols or with insecure/wrong values.<br />
 :heavy_check_mark: 31 [checks](https://github.com/rfc-st/humble/blob/master/additional/insecure.txt#L57-L87) related to Content Security Policy [Level 3](https://www.w3.org/TR/CSP3/).<br />
 :heavy_check_mark: Can check for compliance with the OWASP <a href="https://secure-headers-project.owasp.org/best-practices/#configuration-proposal" target="_blank">Secure Headers Project</a> Best Practices.<br />
 :heavy_check_mark: Can exclude specific HTTP response headers from the analysis.<br />
@@ -756,29 +752,20 @@ And that it has been a valuable ally, and that my ignorance (or the flame that i
 
 **What this is not:** there is not a single commit or pull request in this repository that was generated or approved solely by an AI. This is also not a certificate: a review like this means fewer bugs, not zero, and the responsibility for *humble* is mine.
 
-## Checks: enabled headers
+## Checks
 
-Check <a href="https://github.com/rfc-st/humble/blob/master/additional/security.txt">this</a> file.
+Each analysis of *humble* reviews the HTTP response headers of a URL in five ways:
 
-## Checks: missing headers
+- **Enabled headers:** the security-related headers present in the response; check <a href="https://github.com/rfc-st/humble/blob/master/additional/security.txt">this</a> file.
+- **Missing headers:** the security-related headers that are absent and that I consider essential; check <a href="https://github.com/rfc-st/humble/blob/master/additional/missing.txt">this</a> file.
+- **Fingerprint headers:** the headers that can expose IPs, hostnames, software or their versions; check <a href="https://github.com/rfc-st/humble/blob/master/additional/fingerprint.txt">this</a> file.
+- **Deprecated headers/protocols and insecure values:** the headers or protocols that are deprecated, and the values that may be considered unsafe; check <a href="https://github.com/rfc-st/humble/blob/master/additional/insecure.txt">this</a> file.
+- **Empty values:** any HTTP response header sent without a value, which is therefore considered disabled.
 
-Check <a href="https://github.com/rfc-st/humble/blob/master/additional/missing.txt">this</a> file.
-
-## Checks: fingerprint headers
-
-Check <a href="https://github.com/rfc-st/humble/blob/master/additional/fingerprint.txt">this</a> file.
-
-## Checks: deprecated headers/protocols and insecure values
-
-Check <a href="https://github.com/rfc-st/humble/blob/master/additional/insecure.txt">this</a> file.
 > [!NOTE]
 > _humble_ tries to be **strict**: both in checking HTTP response headers and their values; some of these headers may be <a href="https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete">experimental</a> and you may not agree with all the results after analysis.
 > 
 > And that's **OK**! :smiley:; you should **never** blindly trust the results of security tools: there should be further work to decide whether the risk is non-existent, potential or real depending on the analyzed URL (its exposure, environment, etc).
-
-## Checks: empty values
-
-Any HTTP response header.
 
 ## Guidelines included to enable security HTTP headers
 * Amazon Web Services, Angular, Apache HTTP Server, Apache Tomcat, ASP.NET Core, Caddy, Cloudflare, Django, Envoy, Flask, Google Cloud, HAProxy, LiteSpeed Web Server, Microsoft Azure, Microsoft Internet Information Services, Netlify, Next.js, Nginx, Node.js, PHP Frameworks, Ruby on Rails, Spring, Traefik Proxy, Vercel and WordPress.
