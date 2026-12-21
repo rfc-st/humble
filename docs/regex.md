@@ -52,6 +52,7 @@ Reading aid for the symbols used below:
 | [`RE_PATTERN[25]`](#re_pattern25) | First list of `Connection-Allowlist` |
 | [`RE_PATTERN[26]`](#re_pattern26) | `Content-Security-Policy` lines in the PDF export |
 | [`RE_PATTERN[27]`](#re_pattern27) | Request headers that look like credentials (`-H`) |
+| [`RE_PATTERN[28]`](#re_pattern28) | Parameters of a URL, as `name=value` pairs |
 
 ## Patterns
 
@@ -381,11 +382,23 @@ Reading aid for the symbols used below:
 (?i)^[^:]*(?:auth|credential|key|password|secret|session|token)|(?<![\w-])(?=[a-z_-]*\d)[\w-]{20,}
 ```
 
-- **Needed by:** [`credential_request`][humble.credential_request], called by [`make_http_request`][humble.make_http_request] and [`parse_request_headers`][humble.parse_request_headers]; [`strip_request_headers`][humble.strip_request_headers], called by [`build_credentials_session`][humble.build_credentials_session]; and [`print_request_headers`][humble.print_request_headers], called by [`print_extended_info`][humble.print_extended_info] (`-H` option), on each request header written as `name:value`.
+- **Needed by:** [`credential_request`][humble.credential_request], called by [`make_http_request`][humble.make_http_request] and [`parse_request_headers`][humble.parse_request_headers]; [`strip_request_headers`][humble.strip_request_headers], called by [`build_credentials_session`][humble.build_credentials_session]; and [`print_request_headers`][humble.print_request_headers], called by [`print_extended_info`][humble.print_extended_info] (`-H` option), on each request header written as `name:value`; and [`mask_url_credentials`][humble.mask_url_credentials], on each URL parameter written the same way.
 - **What it does:** finds a header whose name contains `auth`, `credential`, `key`, `password`, `secret`, `session` or `token`, in any case, or a run of 20 or more letters, digits, `_` and `-` that includes at least one digit.
 - **Values it looks for:** request headers that look like credentials, by their name (`X-Api-Key`, `PRIVATE-TOKEN`) or by their value (API keys, hashes, JWT).
-- **Why `humble` needs it:** those headers require an HTTPS URL with a valid certificate, and are not sent when a redirect leads to another host, so a secret typed for one site never travels in cleartext or reaches a different one; their values are also printed as `****` in the analysis and its exports.
+- **Why `humble` needs it:** those headers require an HTTPS URL with a valid certificate, and are not sent when a redirect leads to another host, so a secret typed for one site never travels in cleartext or reaches a different one; their values are also printed as `****` in the analysis and its exports, and so are the URL parameters that look like credentials.
 - **Matches:** `X-Api-Key:value`, `X-Custom:0123456789abcdef0123`
+
+### RE_PATTERN[28]
+
+```text
+(?<=[?&;#])([^?&;#=]+)=([^?&;#]+)
+```
+
+- **Needed by:** [`mask_url_credentials`][humble.mask_url_credentials], called by [`print_redirect_info`][humble.print_redirect_info] and when the `-u` option is processed, on the analyzed URL and on the final one.
+- **What it does:** finds each `name=value` pair that follows a `?`, `&`, `;` or `#`, and keeps its name and its value; the value ends at the next of those four characters.
+- **Values it looks for:** the parameters of a URL: those of its query string (`?page=2&token=abc`), of its path (`;jsessionid=abc`) and of its fragment (`#access_token=abc`).
+- **Why `humble` needs it:** each pair is checked with [`RE_PATTERN[27]`](#re_pattern27) and the values that look like credentials are replaced with `****` in the analysis, its exports and the analysis history file; the request is still made to the URL as typed.
+- **Matches:** `token=abc` in `https://example.com/?page=2&token=abc`
 
 <br />
 <aside class="md-source-file">

@@ -277,6 +277,7 @@ RE_PATTERN = (
      r"((?i:content-security-policy)[^:]*): (.*)"),
     (r"(?i)^[^:]*(?:auth|credential|key|password|secret|session|token)|"
      r"(?<![\w-])(?=[a-z_-]*\d)[\w-]{20,}"),
+    r"(?<=[?&;#])([^?&;#=]+)=([^?&;#]+)",
 )
 
 
@@ -301,6 +302,14 @@ def mask_proxy_credentials(proxy_url):
         return proxy_url
     mask = "****:****" if ":" in userinfo else "****"
     return proxy_url.replace(f"{userinfo}@", f"{mask}@", 1)
+
+
+def mask_url_credentials(url):
+    """Replace the URL parameters that look like credentials with asterisks."""
+    return re.sub(
+        RE_PATTERN[28],
+        lambda pair: f"{pair[1]}=****" if re.search(
+            RE_PATTERN[27], f"{pair[1]}:{pair[2]}") else pair[0], url)
 
 
 def process_proxy_url(proxy_url, timeout=3.0):
@@ -1997,7 +2006,8 @@ def print_redirect_info():
     redir_id = ("[analysis_redirect_single]" if redirect_count == 1
                 else "[analysis_redirect_plural]")
     print(f"{get_detail('[analysis_finalurl]', replace=True)} \
-{final_url} ({redirect_count} {get_detail(redir_id, replace=True).strip()})")
+{mask_url_credentials(final_url)} ({redirect_count} \
+{get_detail(redir_id, replace=True).strip()})")
 
 
 def print_downgrade_note():
@@ -4468,7 +4478,7 @@ def extract_har_content(har_data):
         entries = har_data["log"]["entries"]
         response = next(
             (entry for entry in entries if entry.get("request", {}).get(
-                "url", "").rstrip("/") == URL.rstrip("/")),
+                "url", "").rstrip("/") == args.URL.rstrip("/")),
             entries[0])["response"]
         status_code = int(response.get("status", 0))
         input_headers = {
@@ -4726,7 +4736,7 @@ def make_http_request(custom_headers, proxy):
     with_credentials = credential_request(custom_headers)
     try:
         r = build_http_session(with_credentials=with_credentials).get(
-            URL,
+            args.URL,
             allow_redirects=not args.redirects,
             verify=with_credentials,
             headers=custom_headers,
@@ -5077,6 +5087,8 @@ URL = args.URL
 if URL is not None:
     validate_url(URL)
     check_russian_scope()
+    # From here on 'URL' is only printed and stored: requests use 'args.URL'
+    URL = mask_url_credentials(URL)
 
 if args.cicd is not None:
     args.output = ["txt"]
@@ -5148,7 +5160,7 @@ if args.guide_term is not None:
         print_l10n_file(args, "security_guides", slice_ln=True)
 
 if args.testssl_path:
-    testssl_command(args.testssl_path[0], URL,
+    testssl_command(args.testssl_path[0], args.URL,
                     accepted=args.testssl_path[1:] == ["yes"])
 
 if args.URL_A:

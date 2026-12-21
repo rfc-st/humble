@@ -2979,6 +2979,9 @@ Generator
 [test_url_malformed]
  verify an error is displayed when analyzing a malformed URL.
 
+[test_url_masked]
+ verify URL parameters with credentials are masked in the analysis.
+
 [test_url_long_label]
  verify an error is displayed for a URL whose host has a label longer than 63 characters.
 

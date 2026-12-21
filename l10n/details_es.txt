@@ -2956,6 +2956,9 @@ Generador
 [test_url_malformed]
  verifica que se muestre mensaje de error al analizar una URL mal formada.
 
+[test_url_masked]
+ verifica que los parámetros de la URL con credenciales se enmascaren en el análisis.
+
 [test_url_long_label]
  verifica que se muestre un error para una URL cuyo host tiene una etiqueta de más de 63 caracteres.
 
