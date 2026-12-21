@@ -45,7 +45,7 @@ Rafa *'Bluesman'* Faura Cucalón; you can read about me on <a href="https://www.
 - Can display analysis statistics for a specific URL or across all of them.
 - Can display fingerprint statistics for a specific term or the Top 20.
 - Can display guidelines for enabling security HTTP response headers on popular frameworks, servers, and services.
-- <a href="https://github.com/rfc-st/humble/#AI" target="_blank">AI</a>-driven security triage and remediation guidance.
+- <a href="https://github.com/rfc-st/humble/#ai-skill" target="_blank">AI</a>-driven security triage and remediation guidance.
 - Includes over 200 <a href="https://github.com/rfc-st/humble/#unit-tests" target="_blank">unit tests</a> to help verify it works correctly in your environment; requires <a href="https://pypi.org/project/pytest/" target="_blank">pytest</a> and <a href="https://pypi.org/project/pytest-cov/">pytest-cov</a>.
 - Code regularly audited with several quality, style and security <a href="https://github.com/rfc-st/humble/?tab=readme-ov-file#quality-style-and-security-tools" target="_blank">tools</a>.<br />
 - Tested, one by one, on thousands of URLs.

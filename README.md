@@ -68,8 +68,10 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 [Advanced usage (Linux)](#advanced-usage-linux)<br />
 [Unit tests](#unit-tests)<br />
 [Global skip file](#global-humbleskip)<br />
+[AI skill: security debrief of an analysis](#ai-skill)<br />
 [Quality, style and security tools](#quality-style-and-security-tools)<br />
-[AI-assisted review](#ai-assisted-review)<br />
+[AI-assisted review of the code](#ai-assisted-review)<br />
+[Checks: enabled headers](#checks-enabled-headers)<br />
 [Checks: missing headers](#checks-missing-headers)<br />
 [Checks: fingerprint headers](#checks-fingerprint-headers)<br />
 [Checks: deprecated headers/protocols and insecure values](#checks-deprecated-headersprotocols-and-insecure-values)<br />
@@ -106,7 +108,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 :heavy_check_mark: Can display fingerprint statistics for a specific term or the Top 20.<br />
 :heavy_check_mark: Can display [guidelines](#guidelines-included-to-enable-security-http-headers) for enabling security HTTP response headers on popular frameworks, servers, and services.<br />
 :heavy_check_mark: Can exclude HTTP response headers across all analyses via [humble.skip](#global-humbleskip) file.<br />
-:heavy_check_mark: [AI](#AI)-driven security triage and remediation guidance.<br />
+:heavy_check_mark: [AI](#ai-skill)-driven security triage and remediation guidance.<br />
 
 ## Quality and security
 
@@ -657,7 +659,7 @@ Open the index.html file in a browser.
 
 If you need to persistently exclude certain HTTP response headers from being analyzed across **all** analyses, without specifying the `-s` parameter every time, you can adjust the provided [`humble.skip`](https://github.com/rfc-st/humble/blob/master/humble.skip) file.
 
-## AI
+## AI skill
 
 **Skill:** [`humble-header-analyst`](https://github.com/rfc-st/humble/blob/master/humble-header-analyst/SKILL.md)
 
