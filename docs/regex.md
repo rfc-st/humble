@@ -50,6 +50,8 @@ Reading aid for the symbols used below:
 | [`RE_PATTERN[23]`](#re_pattern23) | Unquoted nonces in `Content-Security-Policy` |
 | [`RE_PATTERN[24]`](#re_pattern24) | Consecutive blank lines in the HTML export |
 | [`RE_PATTERN[25]`](#re_pattern25) | First list of `Connection-Allowlist` |
+| [`RE_PATTERN[26]`](#re_pattern26) | `Content-Security-Policy` lines in the PDF export |
+| [`RE_PATTERN[27]`](#re_pattern27) | Request headers that look like credentials (`-H`) |
 
 ## Patterns
 
@@ -389,6 +391,6 @@ Reading aid for the symbols used below:
 <aside class="md-source-file">
 <span class="md-source-file__fact">
 Last updated on
-<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime"><em>December 20, 2026</em></span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime"><em>December 21, 2026</em></span>
 </span>
 </aside>
