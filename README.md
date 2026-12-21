@@ -65,6 +65,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 [Installation & maintenance (Docker)](#installation--maintenance-docker)<br />
 [Installation & update (Kali Linux)](#installation--update-kali-linux)<br />
 [Usage](#usage)<br />
+[Connections, credentials and files](#connections-credentials-and-files)<br />
 [Advanced usage (Linux)](#advanced-usage-linux)<br />
 [Unit tests](#unit-tests)<br />
 [Global skip file](#global-humbleskip)<br />
@@ -88,7 +89,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 :heavy_check_mark: 31 [checks](https://github.com/rfc-st/humble/blob/master/additional/insecure.txt#L57-L87) related to Content Security Policy [Level 3](https://www.w3.org/TR/CSP3/).<br />
 :heavy_check_mark: Can check for compliance with the OWASP <a href="https://secure-headers-project.owasp.org/best-practices/#configuration-proposal" target="_blank">Secure Headers Project</a> Best Practices.<br />
 :heavy_check_mark: Can exclude specific HTTP response headers from the analysis.<br />
-:heavy_check_mark: Can analyze <a href="https://curl.se/docs/manpage.html#-D" target="_blank">raw response</a> and <a href="https://w3c.github.io/web-performance/specs/HAR/Overview.html" target="_blank">HAR</a> files.<br />
+:heavy_check_mark: Can analyze <a href="https://curl.se/docs/manpage.html#-D" target="_blank">raw response</a> and <a href="https://webperfwg.org/specs/HAR/Overview.html" target="_blank">HAR</a> files.<br />
 :heavy_check_mark: Can export analysis to CSV, CSS3/HTML5, JSON, MD, PDF, TXT, XLSX, XML and with a custom filename/path.<br />
 :heavy_check_mark: Can check for outdated SSL/TLS protocols and vulnerabilities: requires the **amazing** <a href="https://testssl.sh/" target="_blank">testssl.sh</a>.<br />
 :heavy_check_mark: Can provide brief and detailed analysis along with HTTP response headers.<br />
@@ -509,6 +510,15 @@ want to contribute?:
   Acknowledgements                            https://github.com/rfc-st/humble/#acknowledgements
   References, regex and unit tests            https://humble.readthedocs.io
 ```
+
+## Connections, credentials and files
+
+- **Connections:** *humble* only connects to the analyzed URL and to the ones it redirects to (through your proxy, with `-p`), and to GitHub when checking for updates (`-v`); `-e` runs testssl.sh, a separate tool that makes its own connections. *humble* sends no telemetry, waits up to 15 seconds for a response and reads at most 64 KB of its body, to look for `<meta http-equiv>` tags.
+- **Credentials:** the request headers added with `-H` that are credentials (`Authorization`, `Cookie`) or look like them (e.g. `X-Api-Key`) require an HTTPS URL with a valid certificate, are never sent to another host after a redirect and are shown as `****` in the analysis and its exports. Credentials inside the URL (`https://user:password@...`) are refused, those stored in a netrc file are ignored and those of a proxy (`-p`) are also shown as `****`.
+- **Files:** each analysis adds a line to the `analysis_h.txt` file, in the folder from which *humble* is run, with its date, its URL (as typed, including the query string) and its totals. The exports contain that URL and, with `-r`, every HTTP response header in full: review them before sharing.
+
+> [!IMPORTANT]
+> **Certificates:** by design, *humble* does not validate the certificate of the analyzed URL, so that sites with self-signed, expired or mismatched certificates (e.g. development environments) can also be analyzed. The only exception is an analysis with credentials, as described above.
 
 ## Advanced usage (Linux)
 

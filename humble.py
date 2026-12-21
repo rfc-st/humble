@@ -4485,7 +4485,7 @@ def analyze_input_file(input_file):
     """Analyze HTTP response headers from a raw text dump or a HAR file.
 
     See curl's [`--dump-header`](https://curl.se/docs/manpage.html#-D) and
-    the [`HAR specification`](https://w3c.github.io/web-performance/specs/HAR/Overview.html)
+    the [`HAR specification`](https://webperfwg.org/specs/HAR/Overview.html)
     or its historical [`draft`](http://www.softwareishard.com/blog/har-12-spec/).
 
     Related to `-if` option.
