@@ -43,7 +43,7 @@ from platform import system
 from threading import Thread
 from time import sleep
 from typing import NamedTuple
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, call, patch
 from zipfile import ZipFile
 from zlib import decompress
 
@@ -87,7 +87,8 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_request_headers_masked]", "[test_clean_values]",
                  "[test_uncommon_values]", "[test_uncommon_values_http]",
                  "[test_meta_values]", "[test_brief_findings]",
-                 "[test_permissions_features]"]
+                 "[test_permissions_features]",
+                 "[test_history_input_errors]", "[test_request_timeout]"]
 HUMBLE_TESTS_DIR = Path(__file__).parent
 HUMBLE_TEMP_HISTORY = HUMBLE_TESTS_DIR / "analysis_h.txt"
 HUMBLE_TEMP_PREFIX = "humble_"
@@ -648,6 +649,7 @@ HELPER_CASES = (
     ("cors_valid_origin", ("https://a.com:8443",), True),
     ("cors_valid_origin", ("https://a.com/",), False),
     ("cors_valid_origin", ("https://*.a.com",), False),
+    ("cors_valid_origin", ("https://[a.com",), False),
     ("count_insecure_hops", (["https://a.com", "https://www.a.com"],), 0),
     ("count_insecure_hops", (["https://a.com", "http://a.com",
                               "https://a.com"],), 1),
@@ -667,6 +669,9 @@ HELPER_CASES = (
     ("csp_valid_hash",
      ("SHA256", "LXEWQrcmsEQBYnyp-6wy9chTD7GQPMTbAiWHF5IaSIE"), True),
     ("decrease_html_spacing", ("humble",), "humble"),
+    ("format_md_info", ("Ref: https://a.com/b",), "- [Ref](https://a.com/b)"),
+    ("format_md_link", ("https://a.com/(b)", "Ref"),
+     "Ref: https&#58;//a.com/(b)"),
     ("get_skipped_unsupported_headers", (["x\x1b]0;h"], set(), []),
      (["x\\x1b]0;h"], [])),
     ("mask_proxy_credentials", ("http://user:pass@a.com:8080",),
@@ -837,6 +842,11 @@ def test_cicd_error(capsys):
         assert wrapped_exit.value.code == 1
     captured = capsys.readouterr()
     assert ASSERT_STR[0] in captured.out.lower()
+    with pytest.raises(SystemExit) as wrapped_exit:
+        humble_module.validate_cicd_grade("A", "A", {})
+    assert wrapped_exit.value.code == 1
+    assert get_detail("[cicd_no_grade]", replace=True) in \
+        capsys.readouterr().out
 
 
 def set_testssl_env(tmp_path):
@@ -868,6 +878,15 @@ def test_testssl_command(capsys, tmp_path):
     mock_run.assert_called_once_with(
         [fake_testssl, *humble_module.TESTSSL_OPTIONS, TEST_URLS[9]])
     assert str(fake_testssl) in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        humble_module.testssl_command(str(fake_testssl), TEST_URLS[9],
+                                      accepted=True)
+    with pytest.raises(SystemExit):
+        humble_module.testssl_command(str(tmp_path), f"{TEST_URLS[9]} -h",
+                                      accepted=True)
+    output = capsys.readouterr().out
+    assert get_detail("[notestssl_path]", replace=True) in output
+    assert get_detail("[e_url]", replace=True) in output
 
 
 def test_testssl_command_declined(tmp_path):
@@ -963,6 +982,31 @@ def test_file_access_errors(capsys):
             assert ASSERT_STR[0] in capsys.readouterr().out.lower()
 
 
+def test_history_input_errors(capsys, tmp_path):
+    """Verify an error is displayed related to the history and input files.
+
+    Test whether the input file cannot be read and whether the history file
+    cannot be accessed, is missing or has no analysis.
+    """
+    with suppress(SystemExit):
+        _spec.loader.exec_module(humble_module)
+    humble_module.l10n_main, humble_module.args = l10n_main, args
+    humble_module.l10n_map = l10n_map
+    with patch("pathlib.Path.open", side_effect=OSError):
+        assert humble_module.save_analysis_results(0) == ("Not available",) * 6
+        with pytest.raises(SystemExit):
+            humble_module.analyze_input_file(HUMBLE_INPUT_FILE)
+    with patch.object(humble_module, "URL", TEST_URLS[9], create=True), \
+            pytest.raises(SystemExit):
+        humble_module.check_analysis(tmp_path / "analysis_h.txt")
+    with pytest.raises(SystemExit):
+        humble_module.extract_global_metrics(["humble"])
+    output = capsys.readouterr().out
+    assert get_detail("[args_inputaccess]", replace=True) in output
+    assert get_detail("[no_analysis]", replace=True) in output
+    assert get_detail("[no_global_analysis]", replace=True) in output
+
+
 def test_testssl_error(capsys):
     """Verify an error is displayed for TLS/SSL check exceptions."""
     humble_module.l10n_main = l10n_main
@@ -1051,7 +1095,10 @@ def test_unsupported_python_version(capsys):
 
 
 def test_updates_error(capsys):
-    """Verify an error message is displayed if the GitHub update check fails."""
+    """Verify an error message is displayed if the GitHub update check fails.
+
+    Either the request fails or its response has no version date.
+    """
     with suppress(SystemExit):
         _spec.loader.exec_module(humble_module)
     humble_module.l10n_main = l10n_main
@@ -1063,6 +1110,10 @@ def test_updates_error(capsys):
         assert wrapped_exit.value.code == 1
     captured = capsys.readouterr()
     assert ASSERT_STR[0] in captured.out.lower()
+    with patch("requests.get", return_value=MagicMock(text="humble")), \
+            pytest.raises(SystemExit):
+        humble_module.get_github_version()
+    assert ASSERT_STR[0] in capsys.readouterr().out.lower()
 
 
 def test_missing_arguments():
@@ -1155,6 +1206,34 @@ def test_unreliable_analysis(capsys):
     expected = get_detail("[unreliable_analysis]", replace=True).strip()
     assert expected in capsys.readouterr().out
     assert mock_process.call_args[0][2] is True
+
+
+def test_request_timeout(capsys):
+    """Verify the error shown when a URL does not respond in time.
+
+    Including the note and the extra cleared lines of an unreliable analysis.
+    """
+    with suppress(SystemExit):
+        _spec.loader.exec_module(humble_module)
+    humble_module.l10n_main, humble_module.args = l10n_main, args
+    humble_module.l10n_map = l10n_map
+    with patch.object(humble_module, "status_code", 200, create=True), \
+            patch.object(args, "redirects", new=False, create=True):
+        humble_module.print_extra_info(unreliable=True)
+    with patch.object(args, "cicd", None, create=True), \
+            patch("sys.stdout") as mock_stdout:
+        humble_module.delete_lines(unreliable=True)
+    assert mock_stdout.write.mock_calls == \
+        [call(humble_module.DELETED_LINES)] * 2
+    with patch.object(humble_module, "REQ_TIMEOUT", 0.2), \
+            patch.object(humble_module, "REQ_WARNING", 0.1), \
+            patch.object(humble_module, "Thread"), \
+            patch.object(args, "cicd", "", create=True), \
+            pytest.raises(SystemExit):
+        humble_module.process_http_request(None, {})
+    output = capsys.readouterr().out
+    assert get_detail("[unreliable_analysis_note]", replace=True) in output
+    assert get_detail("[e_timeout]", replace=True) in output
 
 
 def test_cache_no_store():
@@ -1388,7 +1467,8 @@ def test_cors_origin():
 def test_permissions_format():
     """Verify an invalid 'Permissions-Policy' is reported and not analyzed.
 
-    Including a 'Permissions-Policy-Report-Only' with an invalid parameter.
+    Including a 'Permissions-Policy-Report-Only' and a 'Speculation-Rules'
+    with an invalid parameter.
     """
     result = subprocess.run(
         [sys.executable, HUMBLE_MAIN_FILE, "-u", TEST_URLS[2], "-if",
@@ -1404,6 +1484,7 @@ def test_permissions_format():
     assert "Permissions-Policy (Incorrect Format)" in output
     assert "Permissions-Policy-Report-Only (Incorrect Format)" in output
     assert "(Too Permissive Value)" not in output
+    assert """: '"/rules/prefetch.json";=a'\n""" in output
 
 
 def test_secure_session_values():
@@ -1567,7 +1648,10 @@ def test_export_html_scheme(tmp_path):
 
 
 def test_export_pdf_markers(tmp_path):
-    """Verify a PDF export keeps a header value that imitates a link inert."""
+    """Verify a PDF export keeps a header value that imitates a link inert.
+
+    And that it only links 'http' and 'https' URLs.
+    """
     headers = tmp_path / "headers.txt"
     headers.write_text("HTTP/2 200\nreferrer-policy: no-referrer Ref: "
                        "https://humble.test/\n", encoding="utf-8")
@@ -1578,6 +1662,10 @@ def test_export_pdf_markers(tmp_path):
         rb"stream\n(.*?)\nendstream", content, re.DOTALL)))
     assert b"humble.test" not in content
     assert b"humble_sec_style" not in text
+    run_test(["-u", "javascript:alert(1)", "-if", PATHS["ALL_HEADERS"], "-o",
+              "pdf", "-op", tmp_path, "-of", "humble_scheme"], "saved")
+    content = (tmp_path / "humble_scheme.pdf").read_bytes()
+    assert b"/URI (javascript" not in content
 
 
 def test_export_md_hostile(tmp_path):
@@ -1952,7 +2040,7 @@ def cleanup_analysis_history():
         fsync(original_file.fileno())
 
 
-local_version = date.fromisoformat("2026-12-21")
+local_version = date.fromisoformat("2026-12-22")
 parser = ArgumentParser(
     formatter_class=lambda prog: RawDescriptionHelpFormatter(
         prog, max_help_position=34,

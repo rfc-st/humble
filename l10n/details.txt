@@ -2694,6 +2694,9 @@ Generator
 [test_file_access_errors]
  verify an error is displayed if the history or export files can not be accessed or created.
 
+[test_history_input_errors]
+ verify an error is displayed if the input file can not be read or the history file is not accessible, missing or without analyses.
+
 [test_global_statistics]
  verify statistics are displayed for all analyses performed.
 
@@ -2957,6 +2960,9 @@ Generator
 
 [test_unreliable_analysis]
  verify a message regarding unreliable analysis is displayed (e.g., slow responses).
+
+[test_request_timeout]
+ verify an error is displayed if the URL does not respond in time, plus the note and cleared lines of an unreliable analysis.
 
 [test_unsupported_header]
  verify an error is displayed for headers requested to be excluded but not supported.

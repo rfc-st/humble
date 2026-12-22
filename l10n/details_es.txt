@@ -2671,6 +2671,9 @@ Generador
 [test_file_access_errors]
  verifica que se muestre un error si los ficheros de export e histórico de análisis no son accesibles.
 
+[test_history_input_errors]
+ verifica que se muestre un error si el fichero de entrada no se puede leer o el histórico de análisis no es accesible, no existe o no tiene análisis.
+
 [test_global_statistics]
  verifica que se muestren estadísticas sobre todos los análisis realizados.
 
@@ -2934,6 +2937,9 @@ Generador
 
 [test_unreliable_analysis]
  verifica análisis poco fiables (por ejemplo, aquellos que tardan en responder).
+
+[test_request_timeout]
+ verifica que se muestre un error si la URL no responde a tiempo, además de la nota y las líneas borradas de un análisis poco fiable.
 
 [test_unsupported_header]
  verifica que las cabeceras indicadas a excluir en el análisis realmente se analicen.
