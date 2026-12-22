@@ -735,7 +735,7 @@ And is regularly audited manually using the following tools (for each of them, I
 - <a href="https://github.com/jendrikseipp/vulture" target="_blank">vulture</a>: `vulture --min-confidence 60 humble.py`
 - <a href="https://github.com/zizmorcore/zizmor" target="_blank">zizmor</a>: `zizmor --no-progress --persona pedantic --gh-token "$(gh auth token)" .`
 
-<a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/20261222_2020_audit-report.html">Example</a> of one of these audits.
+<a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/20261222_2120_audit-report.html">Example</a> of one of these audits.
 
 ## AI-assisted review
 
