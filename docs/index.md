@@ -57,6 +57,7 @@ Rafa *'Bluesman'* Faura Cucalón; you can read about me on <a href="https://www.
 ## How can I test it?
 - Start by taking a look at its <a href="https://github.com/rfc-st/humble/" target="_blank">repository</a>.
 - And its documentation on its <a href="https://humble.readthedocs.io/en/latest/references.html" target="_blank">classes and functions</a> and its <a href="https://humble.readthedocs.io/en/latest/regex.html" target="_blank">regular expressions</a>.
+- Follow a real analysis, explained section by section, in <a href="https://humble.readthedocs.io/en/latest/first_analysis.html" target="_blank">Your First Analysis</a>.
 - Then, if you think it could be useful, <a href="https://github.com/rfc-st/humble/?tab=readme-ov-file#unit-tests" target="_blank">run</a> the <a href="https://humble.readthedocs.io/en/latest/unit_tests.html" target="_blank">unit tests</a> to check compatibility with your environment.
 
 Whatever you decide about **humble.py**, thank you for your time!.
