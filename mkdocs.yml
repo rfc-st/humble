@@ -20,6 +20,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Your First Analysis: first_analysis.md
   - References: references.md
   - Regex: regex.md
   - Unit Tests: unit_tests.md
