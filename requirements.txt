@@ -3,5 +3,5 @@ defusedcsv>=3.0.0
 fpdf2>=2.8.8
 requests>=2.33.0
 tldextract>=5.1.2
-urllib3>=2.8.0
+urllib3>=2.8.1
 xlsxwriter>=3.2.5
