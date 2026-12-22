@@ -807,10 +807,9 @@ def make_scenario_test(cfg_key):
     """Build a standalone test function for a `TEST_CFGS` scenario.
 
     Each scenario becomes a real test named after its key, so pytest reports
-    `test_humble.py::test_x` instead of `test_humble_scenarios[test_x]`.
-    Scenarios with dedicated functions (`IGNORED_SCENARIOS`) are excluded to
-    avoid duplicate runs; testssl-related ones are skipped on Windows: they
-    require a Unix environment.
+    it as `test_humble.py::test_x`. Scenarios with dedicated functions
+    (`IGNORED_SCENARIOS`) are excluded to avoid duplicate runs; those related
+    to testssl are skipped on Windows: they require a Unix environment.
     """
     def scenario_test():
         run_test(*TEST_CFGS[cfg_key])
@@ -2072,7 +2071,6 @@ def delete_temp_coverage():
 
 if __name__ == "__main__":
     import io
-    import re
 
     args = parser.parse_args(args=None if sys.argv[1:] else ["--help"])
     l10n_main = get_l10n_content()
@@ -2080,9 +2078,7 @@ if __name__ == "__main__":
     with patch("sys.stdout", captured_output):
         code = pytest.main([__file__, "--tb=no", "-rA", "-q", "-v", "-p",
                             "no:cacheprovider"])
-    raw_text = captured_output.getvalue()
-    cleaned_text = re.sub(r"test_humble_scenarios\[(.*?)\]", r"\1", raw_text)
-    print(cleaned_text, end="")
+    print(captured_output.getvalue(), end="")
     print_results()
     delete_temp_content()
     for cache_dir in PYTEST_CACHE_DIRS:
