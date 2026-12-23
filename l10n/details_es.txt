@@ -175,8 +175,8 @@
  X-UA-Compatible (Cabecera obsoleta)
 
 [ixuacom]
- A menos que necesite compatibilidad con versiones muy antiguas de Internet Explorer
- (ej. de la 6 a la 8), elimine esta cabecera y declare correctamente el doctype.
+ A menos que necesites compatibilidad con versiones muy antiguas de Internet Explorer
+ (ej. de la 6 a la 8), elimina esta cabecera y declara correctamente el doctype.
  Ref: https://getoutofmyhead.dev/x-ua-compatible/
 
 [ixcspr_h]
@@ -186,7 +186,7 @@
  X-Webkit-CSP-Report-Only (Cabecera obsoleta)
 
 [ixcspr]
- Esta cabecera está obsoleta; utilice la cabecera "Content-Security-Policy-Report-Only".
+ Esta cabecera está obsoleta; utiliza la cabecera "Content-Security-Policy-Report-Only".
  Ref: https://mdn.io/Content-Security-Policy-Report-Only
 
 [ionloc_h]
@@ -205,15 +205,15 @@
  Ref: https://webhint.io/docs/user-guide/hints/hint-no-p3p/
 
 [ixrobv_h]
- X-Robots-Tag (Sin directivas adecuadas)
+ X-Robots-Tag (Sin directivas válidas)
 
 [ixrobv]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
  Ref: https://www.bing.com/webmasters/help/which-robots-metatags-does-bing-support-5198d240
 
 [ixpermcross_h]
- X-Permitted-Cross-Domain-Policies (Sin directivas adecuadas)
+ X-Permitted-Cross-Domain-Policies (Sin directivas válidas)
 
 [ixpermcross]
  Incluya, al menos, una directiva correcta.
@@ -230,7 +230,7 @@
  Clear-Site-Data (Cabecera ignorada)
 
 [icsdn_h]
- Clear-Site-Data (Sin directivas adecuadas)
+ Clear-Site-Data (Sin directivas válidas)
 
 [icsd]
  Al acceder mediante HTTP los navegadores ignoran esta cabecera.
@@ -306,14 +306,14 @@
  Content-Digest (Sin algoritmos seguros)
 
 [icontdig]
- Incluya un algoritmo seguro.
+ Incluye un algoritmo seguro.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Digest
 
 [icontdigi_h]
  Content-Digest (Algoritmos inseguros)
 
 [icontdigi]
- No use algoritmos inseguros, ya que se pueden forzar colisiones.
+ No uses algoritmos inseguros, ya que se pueden forzar colisiones.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Digest
 
 [icencod]
@@ -321,7 +321,7 @@
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding
 
 [icencod_h]
- Content-Encoding (Sin directivas adecuadas)
+ Content-Encoding (Sin directivas válidas)
 
 [ictlg_h]
  Content-Type (Valores obsoletos)
@@ -356,11 +356,11 @@
  Digest (Cabecera obsoleta)
 
 [idig]
- Esta cabecera está obsoleta; utilice "Content-Digest" o "Repr-Digest".
+ Esta cabecera está obsoleta; utiliza "Content-Digest" o "Repr-Digest".
  Ref: https://www.rfc-editor.org/rfc/rfc9530.html#section-1.3
 
 [idocp_h]
- Document-Policy (Sin directivas adecuadas)
+ Document-Policy (Sin directivas válidas)
 
 [idoc]
  Incluya, al menos, una directiva correcta.
@@ -368,7 +368,7 @@
  Ref: https://github.com/WICG/document-policy/blob/main/document-policy-explainer.md
 
 [idocpi_h]
- Document-Isolation-Policy (Sin directivas adecuadas)
+ Document-Isolation-Policy (Sin directivas válidas)
 
 [idocpi]
  Incluya, al menos, una directiva correcta.
@@ -428,10 +428,10 @@
  Ref: https://gist.github.com/motoyasu-saburi/1b19ef18e96776fe90ba1b9f910fa714
 
 [ipol_h]
- Integrity-Policy (Sin claves adecuadas)
+ Integrity-Policy (Sin claves válidas)
 
 [ipolr_h]
- Integrity-Policy-Report-Only (Sin claves adecuadas)
+ Integrity-Policy-Report-Only (Sin claves válidas)
 
 [ipolf_h]
  Integrity-Policy (Formato incorrecto)
@@ -449,11 +449,11 @@
  Keep-Alive (Cabecera ignorada)
 
 [ipol]
- Incluya, al menos, una clave válida.
+ Incluye, al menos, una clave válida.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Integrity-Policy
 
 [ipolr]
- Incluya, al menos, una clave válida.
+ Incluye, al menos, una clave válida.
  Ref: https://mdn.io/Integrity-Policy-Report-Only
 
 [ipolf]
@@ -488,7 +488,7 @@
  Ref: https://github.com/mdn/content/issues/14407
 
 [inel_h]
- (*) NEL (Sin directivas adecuadas)
+ (*) NEL (Sin directivas válidas)
 
 [iobsb_h]
  Observe-Browsing-Topics (Cabecera obsoleta)
@@ -519,7 +519,7 @@
  Want-Digest (Cabecera obsoleta)
 
 [ixwandig]
- Esta cabecera está obsoleta; utilice "Want-Content-Digest" o "Want-Repr-Digest".
+ Esta cabecera está obsoleta; utiliza "Want-Content-Digest" o "Want-Repr-Digest".
  Ref: https://mdn.io/Want-Content-Digest
 
 [ixwar_h]
@@ -565,7 +565,7 @@
  Ref: https://mdn.io/Permissions-Policy-Report-Only
 
 [icsi_d_s]
- Evite directivas ignoradas u obsoletas: 
+ Evita directivas ignoradas u obsoletas: 
 
 [icsiroi_d]
  Content-Security-Policy-Report-Only (Cabecera ignorada)
@@ -588,7 +588,7 @@
  Ref: https://www.w3.org/TR/CSP3/#meta-element
 
 [itrailer_d_s]
- Evite directivas no permitidas: 
+ Evita directivas no permitidas: 
 
 [iarrs_h]
  Attribution-Reporting-Register-Source (Cabecera obsoleta)
@@ -597,28 +597,28 @@
  Attribution-Reporting-Register-Trigger (Cabecera obsoleta)
 
 [imethods_s]
- Asegúrese de que estos métodos HTTP son necesarios: 
+ Asegúrate de que estos métodos HTTP son necesarios: 
 
 [icsp_s]
- Revise las directivas
+ Revisa las directivas
 
 [icsp_si]
- Revise la directiva
+ Revisa la directiva
 
 [icooks_s]
- Revise las cookies 
+ Revisa las cookies 
 
 [icook_s]
- Revise la cookie 
+ Revisa la cookie 
 
 [icoep_h]
- Cross-Origin-Embedder-Policy (Sin directivas adecuadas)
+ Cross-Origin-Embedder-Policy (Sin directivas válidas)
 
 [icoepu_h]
  Cross-Origin-Embedder-Policy (Valor potencialmente inseguro)
 
 [icoepr_h]
- Cross-Origin-Embedder-Policy-Report-Only (Sin directivas adecuadas)
+ Cross-Origin-Embedder-Policy-Report-Only (Sin directivas válidas)
 
 [icoepu]
  'credentialless' solo es seguro en navegadores con Opaque Response Blocking y Private Network Access.
@@ -633,7 +633,7 @@
  Ref: https://html.spec.whatwg.org/dev/browsers.html#the-coep-headers
 
 [icoop_h]
- Cross-Origin-Opener-Policy (Sin directivas adecuadas)
+ Cross-Origin-Opener-Policy (Sin directivas válidas)
 
 [icoop]
  Incluya, al menos, una directiva correcta.
@@ -654,14 +654,14 @@
  Ref: https://mdn.io/Cross-Origin-Opener-Policy
 
 [icoopr_h]
- Cross-Origin-Opener-Policy-Report-Only (Sin directivas adecuadas)
+ Cross-Origin-Opener-Policy-Report-Only (Sin directivas válidas)
 
 [icoopr]
  Incluya, al menos, una directiva correcta.
  Ref: https://html.spec.whatwg.org/dev/browsers.html#the-coop-headers
 
 [icorp_h]
- Cross-Origin-Resource-Policy (Sin directivas adecuadas)
+ Cross-Origin-Resource-Policy (Sin directivas válidas)
 
 [icorp]
  Incluya, al menos, una directiva correcta.
@@ -734,7 +734,7 @@
  Access-Control-Max-Age (Valor excesivo)
 
 [iact_h]
- Activate-Storage-Access (Sin directivas adecuadas)
+ Activate-Storage-Access (Sin directivas válidas)
 
 [iact]
  Incluya, al menos, una directiva correcta.
@@ -762,10 +762,10 @@
  Cache-Control (Valores recomendados)
 
 [icachev_h]
- Cache-Control (Sin directivas adecuadas)
+ Cache-Control (Sin directivas válidas)
 
 [icsi_h]
- Content-Security-Policy (Sin directivas adecuadas)
+ Content-Security-Policy (Sin directivas válidas)
 
 [icsi_d]
  Content-Security-Policy (Directivas obsoletas)
@@ -816,7 +816,7 @@
  HTTP (Esquema inseguro)
 
 [ifpoln_h]
- (*) Permissions-Policy (Sin valores adecuados)
+ (*) Permissions-Policy (Sin características válidas)
 
 [ifpolnd_h]
  (*) Permissions-Policy-Report-Only (Directivas ignoradas)
@@ -825,7 +825,7 @@
  (*) Permissions-Policy-Report-Only (Formato incorrecto)
 
 [ifnvarys_h]
- No-Vary-Search (Sin directivas adecuadas)
+ No-Vary-Search (Sin directivas válidas)
 
 [ifnvarysf_h]
  No-Vary-Search (Formato incorrecto)
@@ -843,19 +843,19 @@
  (*) Permissions-Policy (Valores incorrectos)
 
 [ifpold_h]
- (*) Permissions-Policy (Valores obsoletos)
+ (*) Permissions-Policy (Características obsoletas)
 
 [ifpoldu_h]
- (*) Permissions-Policy (Directivas duplicadas)
+ *) Permissions-Policy (Características duplicadas)
 
 [ifpolu_h]
- (*) Permissions-Policy (Directivas desconocidas)
+ (*) Permissions-Policy (Características desconocidas)
 
 [iprag_h]
  Pragma (Cabecera obsoleta)
 
 [iprxauthn_h]
- Proxy-Authenticate (Sin directivas adecuadas)
+ Proxy-Authenticate (Sin directivas válidas)
 
 [iprxauth_h]
  Proxy-Authenticate (Valor inseguro)
@@ -876,7 +876,7 @@
  Referrer-Policy (Valores recomendados)
 
 [islogin_h]
- Set-Login (Sin directivas adecuadas)
+ Set-Login (Sin directivas válidas)
 
 [irefi_h]
  Referrer-Policy (Valor inseguro)
@@ -972,22 +972,22 @@
  Trailer (Directivas no permitidas)
 
 [ictrf_h]
- Transfer-Encoding (Sin directivas adecuadas)
+ Transfer-Encoding (Sin directivas válidas)
 
 [islmodei_h]
  (*) Supports-Loading-Mode (Cabecera ignorada)
 
 [islmode_h]
- (*) Supports-Loading-Mode (Sin directivas adecuadas)
+ (*) Supports-Loading-Mode (Sin directivas válidas)
 
 [islmodev_h]
  (*) Supports-Loading-Mode (Valores ignorados)
 
 [isurrmode_h]
- Surrogate-Control (Sin directivas adecuadas)
+ Surrogate-Control (Sin directivas válidas)
 
 [iorigcluster_h]
- Origin-Agent-Cluster (Sin directivas adecuadas)
+ Origin-Agent-Cluster (Sin directivas válidas)
 
 [ihbas_h]
  WWW-Authenticate (Valor inseguro)
@@ -1095,7 +1095,7 @@ Cabeceras de respuesta HTTP
 1.- Cabeceras habilitadas
 
 [2missing_s]
-2.- Cabeceras no habilitadas
+2.- Cabeceras ausentes
 
 [3fingerprint_s]
 3.- Huella digital por cabeceras
@@ -1179,7 +1179,7 @@ Cabeceras de respuesta HTTP
 [3. Huella digital por cabeceras de respuesta HTTP]
 
 [4depinsecure]
-[4. Protocolos/Cabeceras HTTP de seguridad obsoletas o con valores inseguros]
+[4. Protocolos/Cabeceras de respuesta HTTP obsoletas o con valores inseguros]
 
 [5empty]
 [5. Cabeceras de respuesta HTTP sin valor]
@@ -1334,7 +1334,7 @@ Cabeceras de respuesta HTTP
  Ref: https://secure-headers-project.owasp.org/response-headers/
 
 [iaccess]
- Revise los valores '*' o 'null', y sus requisitos de intercambio de recursos de origen cruzado.
+ Revisa los valores '*' o 'null', y tus requisitos de intercambio de recursos de origen cruzado.
  Ref: https://mdn.io/Access-Control-Allow-Origin
 
 [iaccessi]
@@ -1346,7 +1346,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Max-Age
 
 [icache]
- Habilite 'no-store' si hay datos sensibles en la URL analizada.
+ Habilita 'no-store' si hay datos sensibles en la URL analizada.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control
 
 [icachev]
@@ -1462,24 +1462,24 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
 
 [icsh]
- Y no permita esquemas inseguros, sin cifrar: 
+ Y no permitas esquemas inseguros, sin cifrar: 
 
 [icsh_b]
  Ref: https://www.cloudflare.com/learning/ssl/why-is-http-not-secure/
  Ref: https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html
 
 [icsw]
- Y limite orígenes permisivos: 
+ Y limita orígenes permisivos: 
 
 [icsu]
- Evite 'unsafe-hashes' y traslade toda su lógica a un fichero JavaScript.
+ Evita 'unsafe-hashes' y traslada toda su lógica a un fichero JavaScript.
  Ref: https://content-security-policy.com/unsafe-hashes/
 
 [icsncesn]
- Revise el nonce 
+ Revisa el nonce 
 
 [icshash_f]
- Revise el formato y longitud de los hashes.
+ Revisa el formato y longitud de los hashes.
 
 [icshashr_f]
  Deben estar entre comillas simples y tener 32, 48 o 64 bytes (sha256, sha384 o sha512).
@@ -1530,12 +1530,12 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/No-Vary-Search
 
 [ifpoln]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una característica válida.
  Ref: https://csplite.com/fp/
  Ref: https://github.com/w3c/webappsec-permissions-policy/blob/main/features.md
 
 [ifpol_s]
- '*' permite estas directivas en cualquier origen, incluso en iframes: 
+ '*' permite estas características en cualquier origen, incluso en iframes: 
 
 [ifpol]
  Ref: https://developer.chrome.com/en/docs/privacy-sandbox/permissions-policy/
@@ -1551,7 +1551,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy
 
 [ifpold_h_s]
- Evite valores obsoletos: 
+ Evita características obsoletas: 
 
 [ifpold]
  Ref: https://github.com/w3c/webappsec-permissions-policy/blob/main/features.md
@@ -1563,7 +1563,7 @@ Cabeceras de respuesta HTTP
  Ref: https://www.rfc-editor.org/rfc/rfc9651.html#section-4.2.2
 
 [ifpolu_s]
- Directivas desconocidas, ignoradas por los navegadores: 
+ Características desconocidas, ignoradas por los navegadores: 
 
 [ifpolu]
  Ref: https://github.com/w3c/webappsec-permissions-policy/blob/main/features.md
@@ -1624,7 +1624,7 @@ Cabeceras de respuesta HTTP
  Ref: https://unit42.paloaltonetworks.com/rare-phishing-page-delivery-header-refresh/
 
 [irept]
- Esta cabecera está obsoleta; utilice en vez de ella "Reporting-Endpoints".
+ Esta cabecera está obsoleta; utiliza en vez de ella "Reporting-Endpoints".
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Report-To
 
 [irepe]
@@ -1632,27 +1632,27 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Reporting-Endpoints
 
 [irepdig]
- Incluya un algoritmo seguro.
+ Incluye un algoritmo seguro.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Repr-Digest
 
 [irepdigi]
- No use algoritmos inseguros, ya que se pueden forzar colisiones.
+ No uses algoritmos inseguros, ya que se pueden forzar colisiones.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Repr-Digest
 
 [iwcondig]
- Incluya un algoritmo seguro.
+ Incluye un algoritmo seguro.
  Ref: https://mdn.io/Want-Content-Digest
 
 [iwcondigi]
- No use algoritmos inseguros, ya que se pueden forzar colisiones.
+ No uses algoritmos inseguros, ya que se pueden forzar colisiones.
  Ref: https://mdn.io/Want-Content-Digest
 
 [iwreprdig]
- Incluya un algoritmo seguro.
+ Incluye un algoritmo seguro.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Want-Repr-Digest
 
 [iwreprdigi]
- No use algoritmos inseguros, ya que se pueden forzar colisiones.
+ No uses algoritmos inseguros, ya que se pueden forzar colisiones.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Want-Repr-Digest
 
 [iset]
@@ -1677,7 +1677,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/SourceMap
 
 [ispec]
- Asegúrese de que esta cabecera no permita condiciones de carga especulativa inseguras.
+ Asegúrate de que esta cabecera no permita condiciones de carga especulativa inseguras.
  Ref: https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Speculation-Rules
 
@@ -1692,7 +1692,7 @@ Cabeceras de respuesta HTTP
  Ref: https://content-security-policy.com/strict-dynamic/
 
 [ists]
- Habilite 'includeSubDomains' y 'max-age' (con 31536000 -un año- como mínimo).
+ Habilita 'includeSubDomains' y 'max-age' (con 31536000 -un año- como mínimo).
  Ref: https://www.getpagespeed.com/server-setup/security/nginx-hsts
  Ref: https://mdn.io/Strict-Transport-Security
 
@@ -1709,7 +1709,7 @@ Cabeceras de respuesta HTTP
 
 [istsz]
  'max-age=0' hace que los navegadores borren la política HSTS almacenada para este host.
- Establezca 'max-age' en 31536000 (un año) como mínimo y añada 'includeSubDomains'.
+ Establece 'max-age' en 31536000 (un año) como mínimo y añade 'includeSubDomains'.
  Ref: https://datatracker.ietf.org/doc/html/rfc6797#section-6.1.1
 
 [islmodei]
@@ -1789,7 +1789,7 @@ Cabeceras de respuesta HTTP
  Ref: https://mdn.io/X-Permitted-Cross-Domain-Policies
 
 [ixcsp]
- Esta cabecera está obsoleta; en su lugar habilite una cabecera "Content-Security-Policy" estricta.
+ Esta cabecera está obsoleta; en su lugar habilita una cabecera "Content-Security-Policy" estricta.
  Ref: https://web.dev/articles/strict-csp
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP#strict_csp
  Ref: https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
@@ -1806,17 +1806,17 @@ Cabeceras de respuesta HTTP
 
 [ixfo]
  Esta cabecera, o sus valores, pueden estar duplicados.
- Consejo: sustituya esta cabecera por la directiva 'frame-ancestors' de CSP.
+ Consejo: sustituye esta cabecera por la directiva 'frame-ancestors' de CSP.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
 
 [ixfod]
  'ALLOW-FROM' no está soportado en los navegadores actuales.
- Consejo: sustituya esta cabecera por la directiva 'frame-ancestors' de CSP.
+ Consejo: sustituye esta cabecera por la directiva 'frame-ancestors' de CSP.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
 
 [ixfodi]
  Los únicos valores permitidos en esta cabecera son 'DENY' o 'SAMEORIGIN'.
- Consejo: sustituya esta cabecera por la directiva 'frame-ancestors' de CSP.
+ Consejo: sustituye esta cabecera por la directiva 'frame-ancestors' de CSP.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
 
 [ixpad]
@@ -1837,12 +1837,12 @@ Cabeceras de respuesta HTTP
  Ref: https://www.virtuesecurity.com/kb/x-runtime-header-timing-attacks/
 
 [ixsrc]
- Esta cabecera está obsoleta; utilice la cabecera "SourceMap".
+ Esta cabecera está obsoleta; utiliza la cabecera "SourceMap".
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/SourceMap
 
 [ixxp]
  En algunos casos, valores distintos de "0" pueden crear vulnerabilidades XSS.
- En su lugar habilite una cabecera "Content-Security-Policy" estricta.
+ En su lugar habilita una cabecera "Content-Security-Policy" estricta.
  Ref: https://web.dev/articles/strict-csp
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP#strict_csp
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-XSS-Protection
@@ -1850,7 +1850,7 @@ Cabeceras de respuesta HTTP
 
 [ixxpdp]
  Esta cabecera está obsoleta en los principales navegadores web.
- En su lugar habilite una cabecera "Content-Security-Policy" estricta.
+ En su lugar habilita una cabecera "Content-Security-Policy" estricta.
  Ref: https://web.dev/articles/strict-csp
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP#strict_csp
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-XSS-Protection
@@ -1887,7 +1887,7 @@ Cabeceras de respuesta HTTP
  Cero puede indicar bloqueo de tu IP/esta herramienta.
 
 [missing_cnt]
- Cabeceras no habilitadas:
+ Cabeceras ausentes:
 
 [fng_cnt]
  Huella digital por cabeceras:
@@ -1953,10 +1953,10 @@ URLs
  Menos cabeceras habilitadas
 
 [most_missing]
- Más cabeceras por habilitar
+ Más cabeceras ausentes
 
 [least_missing]
- Menos cabeceras por habilitar
+ Menos cabeceras ausentes
 
 [most_fingerprints]
  Más huella digital por cabeceras
@@ -1998,7 +1998,7 @@ Error: Para usar esta opción ('-a') debes haber realizado como mínimo un anál
  Sin cabeceras habilitadas
 
 [no_missing]
- Sin cabeceras por habilitar
+ Sin cabeceras ausentes
 
 [no_fingerprint]
  Sin huellas digitales
@@ -2025,7 +2025,7 @@ Análisis
  Cabeceras habilitadas por análisis
 
 [average_miss]
- Cabeceras sin habilitar por análisis
+ Cabeceras ausentes por análisis
 
 [average_fng]
  Cabeceras con huella digital por análisis
@@ -2061,7 +2061,7 @@ Tendencias
  Estable
 
 [t_insufficient]
- Analice la URL al menos 5 veces para mostrar tendencias fiables
+ Analiza la URL al menos 5 veces para mostrar tendencias fiables
 
 [month_01]
  Enero
@@ -2230,7 +2230,7 @@ AVISO: Vas a ejecutar el fichero
 Error: El parámetro '-s' requiere, al menos, el nombre de una cabecera HTTP de respuesta.
 
 [args_skipped_unknown]
-Error: Elimine estas cabeceras HTTP del parámetro '-s' o del fichero 'humble.skip' ya que no se analizan.
+Error: Elimina estas cabeceras HTTP del parámetro '-s' o del fichero 'humble.skip' ya que no se analizan.
 
 [args_nooutputfmt]
 Error: El parámetro '-op' requiere el parámetro '-o'.
@@ -2299,7 +2299,7 @@ Valor:
  Nota del análisis:                           D (Revisa 'Protocolos/Cabeceras obsoletas o inseguras')
 
 [c_grade]
- Nota del análisis:                           C (Revisa 'Cabeceras no habilitadas')
+ Nota del análisis:                           C (Revisa 'Cabeceras ausentes')
 
 [b_grade]
  Nota del análisis:                           B (Revisa 'Huella digital por cabeceras')
@@ -2516,7 +2516,7 @@ Generador
  verifica que se informe de características desconocidas, duplicadas, ignoradas y muy permisivas en 'Permissions-Policy'.
 
 [test_permissions_features]
- verifica que las client hints se reconozcan y que las directivas deprecadas se informen en 'Permissions-Policy'.
+ verifica que las client hints se reconozcan y que las características retiradas se informen como obsoletas en 'Permissions-Policy'.
 
 [test_permissions_format]
  verifica que la cabecera 'Permissions-Policy' con sintaxis inválida se informe y no se analice.
