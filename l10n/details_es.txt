@@ -363,7 +363,7 @@
  Document-Policy (Sin directivas válidas)
 
 [idoc]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://wicg.github.io/document-policy/
  Ref: https://github.com/WICG/document-policy/blob/main/document-policy-explainer.md
 
