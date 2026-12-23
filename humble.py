@@ -193,7 +193,6 @@ EXPORT_EXTENSIONS = (".csv", ".html", ".json", ".pdf", ".txt", ".xlsx", ".xml",
                      ".md")
 EXPORT_ORDER = ("txt", "csv", "json", "xlsx", "xml", "html", "pdf", "md")
 GRADE_ORDER = ["E", "D", "C", "B", "A", "A+"]
-HTML_PRE_ARTIFACT = "<pre>/pre>'"
 HTML_TAGS = (
     "</a>", '<a href="', '">', '<span class="ko">', '<span class="header">',
     "</span>", '<span class="ok">',
@@ -3662,21 +3661,17 @@ def export_html_file(final_filename, tmp_filename, *, export_all=False,
     """HTML export of the analysis, related to `-o html` option."""
     if content is None:
         content = Path(tmp_filename).read_text(encoding="utf8")
-    generate_html()
     html_writers = build_html_writers()
-    inside_section = False
-    with Path(final_filename).open("a", encoding="utf8") as html_final:
-        for ln in decrease_html_spacing(
-                align_export_info(content)).splitlines(keepends=True):
-            inside_section = write_html_line(html_final, ln, html_writers,
-                                             inside_section)
-        html_final.write(HTML_TAGS[12] * inside_section + HTML_TAGS[13])
-    clean_html_final(final_filename)
+    html_final = generate_html()
+    for ln, title in html_titles(decrease_html_spacing(
+            align_export_info(content)).splitlines(keepends=True)):
+        write_html_line(html_final, ln, html_writers, title)
+    clean_html_final(final_filename, html_final)
     finalize_export(final_filename, tmp_filename, "html", export_all)
 
 
 def generate_html():
-    """Provide content for the variables of the template.
+    """Return a buffer that starts with the template and its variables.
 
     Source: `/additional/html_template.html`; related to `-o html` option.
     """
@@ -3688,8 +3683,9 @@ def generate_html():
                     "humble_local_v": local_version,
                     "URL_analyzed": escape(URL),
                     "html_body": "<body><pre>"}
-    replaced_html = Template(html_shell).substitute(html_replace)
-    Path(final_filename).write_text(replaced_html, encoding="utf8")
+    html_final = StringIO()
+    html_final.write(Template(html_shell).substitute(html_replace))
+    return html_final
 
 
 def align_export_info(content):
@@ -3735,34 +3731,45 @@ def build_html_writers():
                 ok_string=ok_string),
         partial(format_html_references, lang_slice=lang_slice),
         format_html_compatibility,
-        partial(format_html_rest, ctx=HtmlRestContext(
-            l_empty=l_empty,
-            l_total=sorted(set(l_miss + l_ins)),
-            fng_sorted=sorted(
-                i.casefold() for i in l_fng) if args.brief else sorted(l_fng),
-            header_prefixes=tuple(f"{header}: " for header in headers),
-        )),
+        format_html_enabled,
+        partial(format_html_rest, header_prefixes=tuple(
+            f"{header}: " for header in headers)),
     )
 
 
-def write_html_line(html_final, ln, html_writers, inside_section):
+def html_titles(lines):
+    """Pair each line with whether it names a header or a check with findings.
+
+    In sections two to five, and unless it ends with a colon as their
+    descriptions do: every line of a brief analysis or of section five, and
+    the first line after a blank one otherwise; related to `-o html` option.
+    """
+    section, blank = "", False
+    for ln in lines:
+        text = ln.strip()
+        if ln.startswith("["):
+            section = ln[1]
+        yield ln, (section in {"2", "3", "4", "5"} and bool(text)
+                   and not text.endswith(":")
+                   and (blank or args.brief or section == "5"))
+        blank = not text
+
+
+def write_html_line(html_final, ln, html_writers, title):
     """Write a single line of the analysis, applying the first matching rule.
 
-    Section names are handled apart, being the only stateful case; lines
+    The basic information and the section names are handled apart; lines
     matching no rule fall through to the last writer, `format_html_rest()`.
 
     Related to `-o html` option.
     """
     ln = escape(ln, quote=False)
     ln_rstrip = ln.rstrip("\n")
-    if format_html_info(html_final, ln_rstrip):
-        return inside_section
-    matched_bold, inside_section = format_html_bold(html_final, ln_rstrip,
-                                                    inside_section)
-    if not matched_bold and all(not writer(html_final, ln_rstrip)
-                                for writer in html_writers[:-1]):
-        html_writers[-1](html_final, ln)
-    return inside_section
+    if (format_html_info(html_final, ln_rstrip)
+            or format_html_bold(html_final, ln_rstrip)):
+        return
+    if all(not writer(html_final, ln_rstrip) for writer in html_writers[:-1]):
+        html_writers[-1](html_final, ln, title)
 
 
 def html_link(url):
@@ -3835,18 +3842,27 @@ def format_html_compatibility(html_final, ln_rstrip):
     return True
 
 
-def format_html_bold(html_final, ln_rstrip, inside_section):
-    """Bold the section names.
+def format_html_bold(html_final, ln_rstrip):
+    """Bold the section names, closing the previous section.
+
+    Except for the section with basic information, always the first one;
+    related to `-o html` option.
+    """
+    if not ln_rstrip.startswith(STRINGS_BOLD):
+        return False
+    closing = HTML_TAGS[12] * (not ln_rstrip.startswith(INFO_SECTION))
+    html_final.write(f"{closing}{HTML_TAGS[7]}{ln_rstrip}{HTML_TAGS[8]}")
+    return True
+
+
+def clean_html_final(final_filename, html_final):
+    """Close the last section and write the file without empty `<pre>` tags.
 
     Related to `-o html` option.
     """
-    if ln_rstrip.startswith(STRINGS_BOLD):
-        if inside_section:
-            html_final.write(HTML_TAGS[12])
-        html_final.write(f"{HTML_TAGS[7]}{ln_rstrip}{HTML_TAGS[8]}")
-        inside_section = True
-        return True, inside_section
-    return False, inside_section
+    html_final.write(HTML_TAGS[12] + HTML_TAGS[13])
+    Path(final_filename).write_text(
+        re.sub(RE_PATTERN[22], "", html_final.getvalue()), encoding="utf8")
 
 
 def format_html_headers(ln, header_prefixes):
@@ -3878,93 +3894,29 @@ def format_html_csp(ln):
 {HTML_TAGS[15]}{m.group(3)}", ln)
 
 
-def format_html_fingerprint(ln, l_fng):
-    """Write formatted lines for fingerprint headers.
-
-    Related to `-o html` option.
-    """
-    if ":" in ln or HTML_TAGS[9] in ln:
-        return ln
-    ln_cf = ln.casefold() if args.brief else ln
-    if any(i in ln_cf for i in l_fng):
-        return f"{HTML_TAGS[3]}{ln}{HTML_TAGS[5]}"
-    return ln
-
-
-def format_html_totals(ln, l_total):
-    """Highlight in red the header that fails any of the checks.
-
-    Related to `-o html` option.
-    """
-    if re.search(RE_PATTERN[11], ln):
-        return ln
-    unquoted_hit = '"' not in ln and any(i in ln for i in l_total)
-    if unquoted_hit or "HTTP (" in ln or XFRAME_CHECK in ln:
-        return f"{HTML_TAGS[3]}{ln}{HTML_TAGS[5]}"
-    return ln
-
-
-def format_html_empty(ln, ln_rstrip, l_empty):
-    """Apply format to empty HTTP response headers.
-
-    By validating line content against a predefined list of empty headers.
-
-    Related to `-o html` option.
-    """
-    if (ln_rstrip.strip().lower() in map(str.lower, l_empty)
-            and HTML_TAGS[3] not in ln):
-        ln = f"{HTML_TAGS[3]}{ln}{HTML_TAGS[5]}"
-    return ln
-
-
-class HtmlRestContext(NamedTuple):
-    """Loop-invariant context for the catch-all HTML line formatting."""
-
-    l_empty: list
-    l_total: list
-    fng_sorted: list
-    header_prefixes: tuple
-
-
-def format_html_rest(html_final, ln, *, ctx):
+def format_html_rest(html_final, ln, title, *, header_prefixes):
     """Write formatted lines for the rest of the sections.
 
-    E.g. highlighting in red the insecure headers; related to `-o html` option.
+    Highlighting in red the headers and checks flagged by `html_titles()`;
+    related to `-o html` option.
     """
-    ln, ln_enabled = format_html_enabled(ln, html_final)
-    ln_rstrip = ln.rstrip("\n")
-    if not ln_enabled:
-        ln = format_html_headers(ln, ctx.header_prefixes)
-        ln = format_html_fingerprint(ln, ctx.fng_sorted)
-        ln = format_html_totals(ln, ctx.l_total)
-        ln = format_html_empty(ln, ln_rstrip, ctx.l_empty)
-        html_final.write(ln)
+    ln = format_html_headers(ln, header_prefixes)
+    html_final.write(f"{HTML_TAGS[3]}{ln}{HTML_TAGS[5]}" if title else ln)
 
 
-def format_html_enabled(ln, html_final):
+def format_html_enabled(html_final, ln_rstrip):
     """Write formatted lines for the section with enabled HTTP headers.
 
     Related to `-o html` option.
     """
-    if STYLE[8] not in ln:
-        return ln, False
-    header, sep, value = map(str.strip, ln[19:].partition(":"))
+    if STYLE[8] not in ln_rstrip:
+        return False
+    header, sep, value = map(str.strip, ln_rstrip[19:].partition(":"))
     ln = f"{HTML_TAGS[6]} {header}{HTML_TAGS[5]}"
     if sep:
         ln += f": {value}"
     html_final.write(f"{HTML_TAGS[20]}{format_html_csp(ln)}{HTML_TAGS[5]}")
-    return ln, True
-
-
-def clean_html_final(final_filename):
-    """Remove content related to preformatted text.
-
-    Related to `-o html` option.
-    """
-    html_path = Path(final_filename)
-    html_content = re.sub(RE_PATTERN[22], "", html_path.read_text(
-        encoding="utf8")).replace(HTML_PRE_ARTIFACT, "")
-    html_path.write_text(html_content, encoding="utf8")
+    return True
 
 
 def format_md_text(text):
@@ -5205,7 +5157,7 @@ i_cnt = [0]
 if not args.brief:
     print_detail("[aisc]")
 
-# The headers of 'l_miss' are excluded here, but are included in 'l_total'.
+# The headers of 'l_miss' are excluded here; the PDF export adds them.
 l_ins = ["Accept-CH", "Accept-CH-Lifetime", "Accept-Patch",
          "Access-Control-Allow-Credentials", "Access-Control-Allow-Methods",
          "Access-Control-Allow-Origin", "Access-Control-Max-Age",

@@ -193,7 +193,7 @@ Reading aid for the symbols used below:
 (?: Nota +: | Note +: )
 ```
 
-- **Needed by:** [`format_html_totals`][humble.format_html_totals] (`-o html` option) and [`format_md_info`][humble.format_md_info] (`-o md` option).
+- **Needed by:** [`format_md_info`][humble.format_md_info] (`-o md` option).
 - **What it does:** finds the label of a note in Spanish or in English: a space, `Nota` or `Note`, one or more spaces, a colon and a space.
 - **Values it looks for:** the note lines of the analysis, e.g. the one that warns that the URL returned an error.
 - **Why `humble` needs it:** a note may mention a header name without being a finding, so the HTML export does not highlight it in red; the Markdown export writes it as a quote.

@@ -88,7 +88,8 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_uncommon_values]", "[test_uncommon_values_http]",
                  "[test_meta_values]", "[test_brief_findings]",
                  "[test_permissions_features]",
-                 "[test_history_input_errors]", "[test_request_timeout]"]
+                 "[test_history_input_errors]", "[test_request_timeout]",
+                 "[test_export_html_titles]"]
 HUMBLE_TESTS_DIR = Path(__file__).parent
 HUMBLE_TEMP_HISTORY = HUMBLE_TESTS_DIR / "analysis_h.txt"
 HUMBLE_TEMP_PREFIX = "humble_"
@@ -1646,6 +1647,15 @@ def test_export_html_scheme(tmp_path):
     content = (tmp_path / "humble_scheme.html").read_text(encoding="utf-8")
     assert "javascript:alert(1)" in content
     assert 'href="javascript:' not in content
+
+
+def test_export_html_titles(tmp_path):
+    """Verify a HTML export highlights each check, not its description."""
+    run_test(["-u", TEST_URLS[2], "-if", PATHS["SECURE_SESSION"], "-o", "html",
+              "-op", tmp_path, "-of", "humble_titles"], "saved")
+    content = (tmp_path / "humble_titles.html").read_text(encoding="utf-8")
+    assert '<span class="ko"> (*) Secure-Session-Registration (' in content
+    assert '<span class="ko"> The following' not in content
 
 
 def test_export_pdf_markers(tmp_path):

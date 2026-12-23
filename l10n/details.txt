@@ -2574,6 +2574,9 @@ Generator
 [test_export_html_scheme]
  verify a HTML export only links URLs with the 'http' or 'https' scheme.
 
+[test_export_html_titles]
+ verify a HTML export highlights in red each check with findings, not the description of its section.
+
 [test_export_pdf_markers]
  verify a PDF export keeps inert a header value that imitates a reference link.
 
