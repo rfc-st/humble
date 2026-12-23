@@ -846,7 +846,7 @@
  (*) Permissions-Policy (Características obsoletas)
 
 [ifpoldu_h]
- *) Permissions-Policy (Características duplicadas)
+ (*) Permissions-Policy (Características duplicadas)
 
 [ifpolu_h]
  (*) Permissions-Policy (Características desconocidas)
@@ -1350,7 +1350,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control
 
 [icachev]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control
 
 [icspmb]
