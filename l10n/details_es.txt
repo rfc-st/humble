@@ -2531,7 +2531,7 @@ Generador
  verifica que al exportar a CSV se conserven las cabeceras tras un valor con '['.
 
 [test_export_json_brackets]
- verifica que al exportar a JSON un valor terminado en ']' siga dentro de su sección.
+ verifica que al exportar a JSON un valor terminado en ']' siga dentro de su sección, y que uno entre comillas las conserve.
 
 [test_export_html_info]
  verifica que al exportar a HTML las líneas de la sección '[0. Información]' queden alineadas y enlazadas.

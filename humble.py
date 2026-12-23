@@ -204,7 +204,6 @@ HTML_TAGS = (
     '<span class="line">',
 )
 HTTP_SCHEMES_URL = ("http://", "https://")
-JSON_SECTION = ("0section", "0headers")
 MD_BACKTICKS = r"`+"
 MD_BLANKS = r"\n{3,}"
 MD_ESCAPES = "\\`*_[]{}"
@@ -3103,27 +3102,22 @@ def parse_analysis(content):
 
     Related to `-o json` and `-o xml` options.
     """
-    if args.brief:
-        writer = partial(write_json, sections=tuple(
-            get_detail(f"[{i}]", replace=True) for i in JSON_SECTION))
-    else:
-        writer = partial(json_detailed_write, json_miss=[
-            get_detail(i, replace=True) for i in
-            (JSON_L10N[0], "[json_det_details]", JSON_L10N[1])])
+    writer = write_json if args.brief else json_detailed_write
     return parse_sections(re.split(RE_PATTERN[5], content)[1:], writer)
 
 
 def parse_sections(txt_sections, writer):
-    """Apply `writer` to the lines of each section of the analysis.
+    """Apply `writer` to the blocks of each section of the analysis.
 
-    Related to `-o json` and `-o xml` options.
+    A block holds the lines printed between two blank ones; related to
+    `-o json` and `-o xml` options.
     """
     data = {}
     for i in range(0, len(txt_sections), 2):
         section = f"[{txt_sections[i]}]"
-        lines = [line.strip() for line in txt_sections[i + 1].split("\n")
-                 if line.strip()]
-        data[section] = writer(lines, section)
+        blocks = [[line.strip() for line in block.split("\n") if line.strip()]
+                  for block in txt_sections[i + 1].split("\n\n")]
+        data[section] = writer(list(filter(None, blocks)), section)
     return data
 
 
@@ -3139,19 +3133,18 @@ def generate_json(final_filename, temp_filename, *, export_all, content):
     finalize_export(final_filename, temp_filename, "json", export_all)
 
 
-def write_json(json_lns, json_section, sections):
-    """Format content for a JSON export.
+def write_json(json_blocks, json_section):
+    """Write sections for a JSON export of a brief analysis.
 
-    Related to `-o json -b` options.
+    Sections one to five keep their lines and the rest are written as in a
+    detailed analysis; related to `-o json -b` options.
     """
-    if json_section not in sections:
-        return list(json_lns)
-    json_data = {}
-    format_json(json_data, json_lns)
-    if json_section == sections[0]:
-        json_data = {get_detail("[json_gen]", replace=True):
-                     BANNER_VERSION, **json_data}
-    return json_data
+    json_lns = list(chain.from_iterable(json_blocks))
+    if json_section[1] in "12345":
+        return json_lns
+    actions = {"0": json_detailed_info, "7": json_detailed_results,
+               "6": partial(json_detailed_format, is_compat=True)}
+    return actions.get(json_section[1], json_detailed_format)(json_lns)
 
 
 def format_json(json_data, json_lns):
@@ -3171,47 +3164,35 @@ def format_json(json_data, json_lns):
             json_data[key] = [json_data[key], value]
 
 
-def json_detailed_sources(file_idx, slice_idx):
-    """Read source file contents from the `/additional` path for a JSON export.
-
-    Extracts a sliced subset of lines for use in fingerprint and
-    deprecated/insecure header sections; related to `-o json` option.
-    """
-    file_path = OS_PATH / HUMBLE_DIRS[0] / HUMBLE_FILES[file_idx]
-    with Path(file_path).open(encoding="utf8") as json_file:
-        return {line.strip() for line in islice(json_file, SLICE_INT[slice_idx],
-                                                None) if line.strip()}
-
-
-def json_detailed_actions(json_lns, json_miss):
-    """Map each section prefix to its JSON export handler.
+def json_detailed_actions(json_lns, entries):
+    """Map each section number to its JSON export handler.
 
     Related to `-o json` option.
     """
     return {
-        "[0.": lambda: json_detailed_info(json_lns),
-        "[HTTP R": lambda: json_detailed_format(json_lns),
-        "[Cabeceras": lambda: json_detailed_format(json_lns),
-        "[1.": lambda: json_detailed_format(json_lns),
-        "[2.": lambda: json_detailed_miss(json_lns, l_miss, *json_miss),
-        "[3.": lambda: json_detailed_fng(json_lns, json_detailed_sources(2, 0)),
-        "[4.": lambda: json_detailed_ins(json_lns, json_detailed_sources(6, 2)),
-        "[5.": lambda: json_detailed_empty(json_lns),
-        "[6.": lambda: json_detailed_format(json_lns[1:], is_compat=True),
-        "[7.": lambda: json_detailed_results(json_lns),
+        "0": lambda: json_detailed_info(json_lns),
+        "1": lambda: json_detailed_format(json_lns),
+        "2": lambda: json_detailed_group(entries, JSON_L10N[0]),
+        "3": lambda: json_detailed_fng(entries),
+        "4": lambda: json_detailed_group(entries, "[json_det_inscheck]"),
+        "5": lambda: json_detailed_empty(json_lns),
+        "6": lambda: json_detailed_format(json_lns[1:], is_compat=True),
+        "7": lambda: json_detailed_results(json_lns),
     }
 
 
-def json_detailed_write(json_lns, json_section, json_miss):
+def json_detailed_write(json_blocks, json_section):
     """Write sections for a JSON export, related to `-o json` option.
 
-    A section without entries keeps its "nothing to report" message, if the
-    analysis printed it.
+    The entries of a section are its blocks of several lines, and a section
+    without them keeps its "nothing to report" message, if the analysis
+    printed it. The HTTP response headers, the only section without a
+    number, are written as the first one.
     """
-    actions = json_detailed_actions(json_lns, json_miss)
-    action = next((act for prefix, act in actions.items()
-                   if json_section.startswith(prefix)), None)
-    result = action() if action else list(json_lns)
+    json_lns = list(chain.from_iterable(json_blocks))
+    actions = json_detailed_actions(
+        json_lns, [block for block in json_blocks if len(block) > 1])
+    result = actions.get(json_section[1], actions["1"])()
     ok_line = get_detail(DIR_MSG[2], replace=True).strip()
     return result or [line for line in json_lns if line == ok_line]
 
@@ -3270,84 +3251,33 @@ def json_detailed_format(json_lns, *, is_compat=False):
     return json_detailed_format_add(json_lns, header_t, value_t)
 
 
-def json_detailed_group(json_lns, is_header, keys):
-    """Group the lines of a section under each of its headers.
+def json_detailed_group(entries, header_tag):
+    """Group the lines of each entry under its first one.
 
-    Every header opens an entry that collects its details and references;
+    The first line of an entry is a header, or a check, and the rest are
+    its details and references; related to `-o json` option.
+    """
+    header_t = get_detail(header_tag, replace=True)
+    detail_t = get_detail("[json_det_details]", replace=True)
+    ref_t = get_detail(JSON_L10N[1], replace=True)
+    ref = PDF_CONDITIONS[0]
+    return [{header_t: header,
+             detail_t: [line for line in lines if not line.startswith(ref)],
+             ref_t: [line.removeprefix(ref).strip() for line in lines
+                     if line.startswith(ref)]}
+            for header, *lines in entries]
+
+
+def json_detailed_fng(entries):
+    """Pair each fingerprint header with its value.
+
+    Only the quotes added by the analysis are removed from the value;
     related to `-o json` option.
     """
-    header_t, detail_t, ref_t = keys
-    result = []
-    for line in json_lns:
-        if is_header(line):
-            result.append({header_t: line, detail_t: [], ref_t: []})
-        elif result and line.startswith(PDF_CONDITIONS[0]):
-            result[-1][ref_t].append(
-                line.removeprefix(PDF_CONDITIONS[0]).strip())
-        elif result:
-            result[-1][detail_t].append(line)
-    return result
-
-
-def json_detailed_miss(json_lns, l_miss, json_miss_h, json_miss_d,
-                       json_miss_r):
-    """Select the lines to include in the missing section.
-
-    Related to `-o json` option.
-    """
-    return json_detailed_group(
-        json_lns, lambda line: line in l_miss or line.startswith("(*)"),
-        (json_miss_h, json_miss_d, json_miss_r))
-
-
-def json_detailed_fng(json_lns, fingerprint_set):
-    """Select the lines to include in the fingerprint section.
-
-    Related to `-o json` option.
-    """
-    fng_header = get_detail("[json_det_fngheader]", replace=True)
-    fng_val = get_detail(JSON_L10N[2], replace=True)
-    result = []
-    for line in json_lns:
-        if line in fingerprint_set:
-            result.append({fng_header: line})
-        elif result and line.startswith(fng_val):
-            result[-1][fng_val] = line.split(": ", 1)[1].strip("'\" ")
-    return result
-
-
-def json_detailed_ins_headers(line, checks_list, ref_t):
-    """Determine if a line represents a deprecated/insecure header.
-
-    Related to `-o json` option.
-    """
-    header_cond = line.startswith("(*)")
-    header_cond2 = not line.startswith(ref_t)
-    header_cond3 = any(
-        (val and key in line and val in line)
-        or (not val and line.startswith(f"{key} ("))
-        for key, val in checks_list
-    )
-    return header_cond or (header_cond2 and header_cond3)
-
-
-def json_detailed_ins(json_lns, insecure_checks):
-    """Select the lines to include in the deprecated/insecure section.
-
-    Related to `-o json` option.
-    """
-    header_t, detail_t, ref_t = (get_detail(text, replace=True)
-                                 for text in (
-        "[json_det_inscheck]", "[json_det_details]", JSON_L10N[1]))
-    if args.lang:
-        insecure_checks = {check.split(": ")[0] + ":"
-                           for check in insecure_checks}
-    checks_list = [tuple(map(str.strip, check.split(":", 1)))
-                   for check in insecure_checks]
-    return json_detailed_group(
-        json_lns,
-        lambda line: json_detailed_ins_headers(line, checks_list, ref_t),
-        (header_t, detail_t, ref_t))
+    header_t, value_t = (get_detail(tag, replace=True) for tag in (
+        JSON_L10N[0], JSON_L10N[2]))
+    return [{header_t: header, value_t: value.partition(": ")[2][1:-1]}
+            for header, value, *_ in entries]
 
 
 def json_detailed_results(json_lns):

@@ -1561,12 +1561,13 @@ def test_export_csv_brackets(tmp_path):
 
 
 def test_export_json_brackets(tmp_path):
-    """Verify a JSON export keeps a value ending in ']' inside its section."""
+    """Verify a JSON export keeps a value ending in ']' and a quoted one."""
     run_test(["-u", TEST_URLS[2], "-if", PATHS["BRACKETS"], "-o", "json",
               "-op", tmp_path, "-of", "humble_brackets"], "saved")
     content = (tmp_path / "humble_brackets.json").read_text(encoding="utf-8")
     assert '"Value": "prefs=[1,2]"' in content
     assert '"[1,2]": [' not in content
+    assert '"Value": "\\"nginx\\""' in content
 
 
 def test_export_xlsx_hostile(tmp_path):

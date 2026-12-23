@@ -5,3 +5,4 @@ report-to: {"group":"default","max_age":3600,"endpoints":[{"url":"https://exampl
 set-cookie: prefs=[1,2]
 strict-transport-security: max-age=31536000; includeSubDomains
 x-content-type-options: nosniff
+server: "nginx"
