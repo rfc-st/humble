@@ -216,7 +216,7 @@
  X-Permitted-Cross-Domain-Policies (Sin directivas válidas)
 
 [ixpermcross]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://mdn.io/X-Permitted-Cross-Domain-Policies
 
 [ixpermcrossd_h]
@@ -237,7 +237,7 @@
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Clear-Site-Data
 
 [icsdn]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Clear-Site-Data
 
 [icall_h]
@@ -317,7 +317,7 @@
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Digest
 
 [icencod]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding
 
 [icencod_h]
@@ -371,7 +371,7 @@
  Document-Isolation-Policy (Sin directivas válidas)
 
 [idocpi]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://wicg.github.io/document-isolation-policy/
 
 [ixachd_h]
@@ -494,7 +494,7 @@
  Observe-Browsing-Topics (Cabecera obsoleta)
 
 [inel]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://w3c.github.io/network-error-logging/#nel-response-header
 
 [iobsb]
@@ -625,18 +625,18 @@
  Ref: https://html.spec.whatwg.org/multipage/browsers.html#coep-credentialless
 
 [icoep]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://mdn.io/Cross-Origin-Embedder-Policy
 
 [icoepr]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://html.spec.whatwg.org/dev/browsers.html#the-coep-headers
 
 [icoop_h]
  Cross-Origin-Opener-Policy (Sin directivas válidas)
 
 [icoop]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://mdn.io/Cross-Origin-Opener-Policy
 
 [ihcoop_h]
@@ -657,14 +657,14 @@
  Cross-Origin-Opener-Policy-Report-Only (Sin directivas válidas)
 
 [icoopr]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://html.spec.whatwg.org/dev/browsers.html#the-coop-headers
 
 [icorp_h]
  Cross-Origin-Resource-Policy (Sin directivas válidas)
 
 [icorp]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://mdn.io/Cross-Origin-Resource-Policy
 
 [icspmb_h]
@@ -737,7 +737,7 @@
  Activate-Storage-Access (Sin directivas válidas)
 
 [iact]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://mdn.io/Activate-Storage-Access
 
 [iactr_h]
@@ -1444,7 +1444,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
 
 [icsi]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
 
 [icsig]
@@ -1516,7 +1516,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy
 
 [ifnvarys]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/No-Vary-Search
 
 [ifnvarysf]
@@ -1592,11 +1592,11 @@ Cabeceras de respuesta HTTP
  Ref: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
 
 [iprxauthn]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Proxy-Authenticate
 
 [itrf]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Transfer-Encoding
 
 [irefd]
@@ -1608,7 +1608,7 @@ Cabeceras de respuesta HTTP
  Ref: https://www.w3.org/TR/referrer-policy/#information-leakage
 
 [islogin]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Login
 
 [irefi]
@@ -1616,7 +1616,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
 
 [irefn]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
 
 [irefr]
@@ -1717,7 +1717,7 @@ Cabeceras de respuesta HTTP
  Ref: https://mdn.io/Supports-Loading-Mode
 
 [islmode]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://mdn.io/Supports-Loading-Mode
 
 [islmodev_s]
@@ -1727,7 +1727,7 @@ Cabeceras de respuesta HTTP
  Ref: https://mdn.io/Supports-Loading-Mode
 
 [isurrmode]
- Incluya, al menos, una directiva correcta.
+ Incluye, al menos, una directiva válida.
  Ref: https://www.w3.org/TR/edge-arch/
 
 [iorigcluster]
