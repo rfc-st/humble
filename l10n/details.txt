@@ -1325,7 +1325,7 @@ HTTP Response Headers
  Ref: https://mdn.io/X-Content-Type-Options
 
 [mxfo]
- PPrevents clickjacking attacks, limiting which sites can embed the page in a frame.
+ Prevents clickjacking attacks, limiting which sites can embed the page in a frame.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
 
 [mxpcd]
@@ -3145,7 +3145,7 @@ OK: The analysis meets the required grade
 KO: The analysis does not meet the required grade
 
 [cicd_no_grade]
-EError: The analysis grade could not be determined; the analysis output may be malformed or incomplete.
+Error: The analysis grade could not be determined; the analysis output may be malformed or incomplete.
 
 [args_useragent_header]
 Error: Choose either the '-ua' parameter or a 'User-Agent' header in '-H', not both.
