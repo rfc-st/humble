@@ -175,7 +175,7 @@
 
 [ixuacom]
  Unless you need compatibility with very old versions of Internet Explorer (e.g. 6 to 8),
- remove this header and declare correctly the doctype.
+ remove this header and declare the doctype correctly.
  Ref: https://getoutofmyhead.dev/x-ua-compatible/
 
 [ixcspr_h]
@@ -200,7 +200,7 @@
  P3P (Deprecated Header)
 
 [ip3p]
- This header is deprecated. Use cookies, consents and regulations (e.g. GDPR) instead.
+ This header is deprecated; privacy now relies on consent mechanisms and regulations (e.g. GDPR).
  Ref: https://webhint.io/docs/user-guide/hints/hint-no-p3p/
 
 [ixrobv_h]
@@ -355,7 +355,7 @@
  Digest (Deprecated Header)
 
 [idig]
- This header is deprecated.
+ This header is deprecated. Use instead "Content-Digest" or "Repr-Digest".
  Ref: https://www.rfc-editor.org/rfc/rfc9530.html#section-1.3
 
 [idocp_h]
@@ -400,7 +400,7 @@
  Accept-Patch (Potentially Unsafe Header)
 
 [ixacp]
- HTTP PATCH is neither safe nor idempotent; check if its really needed.
+ HTTP PATCH is neither safe nor idempotent; check if it's really needed.
  Ref: https://appcheck-ng.com/http-verbs-security-risks/
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Patch
 
@@ -422,7 +422,7 @@
  Content-Disposition (Potentially Unsafe Header)
 
 [ixcdisp]
- Encode file URLs and sanitize '"', '/', '\r', '\n' characters.
+ Encode filenames and sanitize '"', '/', '\r', '\n' characters.
  Ref: https://mdn.io/Content-Disposition
  Ref: https://gist.github.com/motoyasu-saburi/1b19ef18e96776fe90ba1b9f910fa714
 
@@ -518,7 +518,7 @@
  Want-Digest (Deprecated Header)
 
 [ixwandig]
- This header is deprecated.
+ This header is deprecated. Use instead "Want-Content-Digest" or "Want-Repr-Digest".
  Ref: https://mdn.io/Want-Content-Digest
 
 [ixwar_h]
@@ -532,7 +532,7 @@
  Vary (Potentially Unsafe Header)
 
 [ixvary]
- The values of this header may expose others, facilitating attacks if user input is accepted.
+ This header reveals which request headers change the response; check they are handled safely.
  Ref: https://www.yeswehack.com/fr/learn-bug-bounty/http-header-exploitation
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary
 
@@ -570,7 +570,7 @@
  Content-Security-Policy-Report-Only (Ignored Header)
 
 [icsiroi]
- Use 'report-to' exclusively to report policy violations.
+ Define 'report-to' so that policy violations are reported.
  Ref: https://mdn.io/Content-Security-Policy-Report-Only
 
 [icspmeta_d]
@@ -620,7 +620,7 @@
  Cross-Origin-Embedder-Policy-Report-Only (No Valid Directives)
 
 [icoepu]
- Check that 'Opaque response blocking' and 'Private network access' are enabled.
+ 'credentialless' is only safe in browsers with Opaque Response Blocking and Private Network Access.
  Ref: https://html.spec.whatwg.org/multipage/browsers.html#coep-credentialless
 
 [icoep]
@@ -646,7 +646,7 @@
  Ref: https://html.spec.whatwg.org/multipage/browsers.html#obtain-coop
 
 [icoopi_h]
- Cross-Origin-Opener-Policy (Unsafe value)
+ Cross-Origin-Opener-Policy (Unsafe Value)
 
 [icoopi]
  The value 'unsafe-none' is considered unsafe.
@@ -770,7 +770,7 @@
  Content-Security-Policy (Deprecated Directives)
 
 [icsig_d]
- Content-Security-Policy (Ignored Keyword)
+ Content-Security-Policy (Incorrect Keyword)
 
 [icskq_h]
  Content-Security-Policy (Unquoted Keywords)
@@ -800,7 +800,7 @@
  Content-Security-Policy (Incorrect Hash)
 
 [ieta_h]
- Etag (Potentially Unsafe Header)
+ ETag (Potentially Unsafe Header)
 
 [iexct_h]
  Expect-CT (Deprecated Header)
@@ -1049,7 +1049,7 @@
  Content-Type (Incorrect Value - Response body)
 
 [ictlmeta]
- The only allowed values are 'text/html; charset=utf-8' or 'text/html; charset=UTF-8'
+ The only allowed values are 'text/html; charset=utf-8' or 'text/html; charset=UTF-8'.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta#charset
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/http-equiv
 
@@ -1057,7 +1057,7 @@
  X-UA-Compatible (Incorrect Value - Response body)
 
 [ixuameta]
- The only allowed value is 'IE=edge'
+ The only allowed value is 'IE=edge'.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta
 
 [humble_desc]
@@ -1193,13 +1193,13 @@ HTTP Response Headers
  Analyzing URL, please wait ...
 
 [unreliable_analysis]
- (The URL isn't responding within the usual time — possibly due to network issues or WAF — analysis may be unreliable)
+ (The URL isn't responding within the usual time — possibly due to network issues or a WAF — analysis may be unreliable)
 
 [unreliable_analysis_note]
  Note : The analysis may not be reliable because of the time it took for the URL to respond.
 
 [analysis_redirects_note]
- Note : The final URL redirect was analyzed; use the '-df' parameter to change this behavior.
+ Note : The last URL of the redirect chain was analyzed; use the '-df' parameter to change this behavior.
 
 [analysis_downgrade_note]
  Note : HTTPS to HTTP downgrade in the redirect chain:
@@ -1267,7 +1267,7 @@ HTTP Response Headers
  Ref: https://github.com/rfc-st/humble?tab=readme-ov-file#installation--update-source-code
 
 [python_host_version]
- Your Python's version is
+ Your Python version is
 
 [no_warnings]
  Nothing to report, all seems OK!
@@ -1289,15 +1289,15 @@ HTTP Response Headers
  Ref: https://mdn.io/Cross-Origin-Embedder-Policy
 
 [mcop]
- Prevent other websites from gaining arbitrary window references to a page.
+ Prevents other websites from gaining arbitrary window references to a page.
  Ref: https://mdn.io/Cross-Origin-Opener-Policy
 
 [mcor]
- Protect servers against certain cross-origin or cross-site embedding of the returned source.
+ Protects servers against certain cross-origin or cross-site embedding of the returned resource.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cross-Origin_Resource_Policy
 
 [mcsp]
- Detect and mitigate Cross Site Scripting (XSS) and data injection attacks, among others.
+ Detects and mitigates Cross-Site Scripting (XSS) and data injection attacks, among others.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
 
 [mcipol]
@@ -1305,7 +1305,7 @@ HTTP Response Headers
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Integrity-Policy
 
 [mpermission]
- Previously called "Feature-Policy", allow and deny the use of browser features.
+ Previously called "Feature-Policy", allows or denies the use of browser features.
  Ref: https://scotthelme.co.uk/goodbye-feature-policy-and-hello-permissions-policy/
 
 [mnel]
@@ -1317,19 +1317,19 @@ HTTP Response Headers
  Ref: https://scotthelme.co.uk/a-new-security-header-referrer-policy/
 
 [msts]
- Tell browsers that it should only be accessed using HTTPS, instead of using HTTP.
+ Tells browsers that the site should only be accessed using HTTPS, instead of using HTTP.
  Ref: https://mdn.io/Strict-Transport-Security
 
 [mxcto]
- Indicate that MIME types in the "Content-Type" headers should be followed.
+ Indicates that MIME types in the "Content-Type" headers should be followed.
  Ref: https://mdn.io/X-Content-Type-Options
 
 [mxfo]
- Prevents clickjacking attacks, limiting sources of embedded content.
+ PPrevents clickjacking attacks, limiting which sites can embed the page in a frame.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
 
 [mxpcd]
- Limit which data external resources (e.g. Adobe Flash/PDF documents), can access on the domain.
+ Limits which data external resources (e.g. Adobe Flash/PDF documents) can access on the domain.
  Ref: https://secure-headers-project.owasp.org/response-headers/
 
 [iaccess]
@@ -1341,7 +1341,7 @@ HTTP Response Headers
  Ref: https://mdn.io/Access-Control-Allow-Origin
 
 [iaccessma]
- The value of this header exceeds the maximum allowed (86400) in the main browsers.
+ The value exceeds the maximum browsers honor (86400 in Firefox, 7200 in Chromium).
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Max-Age
 
 [icache]
@@ -1376,7 +1376,7 @@ HTTP Response Headers
  Ref: https://centralcsp.com/docs/font-src
 
 [icspmf]
- Prevents Cross-Site Request Forgery attacks; try to set it to 'self'.
+ Prevents injected forms from sending data to other sites; try to set it to 'self'.
  Ref: https://centralcsp.com/docs/form-action
 
 [icspmfa]
@@ -1386,7 +1386,7 @@ HTTP Response Headers
  Ref: https://www.w3.org/TR/CSP3/#frame-ancestors-and-frame-options
 
 [icspmi]
- Prevents image-based attacks; try to set it to 'self'.
+ Prevents data leaks and tracking through images; try to set it to 'self'.
  No 'default-src' directive found as fallback.
  Ref: https://centralcsp.com/docs/img-src
 
@@ -1400,7 +1400,7 @@ HTTP Response Headers
  Ref: https://content-security-policy.com/require-trusted-types-for/
 
 [icspms]
- If enabled securely prevents XSS attacks by restricting script sources.
+ If enabled securely, prevents XSS attacks by restricting script sources.
  No 'default-src' directive found as fallback.
  Ref: https://auth0.com/blog/defending-against-xss-with-csp/
 
@@ -1419,14 +1419,14 @@ HTTP Response Headers
  Ref: https://centralcsp.com/docs/worker-src
 
 [icspev]
- The value 'unsafe-eval' increases the risk of Cross-site Scripting (XSS).
+ The value 'unsafe-eval' increases the risk of Cross-Site Scripting (XSS).
  Use the value 'wasm-unsafe-eval' instead if you only need WebAssembly,
  or remove functions that evaluate code from strings, such as eval().
  Ref: https://mdn.io/eval
  Ref: https://mdn.io/script-src
 
 [icsp]
- The value 'unsafe-inline' increases the risk of Cross-site scripting (XSS).
+ The value 'unsafe-inline' increases the risk of Cross-Site Scripting (XSS).
  Remove it, and use hashes or nonces instead.
  Ref: https://content-security-policy.com/hash/
  Ref: https://content-security-policy.com/nonce/
@@ -1447,7 +1447,7 @@ HTTP Response Headers
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
 
 [icsig]
- 'strict-dynamic' requires a hash/nonce; without them browsers ignore it.
+ 'strict-dynamic' requires a hash/nonce; without them browsers block every script.
  Ref: https://content-security-policy.com/strict-dynamic/
 
 [icskq_s]
@@ -1485,7 +1485,7 @@ HTTP Response Headers
  Ref: https://content-security-policy.com/hash/
 
 [icsnces]
- All should be at least 128 bits long (32 hex / 22 unpadded base64 characters)
+ All should be at least 128 bits long (32 hex / 22 unpadded base64 characters).
  Ref: https://www.w3.org/TR/CSP3/#security-nonces
 
 [icsncei]
@@ -1544,7 +1544,7 @@ HTTP Response Headers
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Permissions_Policy
 
 [ifpoli_s]
- Only '*', (), 'self' and quoted origins are valid; other values are ignored in: 
+ Only *, (), self and double-quoted origins are valid; other values are ignored in: 
 
 [ifpoli]
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy
@@ -1619,7 +1619,7 @@ HTTP Response Headers
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
 
 [irefr]
- Email addresses in this HTTP header could facilitate Phishing Attacks
+ Email addresses in this HTTP header could facilitate phishing attacks.
  Ref: https://unit42.paloaltonetworks.com/rare-phishing-page-delivery-header-refresh/
 
 [irept]
@@ -1659,7 +1659,7 @@ HTTP Response Headers
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
 
 [iseti]
- 'Secure' cookies should be sent via HTTPS (except on localhost).
+ Browsers reject 'Secure' cookies set over HTTP (except on localhost).
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
 
 [isetm]
@@ -1676,7 +1676,7 @@ HTTP Response Headers
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/SourceMap
 
 [ispec]
- Make sure this header do not allow unsafe speculative loading conditions.
+ Make sure this header does not allow unsafe speculative loading conditions.
  Ref: https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Speculation-Rules
 
@@ -1687,7 +1687,7 @@ HTTP Response Headers
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Speculation-Rules
 
 [isdyn]
- Review the context in which ‘strict-dynamic’ is permitted.
+ 'strict-dynamic' is a "Content-Security-Policy" keyword, not a header; browsers ignore it.
  Ref: https://content-security-policy.com/strict-dynamic/
 
 [ists]
@@ -1747,11 +1747,11 @@ HTTP Response Headers
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Expect-CT
 
 [iexpi]
- Header ignored by the directives 'max-age' or 's-maxage' in the header that controls the cache.
+ This header is ignored when "Cache-Control" includes 'max-age' or 's-maxage'.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Expires
 
 [itao]
- The value '*' gives permission to any origin to see timing resources.
+ The value '*' allows any origin to read the timing details of the resources.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Timing-Allow-Origin
 
 [iseclft]
@@ -1799,7 +1799,7 @@ HTTP Response Headers
  Ref: https://tinyurl.com/dns-prefetch
 
 [ixdow]
- This header is specific to Internet Explorer 8 (discontinued in 2020).
+ This header only works in Internet Explorer (version 8 and later), a retired browser.
  Ref: https://webtechsurvey.com/response-header/x-download-options
  Ref: https://docs.microsoft.com/en-us/lifecycle/products/internet-explorer-8
 
@@ -1823,7 +1823,7 @@ HTTP Response Headers
  Ref: https://stackoverflow.com/questions/8711584/x-pad-avoid-browser-bug-header-added-by-apache
 
 [ixpb]
- xmlrpc.php can introduce vulnerabilities; has been superseded by the WordPress REST API.
+ xmlrpc.php can introduce vulnerabilities; it has been superseded by the WordPress REST API.
  Ref: https://kinsta.com/blog/xmlrpc-php/
 
 [ixrob]
@@ -1832,11 +1832,11 @@ HTTP Response Headers
  Ref: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
 
 [ixrun]
- The value of this header could allow valid user harvesting attacks.
+ The value of this header could help timing attacks, such as enumerating valid users.
  Ref: https://www.virtuesecurity.com/kb/x-runtime-header-timing-attacks/
 
 [ixsrc]
- This header is deprecated; use the one indicated in the following reference.
+ This header is deprecated. Use instead "SourceMap".
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/SourceMap
 
 [ixxp]
@@ -1860,7 +1860,7 @@ HTTP Response Headers
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-XSS-Protection
 
 [aemp]
- Empty HTTP headers (and are therefore considered disabled):
+ Empty HTTP headers (therefore considered disabled):
 
 [acmp]
  Only for the headers in section 1; deprecated ones and those not in 'Can I Use' are excluded.
@@ -1873,7 +1873,7 @@ HTTP Response Headers
 
 [ru_check]
 
- 'humble' will not analyze Russian domains until it withdraws from Ukraine.
+ 'humble' will not analyze Russian domains until Russia withdraws from Ukraine.
  Please, read this: https://github.com/rfc-st/humble/blob/master/CODE_OF_CONDUCT.md#update-20220326
 
 [enabled_cnt]
@@ -2123,7 +2123,7 @@ Your version   :
  Keeping your security tools (such as this one) updated allows you to:
 
  .- Use the latest features, e.g., new Deprecated/Insecure checks in 'additional/insecure.txt'.
- .- Working with updated lists, e.g., new Fingerprints in 'additional/fingerprint.txt'.
+ .- Work with updated lists, e.g., new Fingerprints in 'additional/fingerprint.txt'.
  .- Hopefully, fewer bugs! :).
 
 [github_humble]
@@ -2178,7 +2178,7 @@ Error: The '-e' parameter requires the path of 'testssl' and the parameter '-u'.
 Error: The only value accepted after the 'testssl' path in '-e' is 'yes', which skips the confirmation prompt.
 
 [args_inputfile]
-Error: The '-if' parameter does not require the parameters '-df' or '-r'.
+Error: The '-if' parameter cannot be used with the parameters '-df' or '-r'.
 
 [args_urlinputfile]
 Error: The '-if' parameter requires the parameter '-u'.
@@ -2509,10 +2509,10 @@ Generator
  verify an invalid 'Access-Control-Allow-Origin' value is reported.
 
 [test_csp_base64_nonce]
- verify invalid base64 nonces are checked in the ‘Content-Security-Policy’ header.
+ verify invalid base64 nonces are checked in the 'Content-Security-Policy' header.
 
 [test_csp_base64url_nonce]
- verify base64url nonces are checked against their minimum length in the ‘Content-Security-Policy’ header.
+ verify base64url nonces are checked against their minimum length in the 'Content-Security-Policy' header.
 
 [test_csp_fallback_missing]
  verify the 'default-src' fallback note is shown for missing directives in the 'Content-Security-Policy' header.
@@ -2524,7 +2524,7 @@ Generator
  verify hashes with invalid characters are reported in the 'Content-Security-Policy' header.
 
 [test_csp_hex_nonce]
- verify invalid hexadecimal nonces are checked in the ‘Content-Security-Policy’ header.
+ verify invalid hexadecimal nonces are checked in the 'Content-Security-Policy' header.
 
 [test_csp_meta]
  verify the 'Content-Security-Policy' checks related to the response body.
@@ -2629,7 +2629,7 @@ Generator
  verify a brief analysis is exported to HTML.
 
 [test_export_html_csp]
- verify the directives in the ‘Content-Security-Policy’ header are highlighted in an analysis exported to HTML.
+ verify the directives in the 'Content-Security-Policy' header are highlighted in an analysis exported to HTML.
 
 [test_export_html_empty_headers]
  verify an analysis with empty headers is exported to HTML.
@@ -2647,7 +2647,7 @@ Generator
  verify an analysis with empty headers is exported to JSON.
 
 [test_export_json_l10n]
- verify a brief analysis is exported to JSON in Spanish.
+ verify a detailed analysis is exported to JSON in Spanish.
 
 [test_export_md]
  verify a detailed analysis, with response headers, is exported to Markdown.
@@ -2656,13 +2656,13 @@ Generator
  verify a brief analysis is exported to Markdown in Spanish.
 
 [test_export_multiple_formats]
- verifies an analysis is exported to the requested formats.
+ verify an analysis is exported to the requested formats.
 
 [test_export_no_security_headers]
  verify a detailed analysis is exported without security response headers enabled.
 
 [test_export_pdf]
- verify a brief analysis is exported to PDF.
+ verify a detailed analysis is exported to PDF.
 
 [test_export_pdf_color]
  verify the correct format is applied to a brief analysis exported to PDF.
@@ -2677,7 +2677,7 @@ Generator
  verify the correct format is applied to the response headers of an analysis exported to PDF.
 
 [test_export_xlsx]
- verify a brief analysis is exported to XLSX.
+ verify a detailed analysis is exported to XLSX.
 
 [test_export_xml]
  verify a detailed analysis is exported to XML.
@@ -2791,7 +2791,7 @@ Generator
  verify the absence of response headers is indicated in an analysis.
 
 [test_no_security_headers]
- verify an error is displayed when response headers are missing in the analysis.
+ verify a message is displayed when no security headers are present in the analysis.
 
 [test_no_vary_search_format]
  verify a 'No-Vary-Search' header with invalid syntax is reported.
@@ -2896,7 +2896,7 @@ Generator
  verify Russian URLs are not analyzed.
 
 [test_russian_block_unicode]
- verify Russian URLS are not analyzed when provided as raw Unicode.
+ verify Russian URLs are not analyzed when provided as raw Unicode.
 
 [test_secure_session_format]
  verify a 'Secure-Session-Registration' header with invalid syntax is reported.
@@ -3073,7 +3073,7 @@ Failed to delete final PDF file
 Failed to delete final XLSX file
 
 [test_fxml]
-Failed to delete final XLM file
+Failed to delete final XML file
 
 [test_fmd]
 Failed to delete final Markdown file
@@ -3124,10 +3124,10 @@ Headers
 Error: The following request headers are malformed
 
 [e_custom_eheaders]
-Error: the '-H' parameter requires at least one HTTP response header and its value.
+Error: The '-H' parameter requires at least one HTTP request header and its value.
 
 [e_custom_uheaders]
-Error: the '-H' parameter requires the parameter '-u'.
+Error: The '-H' parameter requires the parameter '-u'.
 
 [e_export_analysis]
  Error: Unable to export the analysis
@@ -3145,7 +3145,7 @@ OK: The analysis meets the required grade
 KO: The analysis does not meet the required grade
 
 [cicd_no_grade]
-Error: the analysis grade could not be determined; the analysis output may be malformed or incomplete.
+EError: The analysis grade could not be determined; the analysis output may be malformed or incomplete.
 
 [args_useragent_header]
 Error: Choose either the '-ua' parameter or a 'User-Agent' header in '-H', not both.

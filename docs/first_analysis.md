@@ -108,11 +108,11 @@ https://github.com/rfc-st/humble | v.2026-12-22
  Ref: https://mdn.io/Cross-Origin-Embedder-Policy
 
  Cross-Origin-Resource-Policy
- Protect servers against certain cross-origin or cross-site embedding of the returned source.
+ Protects servers against certain cross-origin or cross-site embedding of the returned resource.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cross-Origin_Resource_Policy
 
  Content-Security-Policy
- Detect and mitigate Cross Site Scripting (XSS) and data injection attacks, among others.
+ Detects and mitigates Cross-Site Scripting (XSS) and data injection attacks, among others.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
 
  Integrity-Policy
@@ -128,11 +128,11 @@ https://github.com/rfc-st/humble | v.2026-12-22
  Ref: https://scotthelme.co.uk/a-new-security-header-referrer-policy/
 
  X-Content-Type-Options
- Indicate that MIME types in the "Content-Type" headers should be followed.
+ Indicates that MIME types in the "Content-Type" headers should be followed.
  Ref: https://mdn.io/X-Content-Type-Options
 
  X-Permitted-Cross-Domain-Policies
- Limit which data external resources (e.g. Adobe Flash/PDF documents), can access on the domain.
+ Limits which data external resources (e.g. Adobe Flash/PDF documents) can access on the domain.
  Ref: https://secure-headers-project.owasp.org/response-headers/
 ```
 
@@ -175,15 +175,15 @@ https://github.com/rfc-st/humble | v.2026-12-22
  Ref: https://mdn.io/Content-Security-Policy-Report-Only
 
  Content-Security-Policy-Report-Only (Ignored Header)
- Use 'report-to' exclusively to report policy violations.
+ Define 'report-to' so that policy violations are reported.
  Ref: https://mdn.io/Content-Security-Policy-Report-Only
 
  Expires (Ignored Header)
- Header ignored by the directives 'max-age' or 's-maxage' in the header that controls the cache.
+ This header is ignored when "Cache-Control" includes 'max-age' or 's-maxage'.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Expires
 
  P3P (Deprecated Header)
- This header is deprecated. Use cookies, consents and regulations (e.g. GDPR) instead.
+ This header is deprecated; privacy now relies on consent mechanisms and regulations (e.g. GDPR).
  Ref: https://webhint.io/docs/user-guide/hints/hint-no-p3p/
 
  Report-To (Deprecated Header)
@@ -212,7 +212,7 @@ https://github.com/rfc-st/humble | v.2026-12-22
 ```text
 [5. Empty HTTP Response Headers Values]
 
- Empty HTTP headers (and are therefore considered disabled):
+ Empty HTTP headers (therefore considered disabled):
 
  Nothing to report, all seems OK!
 ```

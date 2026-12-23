@@ -175,7 +175,7 @@
  X-UA-Compatible (Cabecera obsoleta)
 
 [ixuacom]
- A menos que necesite compatibilidad con versiones muy antiguas de Internet Explorer 
+ A menos que necesite compatibilidad con versiones muy antiguas de Internet Explorer
  (ej. de la 6 a la 8), elimine esta cabecera y declare correctamente el doctype.
  Ref: https://getoutofmyhead.dev/x-ua-compatible/
 
@@ -201,7 +201,7 @@
  P3P (Cabecera obsoleta)
 
 [ip3p]
- Esta cabecera está obsoleta. Utiliza en su lugar cookies, consentimientos y normativas (ej. GDPR).
+ Cabecera obsoleta; la privacidad se rige ahora por consentimientos y normativas (ej. RGPD).
  Ref: https://webhint.io/docs/user-guide/hints/hint-no-p3p/
 
 [ixrobv_h]
@@ -269,7 +269,7 @@
  Ref: https://wicg.github.io/connection-allowlists/#headers
 
 [icalls_s]
- Evita patrones con esquemas inseguros, sin encriptar: 
+ Evita patrones con esquemas inseguros, sin cifrar: 
 
 [icalls]
  Ref: https://wicg.github.io/connection-allowlists/#security-dns
@@ -356,7 +356,7 @@
  Digest (Cabecera obsoleta)
 
 [idig]
- Esta cabecera está obsoleta.
+ Esta cabecera está obsoleta; utilice "Content-Digest" o "Repr-Digest".
  Ref: https://www.rfc-editor.org/rfc/rfc9530.html#section-1.3
 
 [idocp_h]
@@ -423,7 +423,7 @@
  Content-Disposition (Cabecera potencialmente insegura)
 
 [ixcdisp]
- Codifica las URL de los archivos y sanitiza los caracteres '"', '/', '\r' y '\n'.
+ Codifica los nombres de fichero y sanitiza los caracteres '"', '/', '\r' y '\n'.
  Ref: https://mdn.io/Content-Disposition
  Ref: https://gist.github.com/motoyasu-saburi/1b19ef18e96776fe90ba1b9f910fa714
 
@@ -519,7 +519,7 @@
  Want-Digest (Cabecera obsoleta)
 
 [ixwandig]
- Esta cabecera está obsoleta.
+ Esta cabecera está obsoleta; utilice "Want-Content-Digest" o "Want-Repr-Digest".
  Ref: https://mdn.io/Want-Content-Digest
 
 [ixwar_h]
@@ -533,7 +533,7 @@
  Vary (Cabecera potencialmente insegura)
 
 [ixvary]
- Los valores de esta cabecera pueden exponer otras, facilitando ataques si aceptan input de usuario.
+ Revela qué cabeceras de petición alteran la respuesta; revisa que se traten de forma segura.
  Ref: https://www.yeswehack.com/fr/learn-bug-bounty/http-header-exploitation
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary
 
@@ -621,7 +621,7 @@
  Cross-Origin-Embedder-Policy-Report-Only (Sin directivas adecuadas)
 
 [icoepu]
- Revisa que estén habilitados "Private Network Access" y "Opaque Response Blocking".
+ 'credentialless' solo es seguro en navegadores con Opaque Response Blocking y Private Network Access.
  Ref: https://html.spec.whatwg.org/multipage/browsers.html#coep-credentialless
 
 [icoep]
@@ -722,7 +722,7 @@
  Content-Security-Policy (Directiva insegura)
 
 [imethods_h]
- Access-Control-Allow-Methods (Valores inseguros)
+ Access-Control-Allow-Methods (Métodos inseguros)
 
 [iaccess_h]
  Access-Control-Allow-Origin (Valores inseguros)
@@ -756,7 +756,7 @@
  Ref: https://mdn.io/Activate-Storage-Access
 
 [imethods_hh]
- Allow (Valores inseguros)
+ Allow (Métodos inseguros)
 
 [icache_h]
  Cache-Control (Valores recomendados)
@@ -771,7 +771,7 @@
  Content-Security-Policy (Directivas obsoletas)
 
 [icsig_d]
- Content-Security-Policy (Keyword ignorada)
+ Content-Security-Policy (Palabra clave incorrecta)
 
 [icskq_h]
  Content-Security-Policy (Palabras clave sin comillas)
@@ -1116,7 +1116,7 @@ Cabeceras de respuesta HTTP
  Error: El servidor declaró codificación por partes pero envió una incorrecta.
 
 [e_decoding]
- Error: Al descodificar el contenido de la respuesta.
+ Error: No se pudo decodificar el contenido de la respuesta.
 
 [e_downgrade]
  Error: Redirección a una URL HTTP rechazada; las cabeceras de petición con credenciales (parámetro '-H') no deben enviarse en claro.
@@ -1131,7 +1131,7 @@ Cabeceras de respuesta HTTP
  Error: El proxy ha rechazado o no ha podido reenviar la petición; revísalo y prueba de nuevo.
 
 [e_url]
- Error: La URL no resuelve; revísala y prueba de nuevo.
+ Error: La URL no es válida; revísala y prueba de nuevo.
 
 [e_url_userinfo]
  Error: La URL no puede incluir credenciales; indícalas con '-H' (p. ej. 'Authorization: Basic ...').
@@ -1278,7 +1278,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control
 
 [mcsd]
- Elimina datos asociados a cookies, cache, etc. del sito web.
+ Elimina datos asociados a cookies, caché, etc. del sitio web.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Clear-Site-Data
 
 [mctype]
@@ -1294,7 +1294,7 @@ Cabeceras de respuesta HTTP
  Ref: https://mdn.io/Cross-Origin-Opener-Policy
 
 [mcor]
- Evita la carga de ciertos recursos por otras fuentes.
+ Evita la carga de ciertos recursos por otros orígenes.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cross-Origin_Resource_Policy
 
 [mcsp]
@@ -1326,7 +1326,7 @@ Cabeceras de respuesta HTTP
  Ref: https://mdn.io/X-Content-Type-Options
 
 [mxfo]
- Evita los ataques de clickjacking, limitando las fuentes de contenido embebido.
+ Evita los ataques de clickjacking, limitando qué sitios pueden incrustar la página en un frame.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
 
 [mxpcd]
@@ -1342,7 +1342,7 @@ Cabeceras de respuesta HTTP
  Ref: https://mdn.io/Access-Control-Allow-Origin
 
 [iaccessma]
- El valor de esta cabecera supera el máximo permitido (86400) en los navegadores más utilizados.
+ El valor supera el máximo que respetan los navegadores (86400 en Firefox, 7200 en Chromium).
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Max-Age
 
 [icache]
@@ -1377,7 +1377,7 @@ Cabeceras de respuesta HTTP
  Ref: https://centralcsp.com/docs/font-src
 
 [icspmf]
- Evita ataques Cross-Site Request Forgery; intenta habilitarla con 'self'.
+ Evita que formularios inyectados envíen datos a otros sitios; intenta habilitarla con 'self'.
  Ref: https://centralcsp.com/docs/form-action
 
 [icspmfa]
@@ -1387,7 +1387,7 @@ Cabeceras de respuesta HTTP
  Ref: https://www.w3.org/TR/CSP3/#frame-ancestors-and-frame-options
 
 [icspmi]
- Evita ataques vía imágenes; intenta habilitarla con 'self'.
+ Evita fugas de datos y rastreo vía imágenes; intenta habilitarla con 'self'.
  No se ha encontrado la directiva 'default-src' como respaldo.
  Ref: https://centralcsp.com/docs/img-src
 
@@ -1421,8 +1421,8 @@ Cabeceras de respuesta HTTP
 
 [icspev]
  El valor 'unsafe-eval' incrementa el riesgo de Cross-site scripting (XSS).
- Utiliza el valor 'wasm-unsafe-eval' si necesitas need WebAssembly,
- o elimina las funciones que evaluen código a partir de cadenas, como eval().
+ Utiliza el valor 'wasm-unsafe-eval' si solo necesitas WebAssembly,
+ o elimina las funciones que evalúen código a partir de cadenas, como eval().
  Ref: https://mdn.io/eval
  Ref: https://mdn.io/script-src
 
@@ -1448,7 +1448,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
 
 [icsig]
- 'strict-dynamic' requiere un hash/nonce; sin ellos los navegadores ignoran esta keyword.
+ 'strict-dynamic' requiere un hash/nonce; sin ellos los navegadores bloquean todos los scripts.
  Ref: https://content-security-policy.com/strict-dynamic/
 
 [icskq_s]
@@ -1462,7 +1462,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
 
 [icsh]
- Y no permita esquemas inseguros, sin encriptar: 
+ Y no permita esquemas inseguros, sin cifrar: 
 
 [icsh_b]
  Ref: https://www.cloudflare.com/learning/ssl/why-is-http-not-secure/
@@ -1472,7 +1472,7 @@ Cabeceras de respuesta HTTP
  Y limite orígenes permisivos: 
 
 [icsu]
- Evite 'unsafe-hashes' y traslade toda su lógica a un fichero Javascript.
+ Evite 'unsafe-hashes' y traslade toda su lógica a un fichero JavaScript.
  Ref: https://content-security-policy.com/unsafe-hashes/
 
 [icsncesn]
@@ -1545,7 +1545,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Permissions_Policy
 
 [ifpoli_s]
- Solo son válidos '*', (), 'self' y orígenes entrecomillados; se ignora el resto en: 
+ Solo son válidos *, (), self y orígenes entre comillas dobles; se ignora el resto en: 
 
 [ifpoli]
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy
@@ -1660,7 +1660,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
 
 [iseti]
- Las cookies con atributos 'Secure' deben enviarse vía HTTPS (excepto en localhost).
+ Los navegadores rechazan las cookies 'Secure' enviadas por HTTP (excepto en localhost).
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
 
 [isetm]
@@ -1677,7 +1677,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/SourceMap
 
 [ispec]
- Asegúrese que esta cabecera no permita condiciones de carga especulativa inseguras.
+ Asegúrese de que esta cabecera no permita condiciones de carga especulativa inseguras.
  Ref: https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Speculation-Rules
 
@@ -1688,7 +1688,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Speculation-Rules
 
 [isdyn]
- Revise el contexto en el cual se permite 'strict-dynamic'.
+ 'strict-dynamic' es una palabra clave de "Content-Security-Policy", no una cabecera; se ignora.
  Ref: https://content-security-policy.com/strict-dynamic/
 
 [ists]
@@ -1731,7 +1731,7 @@ Cabeceras de respuesta HTTP
  Ref: https://www.w3.org/TR/edge-arch/
 
 [iorigcluster]
- EL único valor permitido es '?1'.
+ El único valor permitido es '?1'.
  Ref: https://mdn.io/Origin-Agent-Cluster
 
 [ihsts]
@@ -1739,7 +1739,7 @@ Cabeceras de respuesta HTTP
  Ref: https://mdn.io/Strict-Transport-Security
 
 [ihbas]
- La autenticación HTTP 'Basic' transmite credenciales codificados en base64, sin cifrarlos.
+ La autenticación HTTP 'Basic' transmite credenciales codificadas en base64, sin cifrarlas.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication
 
 [iexct]
@@ -1748,11 +1748,11 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Expect-CT
 
 [iexpi]
- Cabecera ignorada por las directivas 'max-age' o 's-maxage' en la cabecera que controla la caché.
+ Esta cabecera se ignora cuando "Cache-Control" incluye 'max-age' o 's-maxage'.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Expires
 
 [itao]
- El valor '*' permite a cualquier origen ver recursos pontencialmente sensibles.
+ El valor '*' permite a cualquier origen leer los tiempos de carga de los recursos.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Timing-Allow-Origin
 
 [iseclft]
@@ -1796,11 +1796,11 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/CSP
 
 [ixdp]
- Esta cabecera puede eludir las directivas de la cabecera "Content-Security-Policy".
+ Habilitar el prefetching de DNS podría eludir las directivas de "Content-Security-Policy".
  Ref: https://tinyurl.com/dns-prefetch
 
 [ixdow]
- Esta cabecera es exclusiva de Internet Explorer 8 (obsoleto desde 2020).
+ Esta cabecera solo funciona en Internet Explorer (versión 8 y posteriores), ya retirado.
  Ref: https://webtechsurvey.com/response-header/x-download-options
  Ref: https://docs.microsoft.com/en-us/lifecycle/products/internet-explorer-8
 
@@ -1815,7 +1815,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
 
 [ixfodi]
- Los únicos valores permitidos en esta cabeceras son 'DENY' o 'SAMEORIGIN'.
+ Los únicos valores permitidos en esta cabecera son 'DENY' o 'SAMEORIGIN'.
  Consejo: sustituya esta cabecera por la directiva 'frame-ancestors' de CSP.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
 
@@ -1833,11 +1833,11 @@ Cabeceras de respuesta HTTP
  Ref: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
 
 [ixrun]
- El valor de esta cabecera puede facilitar la identificación de usuarios activos.
+ El valor de esta cabecera puede facilitar ataques de tiempo, como enumerar usuarios válidos.
  Ref: https://www.virtuesecurity.com/kb/x-runtime-header-timing-attacks/
 
 [ixsrc]
- Esta cabecera está obsoleta; utilice la indicada en la siguiente referencia.
+ Esta cabecera está obsoleta; utilice la cabecera "SourceMap".
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/SourceMap
 
 [ixxp]
@@ -1874,7 +1874,7 @@ Cabeceras de respuesta HTTP
 
 [ru_check]
 
- 'humble' no analizará dominios rusos hasta que se retire de Ucrania.
+ 'humble' no analizará dominios rusos hasta que Rusia se retire de Ucrania.
  Por favor, lee esto: https://github.com/rfc-st/humble/blob/master/CODE_OF_CONDUCT.md#update-20220326
 
 [enabled_cnt]
@@ -1905,7 +1905,7 @@ Cabeceras de respuesta HTTP
  Realizado en
 
 [analysis_time_sec]
- segundos! (cambios con respecto al ultimo análisis entre paréntesis)
+ segundos! (cambios con respecto al último análisis entre paréntesis)
 
 [first_analysis]
 Primer análisis
@@ -2121,11 +2121,11 @@ Tu versión     :
 
  Tu versión de 'humble' es al menos tan reciente como la última (comparadas por fecha), ¡genial! :)
 
- Mantener tus herramientas de seguridad (como ésta) actualizadas te permite:
+ Mantener tus herramientas de seguridad (como esta) actualizadas te permite:
 
  .- Utilizar las últimas funciones, ej. nuevas comprobaciones de Protocolos/Cabeceras obsoletas o inseguras en "additional/insecure.txt".
  .- Trabajar con listados actualizados, ej. nuevas huellas digitales en "additional/fingerprint.txt".
- .- Encontrarte con, !espero!, menos errores :).
+ .- Encontrarte con, ¡espero!, menos errores :).
 
 [github_humble]
  Comprueba las actualizaciones en https://github.com/rfc-st/humble/
@@ -2179,7 +2179,7 @@ Error: El parámetro '-e' requiere la ruta de 'testssl' y el parámetro '-u'.
 Error: El único valor admitido tras la ruta de 'testssl' en '-e' es 'yes', que omite el prompt de confirmación.
 
 [args_inputfile]
-Error: El parámetro '-if' no requiere los parámetros '-df' o '-r'.
+Error: El parámetro '-if' no se puede usar con los parámetros '-df' o '-r'.
 
 [args_urlinputfile]
 Error: El parámetro '-if' requiere el parámetro '-u'.
@@ -2203,7 +2203,7 @@ Error: El fichero HAR no contiene cabeceras de respuesta HTTP válidas.
 Error: El fichero HAR contiene sintaxis JSON inválida.
 
 [args_lang]
-Error: El parámetro '-l' requiere de los parámetros '-u', '-a' o '-g'.
+Error: El parámetro '-l' requiere los parámetros '-u', '-a' o '-g'.
 
 [args_useragent]
 Error: El parámetro '-ua' requiere el parámetro '-u'.
@@ -2218,7 +2218,7 @@ Error: El parámetro '-of' requiere los parámetros '-u' y '-o'.
 Error: 'testssl' no se encuentra en el PATH o no es un fichero ejecutable.
 
 [notestssl_path]
-Error: la ruta indicada de 'testssl' es incorrecta.
+Error: La ruta indicada de 'testssl' es incorrecta.
 
 [testssl_warning]
 AVISO: Vas a ejecutar el fichero
@@ -2308,7 +2308,7 @@ Valor:
  Nota del análisis:                           A (Revisa 'Cabeceras sin valor')
 
 [perfect_grade]
- Nota del análisis:                           A+ (Increíble, enhorabuena!)
+ Nota del análisis:                           A+ (¡Increíble, enhorabuena!)
 
 [testssl_error]
 Error en el análisis TLS/SSL.
@@ -2320,7 +2320,7 @@ Excepción no gestionada:
 (*) 
 
 [experimental_header]
- Significado de '(*)':                        Cabecera de respuesta HTTP experimental
+ Significado de '(*)':                        Directiva o cabecera de respuesta HTTP experimental
  Referencia de '(*)':                         https://mdn.io/Experimental_deprecated_obsolete
  Significado de '(No disponible)':            No se pudo acceder al histórico, analysis_h.txt.
 
@@ -2483,7 +2483,7 @@ Generador
  verifica que se comprueben casos específicos en varias cabeceras en un análisis breve.
 
 [test_cors_origin]
- verifica que se informe de un valor incorrecto en 'Access-Control-Allow-Origin'
+ verifica que se informe de un valor incorrecto en 'Access-Control-Allow-Origin'.
 
 [test_csp_base64_nonce]
  verifica que se comprueben nonces en base64 inválidos, en la cabecera 'Content-Security-Policy'.
@@ -2945,7 +2945,7 @@ Generador
  verifica que se muestre un error si la URL no responde a tiempo, además de la nota y las líneas borradas de un análisis poco fiable.
 
 [test_unsupported_header]
- verifica que las cabeceras indicadas a excluir en el análisis realmente se analicen.
+ verifica que se muestre un error ante cabeceras a excluir que no están soportadas.
 
 [test_unsupported_python_version]
  verifica que se muestre mensaje de error con versiones de Python inferiores a la mínima compatible.
@@ -3050,7 +3050,7 @@ No se pudo eliminar el fichero PDF final
 No se pudo eliminar el fichero XLSX final
 
 [test_fxml]
-No se pudo eliminar el fichero XLM final
+No se pudo eliminar el fichero XML final
 
 [test_fmd]
 No se pudo eliminar el fichero Markdown final
@@ -3098,13 +3098,13 @@ Resultado
 Cabeceras
 
 [e_custom_headers]
-Error: Estas cabeceras de respuesta no están bien formadas
+Error: Estas cabeceras de petición no están bien formadas
 
 [e_custom_eheaders]
-Error: el parámetro '-H' requiere de al menos una cabecera de respuesta y sus valores.
+Error: El parámetro '-H' requiere al menos una cabecera de petición y su valor.
 
 [e_custom_uheaders]
-Error: el parámetro '-H' requiere el parámetro '-u'.
+Error: El parámetro '-H' requiere el parámetro '-u'.
 
 [e_export_analysis]
  Error: No se puede exportar el análisis
@@ -3122,7 +3122,7 @@ OK: El análisis alcanza la nota requerida
 KO: El análisis no alcanza la nota requerida
 
 [cicd_no_grade]
-Error: no se pudo determinar la nota del análisis; puede que el análisis no esté bien formado o esté incompleto.
+Error: No se pudo determinar la nota del análisis; puede que el análisis no esté bien formado o esté incompleto.
 
 [args_useragent_header]
 Error: Elige entre el parámetro '-ua' o una cabecera 'User-Agent' en '-H', no ambos.
