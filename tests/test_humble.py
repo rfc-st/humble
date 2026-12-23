@@ -670,6 +670,7 @@ HELPER_CASES = (
      ("SHA256", "LXEWQrcmsEQBYnyp-6wy9chTD7GQPMTbAiWHF5IaSIE"), True),
     ("decrease_html_spacing", ("humble",), "humble"),
     ("format_md_info", ("Ref: https://a.com/b",), "- [Ref](https://a.com/b)"),
+    ("format_md_info", ("humble",), "\nhumble\n"),
     ("format_md_link", ("https://a.com/(b)", "Ref"),
      "Ref: https&#58;//a.com/(b)"),
     ("get_skipped_unsupported_headers", (["x\x1b]0;h"], set(), []),
