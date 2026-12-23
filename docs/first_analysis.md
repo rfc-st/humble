@@ -294,6 +294,6 @@ And a last piece of advice: do not get obsessed with the grade. Keep a security 
 <aside class="md-source-file">
 <span class="md-source-file__fact">
 Last updated on
-<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime"><em>December 22, 2026</em></span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime"><em>December 23, 2026</em></span>
 </span>
 </aside>
