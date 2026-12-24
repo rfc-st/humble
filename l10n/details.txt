@@ -1199,7 +1199,7 @@ HTTP Response Headers
  Note : The analysis may not be reliable because of the time it took for the URL to respond.
 
 [analysis_redirects_note]
- Note : The last URL of the redirect chain was analyzed; use the '-df' parameter to change this behavior.
+ Note : The last URL of the redirect chain was analyzed; use '-df' to change this behavior.
 
 [analysis_downgrade_note]
  Note : HTTPS to HTTP downgrade in the redirect chain:

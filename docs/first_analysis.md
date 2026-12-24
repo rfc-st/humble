@@ -34,7 +34,7 @@ https://github.com/rfc-st/humble | v.2026-12-22
  Final URL  : https://www.google.com/ (1 redirect)
  Final IP   : 142.251.152.119
  Final Code : 200
- Note       : The last URL of the redirect chain was analyzed; use the '-df' parameter to change this behavior.
+ Note       : The last URL of the redirect chain was analyzed; use '-df' to change this behavior.
  File       : humble_https_google.com_20261222_213444_en.txt
 ```
 

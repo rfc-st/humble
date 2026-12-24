@@ -216,7 +216,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_csv_s.PNG" alt="(Linux) - Brief analysis saved as CSV">
 </p>
 <br />
-.: (Linux) - Detailed analysis saved as PDF. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_en.wikipedia.org_20261224_212758_en.pdf">Example.</a><br />
+.: (Linux) - Detailed analysis saved as PDF. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_en.wikipedia.org_20261224_221520_en.pdf">Example.</a><br />
 <p></p>
 <p align="center">
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_pdf_s.PNG" alt="(Linux) - Detailed analysis saved as PDF">
