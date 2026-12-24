@@ -1,13 +1,13 @@
 {
     "[0. Info]": {
-        "Generator": "https://github.com/rfc-st/humble | v.2026-12-15",
-        "Date": "2026/12/15 - 19:11:02",
+        "Generator": "https://github.com/rfc-st/humble | v.2026-12-24",
+        "Date": "2026/12/24 - 21:25:53",
         "URL": "https://google.com",
         "Final URL": "https://www.google.com/ (1 redirect)",
-        "Final IP": "142.251.157.119",
+        "Final IP": "142.251.153.119",
         "Final Code": "200",
-        "Note": "The final URL redirect was analyzed; use the '-df' parameter to change this behavior.",
-        "File": "humble_https_google.com_20261215_191102_en.json"
+        "Note": "The last URL of the redirect chain was analyzed; use the '-df' parameter to change this behavior.",
+        "File": "humble_https_google.com_20261224_212554_en.json"
     },
     "[1. Enabled HTTP Security Headers]": [
         {
@@ -16,7 +16,7 @@
         },
         {
             "Header": "Content-Security-Policy-Report-Only",
-            "Value": "object-src 'none';base-uri 'self';script-src 'nonce-hzoqkvsVMprRJv08Hlon1w' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp"
+            "Value": "object-src 'none';base-uri 'self';script-src 'nonce-M0ihZBuL2GQmrYpaoty0Tg' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp"
         },
         {
             "Header": "Content-Type",
@@ -40,7 +40,7 @@
         },
         {
             "Header": "Set-Cookie",
-            "Value": "SEARCH_SAMESITE=CgQIwqIB; expires=Sun, 13-Jun-2027 18:11:02 GMT; path=/; domain=.google.com; SameSite=strict, AEC=Aaa9EJryrA1jGro3V8Fe5rNALgibckTHg9cPuBN5vd04fJyqF76qLHEIXA; expires=Sun, 13-Jun-2027 18:11:02 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, __Secure-ENID=CpMCCAISxQEBY3DFev6is1w5p86xlA9QeDQBWE0P-PnV-WlFUW74PB2UGSQ-nORr3dCo5tTeJdPr08kbhpbFDKENcRMUC3_dwZF660ghVdVJAPpCOcYCFp0T9D8e_LnjdzvfojyV2m4xo4ssdvXmlab60pbIEJkbzmNsFbzuTdJFnCImVYzfTTPnwgRGlkpbWi_90TnEYyqgx1pCMlfXRSDY0s63k6Cb9jDxmQmXqIHMZEyz7WzhOXa7qM9tj_HuKw2dm0tgCUJ5LLa90CgCMkUB-wj8alj6j77nN8oDlhutcSMSoAwk58X8dgQ8b8IbrqcK3ymE4KRJvJzPx-xDNIeTQ8pSHdUT-qpS7fEV5mzB1xXV1A0; expires=Sat, 15-Jan-2028 10:29:20 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax"
+            "Value": "SEARCH_SAMESITE=CgQIy6IB; expires=Tue, 22-Jun-2027 20:25:54 GMT; path=/; domain=.google.com; SameSite=strict, AEC=Aaa9EJpFaivWxj0avEJSDIRR7xNJkyZv9fNNEslAd__8Dt8hW2N674hUpA; expires=Tue, 22-Jun-2027 20:25:54 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, __Secure-ENID=CpMCCAISxQEBFX-eQEJAVqjUD0rReoKhJpQna8N3dTMjdao5VE0ap9woCFyiUsddTOAlQyBS8Lxm9SWQxPltKPI6A4Y4CETk87tLrhX2ILm3Zfn5Y7gxjTSfrKz_0QQcq4cpernDprt2YYaRPTJ8ljxYe0KIVevWfD220_H499h1UKe3qruOIO5tpvQ3hlu_YEetv7WGGNoClQxdfObnxb4Lft-W2SHL_82WvJemSPjaoaGbDmvBRiXUy80N2ltn-64Zwi9VsXl3LfuEHygCMkUBXmfrV9TSutTPsxXU00MwaQWy-g46Cn1FVaAVUKKZc31O_TfmMbdeShHu8UHvuzBovDWQ6VrytXH3ZODuv-ZMDa3AdAA; expires=Mon, 24-Jan-2028 12:44:11 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax"
         },
         {
             "Header": "Strict-Transport-Security",
@@ -77,7 +77,7 @@
         {
             "Header": "Cross-Origin-Resource-Policy",
             "Details": [
-                "Protect servers against certain cross-origin or cross-site embedding of the returned source."
+                "Protects servers against certain cross-origin or cross-site embedding of the returned resource."
             ],
             "References": [
                 "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cross-Origin_Resource_Policy"
@@ -86,7 +86,7 @@
         {
             "Header": "Content-Security-Policy",
             "Details": [
-                "Detect and mitigate Cross Site Scripting (XSS) and data injection attacks, among others."
+                "Detects and mitigates Cross-Site Scripting (XSS) and data injection attacks, among others."
             ],
             "References": [
                 "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy"
@@ -122,7 +122,7 @@
         {
             "Header": "X-Content-Type-Options",
             "Details": [
-                "Indicate that MIME types in the \"Content-Type\" headers should be followed."
+                "Indicates that MIME types in the \"Content-Type\" headers should be followed."
             ],
             "References": [
                 "https://mdn.io/X-Content-Type-Options"
@@ -131,7 +131,7 @@
         {
             "Header": "X-Permitted-Cross-Domain-Policies",
             "Details": [
-                "Limit which data external resources (e.g. Adobe Flash/PDF documents), can access on the domain."
+                "Limits which data external resources (e.g. Adobe Flash/PDF documents) can access on the domain."
             ],
             "References": [
                 "https://secure-headers-project.owasp.org/response-headers/"
@@ -173,18 +173,9 @@
             ]
         },
         {
-            "Issue": "Content-Security-Policy-Report-Only (Ignored Header)",
-            "Details": [
-                "Use 'report-to' exclusively to report policy violations."
-            ],
-            "References": [
-                "https://mdn.io/Content-Security-Policy-Report-Only"
-            ]
-        },
-        {
             "Issue": "Expires (Ignored Header)",
             "Details": [
-                "Header ignored by the directives 'max-age' or 's-maxage' in the header that controls the cache."
+                "This header is ignored when \"Cache-Control\" includes 'max-age' or 's-maxage'."
             ],
             "References": [
                 "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Expires"
@@ -193,7 +184,7 @@
         {
             "Issue": "P3P (Deprecated Header)",
             "Details": [
-                "This header is deprecated. Use cookies, consents and regulations (e.g. GDPR) instead."
+                "This header is deprecated; privacy now relies on consent mechanisms and regulations (e.g. GDPR)."
             ],
             "References": [
                 "https://webhint.io/docs/user-guide/hints/hint-no-p3p/"
@@ -230,7 +221,7 @@
         }
     ],
     "[5. Empty HTTP Response Headers Values]": {
-        "Description": "Empty HTTP headers (and are therefore considered disabled)",
+        "Description": "Empty HTTP headers (therefore considered disabled)",
         "Result": "Nothing to report, all seems OK!"
     },
     "[6. Browser Compatibility for Enabled HTTP Security Headers]": [
@@ -268,13 +259,13 @@
         }
     ],
     "[7. Analysis Results]": {
-        "Duration": "Done in 0.38 seconds! (changes with respect to the last analysis in parentheses)",
-        "Enabled headers": "11 (First Analysis)",
-        "Missing headers": "9 (First Analysis)",
-        "Fingerprint headers": "1 (First Analysis)",
-        "Deprecated/Insecure headers": "9 (First Analysis)",
-        "Empty headers": "0 (First Analysis)",
-        "Findings to review": "19 (First Analysis)",
+        "Duration": "Done in 0.33 seconds! (changes with respect to the last analysis in parentheses)",
+        "Enabled headers": "11 (No changes)",
+        "Missing headers": "9 (No changes)",
+        "Fingerprint headers": "1 (No changes)",
+        "Deprecated/Insecure headers": "8 (No changes)",
+        "Empty headers": "0 (No changes)",
+        "Findings to review": "18 (No changes)",
         "Analysis Grade": "D (Review 'Deprecated/Insecure headers')",
         "'(*)' meaning": "Experimental HTTP response directive or header",
         "'(*)' ref": "https://mdn.io/Experimental_deprecated_obsolete",

@@ -11,16 +11,16 @@
 <!ATTLIST item name CDATA #IMPLIED>
 <!ELEMENT value (#PCDATA)>
 ]>
-<analysis version="2026-12-15" generated="2026/12/15 - 18:37:05" xml:lang="en">
+<analysis version="2026-12-24" generated="2026/12/24 - 21:22:58" xml:lang="en">
   <section name="[0. Info]">
-    <item name="Generator">https://github.com/rfc-st/humble | v.2026-12-15</item>
-    <item name="Date">2026/12/15 - 18:37:05</item>
+    <item name="Generator">https://github.com/rfc-st/humble | v.2026-12-24</item>
+    <item name="Date">2026/12/24 - 21:22:58</item>
     <item name="URL">https://en.wikipedia.org</item>
     <item name="Final URL">https://en.wikipedia.org/wiki/Main_Page (1 redirect)</item>
     <item name="Final IP">185.15.58.224</item>
     <item name="Final Code">200</item>
-    <item name="Note">The final URL redirect was analyzed; use the '-df' parameter to change this behavior.</item>
-    <item name="File">humble_https_en.wikipedia.org_20261215_183705_en.xml</item>
+    <item name="Note">The last URL of the redirect chain was analyzed; use the '-df' parameter to change this behavior.</item>
+    <item name="File">humble_https_en.wikipedia.org_20261224_212258_en.xml</item>
   </section>
   <section name="[1. Enabled HTTP Security Headers]">
     <entry>
@@ -53,11 +53,11 @@
     </entry>
     <entry>
       <item name="Header">Server-Timing</item>
-      <item name="Value">cache;desc="hit-front", host;desc="cp6015",co_id;desc="083F2F4F431C24E5852B689AEDC2C14A482AA0E8"</item>
+      <item name="Value">WMF-Uniq;desc="de54-donor-status-consent-copy-comparison=control;",co_id;desc="028596B15E17BC969C82847BCD00C4678147F90F"</item>
     </entry>
     <entry>
       <item name="Header">Set-Cookie</item>
-      <item name="Value">WMF-DP=5a1;Path=/;HttpOnly;secure;Expires=Wed, 16 Dec 2026 00:00:00 GMT, WMF-Uniq=rZHPCoyssg9Vqlmi8lXegwQ3AAEBAFvdYxdqpe-e4uUGQDID8WXiPCub4G3QGntu;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Wed, 15 Dec 2027 00:00:00 GMT</item>
+      <item name="Value">WMF-DP=786;Path=/;HttpOnly;secure;Expires=Fri, 25 Dec 2026 00:00:00 GMT, WMF-Uniq=o5rTi48B0438Xv5SdVZ6XARAAAEBAFvdGIvw5i1ShbC0CgPyDYPQfPO3f0PXkL5C;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Fri, 24 Dec 2027 00:00:00 GMT</item>
     </entry>
     <entry>
       <item name="Header">Strict-Transport-Security</item>
@@ -71,63 +71,81 @@
   <section name="[2. Missing HTTP Security Headers]">
     <entry>
       <item name="Header">Clear-Site-Data</item>
-      <item name="Details">Clears browsing data (cookies, storage, cache) associated with the requesting website.</item>
+      <item name="Details">
+        <value>Clears browsing data (cookies, storage, cache) associated with the requesting website.</value>
+      </item>
       <item name="References">
         <value>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Clear-Site-Data</value>
       </item>
     </entry>
     <entry>
       <item name="Header">Cross-Origin-Embedder-Policy</item>
-      <item name="Details">Prevents documents and workers from loading non-same-origin requests unless allowed.</item>
+      <item name="Details">
+        <value>Prevents documents and workers from loading non-same-origin requests unless allowed.</value>
+      </item>
       <item name="References">
         <value>https://mdn.io/Cross-Origin-Embedder-Policy</value>
       </item>
     </entry>
     <entry>
       <item name="Header">Cross-Origin-Opener-Policy</item>
-      <item name="Details">Prevent other websites from gaining arbitrary window references to a page.</item>
+      <item name="Details">
+        <value>Prevents other websites from gaining arbitrary window references to a page.</value>
+      </item>
       <item name="References">
         <value>https://mdn.io/Cross-Origin-Opener-Policy</value>
       </item>
     </entry>
     <entry>
       <item name="Header">Cross-Origin-Resource-Policy</item>
-      <item name="Details">Protect servers against certain cross-origin or cross-site embedding of the returned source.</item>
+      <item name="Details">
+        <value>Protects servers against certain cross-origin or cross-site embedding of the returned resource.</value>
+      </item>
       <item name="References">
         <value>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cross-Origin_Resource_Policy</value>
       </item>
     </entry>
     <entry>
       <item name="Header">Integrity-Policy</item>
-      <item name="Details">Blocks certain resource types without Subresource Integrity metadata.</item>
+      <item name="Details">
+        <value>Blocks certain resource types without Subresource Integrity metadata.</value>
+      </item>
       <item name="References">
         <value>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Integrity-Policy</value>
       </item>
     </entry>
     <entry>
       <item name="Header">(*) Permissions-Policy</item>
-      <item name="Details">Previously called "Feature-Policy", allow and deny the use of browser features.</item>
+      <item name="Details">
+        <value>Previously called "Feature-Policy", allows or denies the use of browser features.</value>
+      </item>
       <item name="References">
         <value>https://scotthelme.co.uk/goodbye-feature-policy-and-hello-permissions-policy/</value>
       </item>
     </entry>
     <entry>
       <item name="Header">Referrer-Policy</item>
-      <item name="Details">Controls how much referrer information should be included with requests.</item>
+      <item name="Details">
+        <value>Controls how much referrer information should be included with requests.</value>
+      </item>
       <item name="References">
         <value>https://scotthelme.co.uk/a-new-security-header-referrer-policy/</value>
       </item>
     </entry>
     <entry>
       <item name="Header">X-Permitted-Cross-Domain-Policies</item>
-      <item name="Details">Limit which data external resources (e.g. Adobe Flash/PDF documents), can access on the domain.</item>
+      <item name="Details">
+        <value>Limits which data external resources (e.g. Adobe Flash/PDF documents) can access on the domain.</value>
+      </item>
       <item name="References">
         <value>https://secure-headers-project.owasp.org/response-headers/</value>
       </item>
     </entry>
     <entry>
       <item name="Header">X-Frame-Options</item>
-      <item name="Details">Prevents clickjacking attacks, limiting sources of embedded content.</item>
+      <item name="Details">
+        <value>Prevents clickjacking attacks, limiting which sites can embed the page in a frame.</value>
+      </item>
       <item name="References">
         <value>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options</value>
       </item>
@@ -136,7 +154,7 @@
   <section name="[3. Fingerprint HTTP Response Headers]">
     <entry>
       <item name="Header">Server (Generic HTTP Server/Content Delivery Network)</item>
-      <item name="Value">mw-web.eqiad.main-7448f6b69b-qnl4g</item>
+      <item name="Value">mw-web.eqiad.main-5c87b8f78c-6sw6s</item>
     </entry>
   </section>
   <section name="[4. Deprecated HTTP Response Headers/Protocols and Insecure Values]">
@@ -172,7 +190,7 @@
     <entry>
       <item name="Issue">Content-Security-Policy ('form-action' Directive Missing)</item>
       <item name="Details">
-        <value>Prevents Cross-Site Request Forgery attacks; try to set it to 'self'.</value>
+        <value>Prevents injected forms from sending data to other sites; try to set it to 'self'.</value>
       </item>
       <item name="References">
         <value>https://centralcsp.com/docs/form-action</value>
@@ -224,15 +242,15 @@
         <value>And do not allow insecure, unencrypted schemes: 'http:', 'ws:'</value>
       </item>
       <item name="References">
-        <value>https://http.dev/wss</value>
         <value>https://www.cloudflare.com/learning/ssl/why-is-http-not-secure/</value>
+        <value>https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html</value>
       </item>
     </entry>
     <entry>
       <item name="Issue">Content-Security-Policy (Unsafe Eval)</item>
       <item name="Details">
         <value>Review the directive 'script-src'.</value>
-        <value>The value 'unsafe-eval' increases the risk of Cross-site Scripting (XSS).</value>
+        <value>The value 'unsafe-eval' increases the risk of Cross-Site Scripting (XSS).</value>
         <value>Use the value 'wasm-unsafe-eval' instead if you only need WebAssembly,</value>
         <value>or remove functions that evaluate code from strings, such as eval().</value>
       </item>
@@ -245,7 +263,7 @@
       <item name="Issue">Content-Security-Policy (Unsafe Inline)</item>
       <item name="Details">
         <value>Review the directives 'script-src', 'style-src'.</value>
-        <value>The value 'unsafe-inline' increases the risk of Cross-site scripting (XSS).</value>
+        <value>The value 'unsafe-inline' increases the risk of Cross-Site Scripting (XSS).</value>
         <value>Remove it, and use hashes or nonces instead.</value>
       </item>
       <item name="References">
@@ -284,7 +302,7 @@
     <entry>
       <item name="Issue">Vary (Potentially Unsafe Header)</item>
       <item name="Details">
-        <value>The values of this header may expose others, facilitating attacks if user input is accepted.</value>
+        <value>This header reveals which request headers change the response; check they are handled safely.</value>
       </item>
       <item name="References">
         <value>https://www.yeswehack.com/fr/learn-bug-bounty/http-header-exploitation</value>
@@ -293,7 +311,7 @@
     </entry>
   </section>
   <section name="[5. Empty HTTP Response Headers Values]">
-    <item name="Description">Empty HTTP headers (and are therefore considered disabled)</item>
+    <item name="Description">Empty HTTP headers (therefore considered disabled)</item>
     <item name="Headers">
       <value>accept-ch</value>
       <value>x-analytics</value>
@@ -342,13 +360,13 @@
     </entry>
   </section>
   <section name="[7. Analysis Results]">
-    <item name="Duration">Done in 0.31 seconds! (changes with respect to the last analysis in parentheses)</item>
-    <item name="Enabled headers">11 (First Analysis)</item>
-    <item name="Missing headers">9 (First Analysis)</item>
-    <item name="Fingerprint headers">1 (First Analysis)</item>
-    <item name="Deprecated/Insecure headers">15 (First Analysis)</item>
-    <item name="Empty headers">2 (First Analysis)</item>
-    <item name="Findings to review">27 (First Analysis)</item>
+    <item name="Duration">Done in 0.22 seconds! (changes with respect to the last analysis in parentheses)</item>
+    <item name="Enabled headers">11 (No changes)</item>
+    <item name="Missing headers">9 (No changes)</item>
+    <item name="Fingerprint headers">1 (No changes)</item>
+    <item name="Deprecated/Insecure headers">15 (No changes)</item>
+    <item name="Empty headers">2 (No changes)</item>
+    <item name="Findings to review">27 (No changes)</item>
     <item name="Analysis Grade">D (Review 'Deprecated/Insecure headers')</item>
     <item name="'(*)' meaning">Experimental HTTP response directive or header</item>
     <item name="'(*)' ref">https://mdn.io/Experimental_deprecated_obsolete</item>

@@ -210,43 +210,43 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 <details>
 <summary><b>Exports</b> (7 screenshots)</summary>
 <br />
-.: (Linux) - Brief analysis saved as CSV. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_facebook.com_20260613_183347_en.csv">Example.</a><br />
+.: (Linux) - Brief analysis saved as CSV. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_facebook.com_20261224_211041_en.csv">Example.</a><br />
 <p></p>
 <p align="center">
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_csv_s.PNG" alt="(Linux) - Brief analysis saved as CSV">
 </p>
 <br />
-.: (Linux) - Detailed analysis saved as PDF. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_en.wikipedia.org_20261215_200734_en.pdf">Example.</a><br />
+.: (Linux) - Detailed analysis saved as PDF. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_en.wikipedia.org_20261224_212758_en.pdf">Example.</a><br />
 <p></p>
 <p align="center">
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_pdf_s.PNG" alt="(Linux) - Detailed analysis saved as PDF">
 </p>
 <br />
-.: (Linux) - Detailed analysis saved as HTML. <a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/humble_https_en.wikipedia.org_20261214_182449_en.html">Example.</a><br />
+.: (Linux) - Detailed analysis saved as HTML. <a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/humble_https_en.wikipedia.org_20261224_212007_en.html">Example.</a><br />
 <p></p>
 <p align="center">
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_html_s.PNG" alt="(Linux) - Detailed analysis saved as HTML">
 </p>
 <br />
-.: (Linux) - Detailed analysis saved as JSON. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_google.com_20261215_191102_en.json">Example.</a><br />
+.: (Linux) - Detailed analysis saved as JSON. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_google.com_20261224_212554_en.json">Example.</a><br />
 <p></p>
 <p align="center">
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_json_s.PNG" alt="(Linux) - Detailed analysis saved as JSON">
 </p>
 <br />
-.: (Linux) - Detailed analysis saved as XLSX. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_google.com_20261212_205614_en.xlsx">Example.</a><br />
+.: (Linux) - Detailed analysis saved as XLSX. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_google.com_20261224_211734_en.xlsx">Example.</a><br />
 <p></p>
 <p align="center">
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_xlsx_s.PNG" alt="(Linux) - Detailed analysis saved as XLSX">
 </p>
 <br />
-.: (Linux) - Detailed analysis saved as XML. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_en.wikipedia.org_20261215_183705_en.xml">Example.</a><br />
+.: (Linux) - Detailed analysis saved as XML. <a href="https://github.com/rfc-st/humble/raw/master/samples/humble_https_en.wikipedia.org_20261224_212258_en.xml">Example.</a><br />
 <p></p>
 <p align="center">
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_xml_s.PNG" alt="(Linux) - Detailed analysis saved as XML">
 </p>
 <br />
-.: (Linux) - Detailed analysis saved as Markdown. <a href="https://github.com/rfc-st/humble/blob/master/samples/humble_https_google.com_20261015_214202_en.md">Example.</a><br />
+.: (Linux) - Detailed analysis saved as Markdown. <a href="https://github.com/rfc-st/humble/blob/master/samples/humble_https_google.com_20261224_211337_en.md">Example.</a><br />
 <p></p>
 <p align="center">
 <img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_md_s.PNG" alt="(Linux) - Detailed analysis saved as Markdown">
