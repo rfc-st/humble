@@ -137,7 +137,7 @@ Reading aid for the symbols used below:
 - **Needed by:** [`csp_check_ignored`][humble.csp_check_ignored] and [`csp_check_nonces`][humble.csp_check_nonces].
 - **What it does:** finds a nonce written as `Content-Security-Policy` requires, between single quotes, and keeps its value. The word `nonce` is accepted in any case.
 - **Values it looks for:** sources such as `'nonce-4f2a9c1b7d8e3a6f'`, keeping `4f2a9c1b7d8e3a6f`.
-- **Why `humble` needs it:** each value is checked for length and format (see [`RE_PATTERN[12]`](#re_pattern12) and [`RE_PATTERN[13]`](#re_pattern13)), and `'strict-dynamic'` is reported as ignored when the policy has neither a nonce nor a hash.
+- **Why `humble` needs it:** each value is checked for length and format (see [`RE_PATTERN[12]`](#re_pattern12) and [`RE_PATTERN[13]`](#re_pattern13)), and `'strict-dynamic'` is reported when the policy has neither a nonce nor a hash.
 - **Matches:** `script-src 'nonce-4f2a9c1b7d8e3a6f'`, `'NONCE-abc123'`
 
 ### RE_PATTERN[7]
@@ -266,7 +266,7 @@ Reading aid for the symbols used below:
 - **Needed by:** [`csp_check_ignored`][humble.csp_check_ignored] and [`csp_check_hashes`][humble.csp_check_hashes].
 - **What it does:** finds a hash written between single quotes and keeps two values: the algorithm, in any case, and the text after the hyphen, which may be empty.
 - **Values it looks for:** sources such as `'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='`.
-- **Why `humble` needs it:** [`csp_valid_hash`][humble.csp_valid_hash] decodes each one and reports those whose length does not match their algorithm, since browsers ignore them; and `'strict-dynamic'` is reported as ignored when the policy has neither a hash nor a nonce.
+- **Why `humble` needs it:** [`csp_valid_hash`][humble.csp_valid_hash] decodes each one and reports those whose length does not match their algorithm, since browsers ignore them; and `'strict-dynamic'` is reported when the policy has neither a hash nor a nonce.
 - **Matches:** `script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='`, `'SHA384-'`
 
 ### RE_PATTERN[18]

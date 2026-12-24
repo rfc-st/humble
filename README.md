@@ -96,7 +96,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 :heavy_check_mark: Can use proxies for the analysis.<br />
 :heavy_check_mark: Allows specifying custom HTTP request headers.<br />
 :heavy_check_mark: Can output only analysis summary, totals and grade as JSON; suitable for <a href="https://www.redhat.com/en/topics/devops/what-is-ci-cd" target="_blank">CI/CD</a>.<br />
-:heavy_check_mark: Print browser support for enabled HTTP security headers, with data from <a href="https://caniuse.com/" target="_blank">Can I use</a>.<br />
+:heavy_check_mark: Prints browser support for enabled HTTP security headers, with data from <a href="https://caniuse.com/" target="_blank">Can I use</a>.<br />
 :heavy_check_mark: Highlights <a href="https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete" target="_blank">experimental</a> headers in each analysis.<br />
 :heavy_check_mark: Provides hundreds of relevant links to security resources, standards and technical blogs based on each analysis.<br />
 :heavy_check_mark: Supports displaying analysis, messages, and most errors in English or Spanish.<br />
@@ -104,7 +104,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 :heavy_check_mark: Can display analysis statistics for a specific URL or across all of them.<br />
 :heavy_check_mark: Can display fingerprint statistics for a specific term or the Top 20.<br />
 :heavy_check_mark: Can display [guidelines](#guidelines-included-to-enable-security-http-headers) for enabling security HTTP response headers on popular frameworks, servers, and services.<br />
-:heavy_check_mark: Can exclude HTTP response headers across all analyses via [humble.skip](#global-humbleskip) file.<br />
+:heavy_check_mark: Can exclude HTTP response headers across all analyses via the [humble.skip](#global-humbleskip) file.<br />
 :heavy_check_mark: [AI](#ai-skill)-driven security triage and remediation guidance.<br />
 
 ## Quality and security
@@ -118,7 +118,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 :heavy_check_mark: Regularly <a href="https://github.com/rfc-st/humble/commits/master" target="_blank">updated</a>.<br />
 :heavy_check_mark: Minimal <a href="https://github.com/rfc-st/humble/blob/master/requirements.txt" target="_blank">dependencies</a> required.<br />
 :heavy_check_mark: Developed in my spare time since 2020; feel free to integrate it into your projects. <b>No strings attached!</b>.<br />
-:heavy_check_mark: And <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_6.jpg">with</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA.PNG">the</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_4.JPG">approval</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_2.JPG">of</a> several AI :smile:!.<br />
+:heavy_check_mark: And <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_6.jpg">with</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA.PNG">the</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_4.JPG">approval</a> <a href="https://github.com/rfc-st/humble/blob/master/screenshots/humble_IA_2.JPG">of</a> several AI :smile:!<br />
 
 ## Screenshots
 
@@ -168,7 +168,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 > - `-p`: checks the availability of SSL/TLS protocols
 > - `-U`: tests all vulnerabilities, like Heartbleed, ROBOT and sweet32
 > - `-s`: tests lists of cipher suites/categories by strength
-> - `-hints`: (available in the future) give hints how to fix a finding
+> - `--hints`: (available in the future) give hints how to fix a finding
 
 <p></p>
 <p align="center">
@@ -260,7 +260,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 .: (Linux) - Analysis history file: Date, URL, Enabled, Missing, Fingerprint, Deprecated/Insecure, Empty headers & Total warnings (the four previous totals).<br />
 <p></p>
 <p align="center">
-<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_ah.PNG" alt="(Linux) - Analysis history file: Date, URL, Missing, Fingerprint, Deprecated/Insecure, Empty headers & Total warnings (the four previous totals)">
+<img src="https://github.com/rfc-st/humble/blob/master/screenshots/humble_ah.PNG" alt="(Linux) - Analysis history file: Date, URL, Enabled, Missing, Fingerprint, Deprecated/Insecure, Empty headers & Total warnings (the four previous totals)">
 </p>
 <br />
 .: (Linux) - Statistics of the analysis performed against a specific URL.<br />
@@ -328,7 +328,7 @@ $ cd /home/bluesman/humble_venv/
 $ source /home/bluesman/humble_venv/bin/activate
 $ cd humble
 
-# Updating 'humble' (weekly): activate the virtual environment and from 'humble' folder
+# Updating 'humble' (weekly): activate the virtual environment and from the 'humble' folder
 $ git pull
 $ pip3 install -r requirements.txt
 
@@ -363,7 +363,7 @@ $ deactivate
 $ C:\humble_venv\Scripts\activate
 $ cd C:\humble_venv\humble
 
-# Updating 'humble' (weekly): activate the virtual environment and from 'humble' folder
+# Updating 'humble' (weekly): activate the virtual environment and from the 'humble' folder
 $ git pull
 $ pip install -r requirements.txt
 
@@ -388,7 +388,7 @@ $ pip install -r requirements.txt
 $ git clone https://github.com/rfc-st/humble.git
 # https://github.com/rfc-st/humble/releases
 
-# Build the Docker image inside the 'humble' folder: providing the TAG as the latest Release of 'humble' (e.g. 1.71)
+# Build the Docker image inside the 'humble' folder, using the latest Release of 'humble' as the TAG (e.g. 1.71)
 # https://github.com/rfc-st/humble/releases (On Windows, this may require running the terminal with admin privileges)
 $ cd humble
 $ docker build -t humble:1.71 .
@@ -409,11 +409,11 @@ $ docker rmi humble:1.71
 ```
 Or if you'd prefer a faster way:
 
-.: Just analyze an URL without exporting results (Universal)
+.: Just analyze a URL without exporting results (Universal)
 ```bash
 $ docker run --rm ghcr.io/rfc-st/humble:dev -u https://google.com
 ```
-.: Analyze an URL and export results (saved in your current folder: '/out' is its name inside the container)
+.: Analyze a URL and export results (saved in your current folder: '/out' is its name inside the container)
 
 ```bash
 # Linux / macOS
@@ -548,7 +548,7 @@ $ python3 humble.py -u https://www.google.com/404 | grep -A1 -B5 'Note : \|Nota 
 </p>
 <br />
 
-.: Analyze multiple URLs and save the results as PDFs; thanks <a href="https://www.linkedin.com/in/eduardo-boronat/">Eduardo</a> for this example!.<br />
+.: Analyze multiple URLs and save the results as PDFs; thanks <a href="https://www.linkedin.com/in/eduardo-boronat/">Eduardo</a> for this example!<br />
 
 ```
 $ datasets=('https://facebook.com' 'https://github.com' 'https://www.spacex.com'); for dataset in "${datasets[@]}"; do python3 humble.py -u "$dataset" -o pdf; done
@@ -607,7 +607,7 @@ $ python3 humble.py -u https://en.wikipedia.org -b | sed -n '/^\[2\./,/^\[3\./p'
 
 ## Unit tests
 > [!IMPORTANT]
-> Before running unit tests and code coverage ensure that the following domains are accessible and that the *tests* folder has permission to create and delete files and folders:
+> Before running unit tests and code coverage ensure that the following domains are accessible and that you have permission to create and delete files and folders in the *tests* folder:
 > - https://en.wikipedia.org
 > - https://github.com
 > - https://google.com
@@ -655,10 +655,10 @@ Open the index.html file in a browser.
 > - `--cov-branch`: Enables branch coverage
 > - `--cov-report=html`: Defines the coverage report format
 > - `--tb=no`: Does not show tracebacks for failed tests
-> - `-rA`: Show all extra test summary info
+> - `-rA`: Shows all extra test summary info
 > - `-q`: Quiet mode (during the analysis)
 > - `-v`: Verbose mode (after the analysis)
-> - `-W ignore`: Ignore all warnings during test execution
+> - `-W ignore`: Ignores all warnings during test execution
 > - `-p no:cacheprovider`: Prevents creation of `.pytest_cache`
 
 ## Global humble.skip
@@ -681,7 +681,7 @@ Turn the comprehensive analysis generated by *humble* into a senior-level securi
 Works in any chat interface (e.g. ChatGPT, Gemini, Claude):
 
 1. Paste the contents of [SKILL.md](https://raw.githubusercontent.com/rfc-st/humble/master/humble-header-analyst/SKILL.md) into your chat (or save it as the instructions of a custom assistant or project).
-2. Run an analysis with *humble*, including response headers, in English `.txt`. E.g. `python3 humble.py -u <URL> -o txt -r`
+2. Run an analysis with *humble*, including response headers, exported to an English `.txt` file. E.g. `python3 humble.py -u <URL> -o txt -r`
 3. Feed the resulting `.txt` analysis file to your AI.
 
 ### Option 2 - Agent workflows
@@ -711,9 +711,9 @@ becomes a structured security debrief (tested on Claude Fable 5.2):
 
 ## Quality, style and security tools
 
-*humble* has enabled the following workflows:
+*humble* has the following workflows enabled:
 
-- <a href="https://github.com/PyCQA/bandit-action" target="_blank">Bandit</a>, <a href="https://codeql.github.com/" target="_blank">CodeQL</a>, <a href="https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart-guide" target="_blank">Dependabot</a> and <a href="https://github.com/marketplace/actions/vulture-github-action" target="_blank">vulture.</a>
+- <a href="https://github.com/PyCQA/bandit-action" target="_blank">Bandit</a>, <a href="https://codeql.github.com/" target="_blank">CodeQL</a>, <a href="https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart-guide" target="_blank">Dependabot</a> and <a href="https://github.com/jendrikseipp/vulture" target="_blank">vulture.</a>
 
 It is also reviewed with the following extensions in Visual Studio Code:
 
@@ -773,9 +773,9 @@ Each analysis of *humble* reviews the HTTP response headers of a URL in five way
 - **Empty values:** any HTTP response header sent without a value, which is therefore considered disabled.
 
 > [!NOTE]
-> _humble_ tries to be **strict**: both in checking HTTP response headers and their values; some of these headers may be <a href="https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete">experimental</a> and you may not agree with all the results after analysis.
+> _humble_ tries to be **strict** in checking both HTTP response headers and their values; some of these headers may be <a href="https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete">experimental</a> and you may not agree with all the results after an analysis.
 > 
-> And that's **OK**! :smiley:; you should **never** blindly trust the results of security tools: there should be further work to decide whether the risk is non-existent, potential or real depending on the analyzed URL (its exposure, environment, etc).
+> And that's **OK**! :smiley: You should **never** blindly trust the results of security tools: there should be further work to decide whether the risk is non-existent, potential or real depending on the analyzed URL (its exposure, environment, etc).
 
 ## Guidelines included to enable security HTTP headers
 * Amazon Web Services, Angular, Apache HTTP Server, Apache Tomcat, ASP.NET Core, Caddy, Cloudflare, Django, Envoy, Flask, Google Cloud, HAProxy, LiteSpeed Web Server, Microsoft Azure, Microsoft Internet Information Services, Netlify, Next.js, Nginx, Node.js, PHP Frameworks, Ruby on Rails, Spring, Traefik Proxy, Vercel and WordPress.
@@ -794,18 +794,18 @@ Each analysis of *humble* reviews the HTTP response headers of a URL in five way
 <a href="https://webtechsurvey.com/common-response-headers">Common response headers</a>, <a href="https://securityheaders.com/">Security Headers (HTTP response header analyzer)</a> and <a href="https://scotthelme.co.uk/">Scott Helme (Security Researcher)</a><br />
 
 ## Contribute
-* Read <a href="https://github.com/rfc-st/humble/blob/master/CONTRIBUTING.md">this</a> first!.
+* Read <a href="https://github.com/rfc-st/humble/blob/master/CONTRIBUTING.md">this</a> first!
 * Report a <a href="https://github.com/rfc-st/humble/issues/new?assignees=&labels=&template=bug_report.md&title=">Bug</a>.
 * Create a <a href="https://github.com/rfc-st/humble/issues/new?assignees=&labels=&template=feature_request.md&title=">Feature request</a>.
 * Report a <a href="https://github.com/rfc-st/humble/security/policy">Security Vulnerability</a>.
 * Send me your suggestions: rafael.fcucalon@gmail.com
-* Or use that email to tell me about integrations of this tool in others!
-* And to recommend me a good Blues! :sunglasses:
+* Or use that email to tell me about integrations of this tool into other tools!
+* And to recommend some good Blues to me! :sunglasses:
 
-Thanks for downloading _humble_, for trying it and for your time!.
+Thanks for downloading _humble_, for trying it and for your time!
 
 ## Acknowledgements
-* All the authors/teams of these quality, style and security [tools](#quality-style-and-security-tools): you rock :metal:!.
+* All the authors/teams of these quality, style and security [tools](#quality-style-and-security-tools): you rock :metal:!
 * <a href="https://github.com/1nabillion">1nabillion</a> for <a href="https://github.com/rfc-st/humble/issues/31">this</a>.
 * <a href="https://stackoverflow.com/users/8665970/aniket-navlur">Aniket Navlur</a> for <a href="https://stackoverflow.com/questions/19596750/is-there-a-way-to-clear-your-printed-text-in-python/52590238#52590238">this</a> gem.
 * <a href="https://github.com/Azathothas">Azathothas</a> for reporting <a href="https://github.com/rfc-st/humble/issues/4">this</a> bug.
@@ -817,13 +817,13 @@ Thanks for downloading _humble_, for trying it and for your time!.
 * <a href="https://www.linkedin.com/in/david-boronat/">David</a> for believing in the usefulness of this tool.
 * <a href="https://www.linkedin.com/in/eduardo-boronat/">Eduardo</a> for the first Demo and the example <i>"(Linux) - Analyze multiple URLs and save the results as PDFs"</i>.
 * <a href="https://github.com/gl4nce">gl4nce</a> for <a href="https://github.com/rfc-st/humble/issues/6">this</a> suggestion.
-* İDRİS BUDAK for reporting the need to <a href="https://github.com/rfc-st/humble/commit/f85dd7811859fd2e403a0ecd848b21db20949841">this</a> check.
+* İDRİS BUDAK for reporting the need for <a href="https://github.com/rfc-st/humble/commit/f85dd7811859fd2e403a0ecd848b21db20949841">this</a> check.
 * <a href="https://github.com/ilLuSion-007">ilLuSion-007</a> for <a href="https://github.com/rfc-st/humble/pull/32">this</a>.
 * <a href="https://github.com/javelinsoft">javelinsoft</a> for <a href="https://github.com/rfc-st/humble/commit/1f50e7109411b5b15c9a75ccb7760a8f16db7c65">this</a>.
 * <a href="https://github.com/JingHao-Leon">JingHao-Leon</a> for <a href="https://github.com/rfc-st/humble/issues/66">this</a>.
 * <a href="https://www.linkedin.com/in/jdelamo/">Julio</a> for testing on macOS and for <a href="https://github.com/rfc-st/humble/commit/e5f16f51dbb8b8e7d5d4b41797055899f399a69b">this</a> suggestion.
 * <a href="https://github.com/kazet">kazet</a> for <a href="https://github.com/rfc-st/humble/pull/18">this</a> suggestion.
-* <a href="https://github.com/manuel-sommer">manuel-sommer</a> for <a href="https://github.com/rfc-st/humble/issues/8">this</a>, <a href="https://github.com/rfc-st/humble/issues/10">this</a> and <a href="https://github.com/rfc-st/humble/issues/13">this</a>!.
+* <a href="https://github.com/manuel-sommer">manuel-sommer</a> for <a href="https://github.com/rfc-st/humble/issues/8">this</a>, <a href="https://github.com/rfc-st/humble/issues/10">this</a> and <a href="https://github.com/rfc-st/humble/issues/13">this</a>!
 * <a href="https://github.com/mfabbri">mfabbri</a> for <a href="https://github.com/rfc-st/humble/issues/25">this</a>.
 * <a href="https://github.com/mgrottenthaler">mgrottenthaler</a> for <a href="https://github.com/rfc-st/humble/issues/27">this</a>, <a href="https://github.com/rfc-st/humble/issues/33">this</a> and <a href="https://github.com/rfc-st/humble/issues/41">this!</a>.
 * MichaelMVS for <a href="https://github.com/rfc-st/humble/commit/5af86d1">this</a>.
@@ -832,7 +832,7 @@ Thanks for downloading _humble_, for trying it and for your time!.
 * <a href="https://github.com/n1j0">n1j0</a> for <a href="https://github.com/rfc-st/humble/issues/50">this</a> and <a href="https://github.com/rfc-st/humble/issues/41">this</a>.
 * <a href="https://github.com/n3bojs4">n3bojs4</a>, <a href="https://github.com/ehlewis">ehlewis</a> and <a href="https://github.com/dkadev">dkadev</a> for <a href="https://github.com/rfc-st/humble/issues/7">this</a> and <a href="https://github.com/rfc-st/humble/pull/16">this</a>.
 * <a href="https://www.kali.org/about-us/">Sophie Brun</a> for keeping 'humble' updated in <a href="https://pkg.kali.org/pkg/humble">Kali Linux</a> and for <a href="https://github.com/rfc-st/humble/commit/88a4e5e930083801b0ea2f4ab5f51730f72c9ebf">this</a>.
-* <a href="https://github.com/stanley101music">stanley101music</a> for <a href="https://github.com/rfc-st/humble/issues/14">this</a>, <a href="https://github.com/rfc-st/humble/issues/15">this</a> and <a href="https://github.com/rfc-st/humble/issues/17">this</a>!.
+* <a href="https://github.com/stanley101music">stanley101music</a> for <a href="https://github.com/rfc-st/humble/issues/14">this</a>, <a href="https://github.com/rfc-st/humble/issues/15">this</a> and <a href="https://github.com/rfc-st/humble/issues/17">this</a>!
 * <a href="https://github.com/sujeito-operator">sujeito-operator</a> for <a href="https://github.com/rfc-st/humble/pull/61">this</a>.
 * <a href="https://github.com/vincentcox">vincentcox</a> for <a href="https://github.com/rfc-st/humble/issues/19#issuecomment-2466643368">this</a> and <a href="https://github.com/rfc-st/humble/pull/24">this</a>.
 

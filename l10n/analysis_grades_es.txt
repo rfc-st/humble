@@ -18,7 +18,7 @@
 
 # EL SOFTWARE SE PROPORCIONA "COMO ESTÁ", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O
 # IMPLÍCITA, INCLUYENDO PERO NO LIMITADO A GARANTÍAS DE COMERCIALIZACIÓN,
-# IDONEIDAD PARA UN PROPÓSITO PARTICULAR E INCUMPLIMIENTO. EN NINGÚN CASO LOS
+# IDONEIDAD PARA UN PROPÓSITO PARTICULAR Y NO INFRACCIÓN. EN NINGÚN CASO LOS
 # AUTORES O PROPIETARIOS DE LOS DERECHOS DE AUTOR SERÁN RESPONSABLES DE NINGUNA
 # RECLAMACIÓN, DAÑOS U OTRAS RESPONSABILIDADES, YA SEA EN UNA ACCIÓN DE CONTRATO,
 # AGRAVIO O CUALQUIER OTRO MOTIVO, DERIVADAS DE, FUERA DE O EN CONEXIÓN CON EL
@@ -30,9 +30,9 @@
 y sus valores; algunas de estas cabeceras pueden ser experimentales y quizás no
 estés de acuerdo con todas las advertencias tras un análisis.
 
-!Y eso está bien :)!; nunca se debe confiar ciegamente en los resultados de las
+¡Y eso está bien! :) Nunca se debe confiar ciegamente en los resultados de las
 herramientas de seguridad: se debe realizar un trabajo adicional para decidir si el
-riesgo reportado es inexistente, potencial o real en base a la URL analizada
+riesgo es inexistente, potencial o real en función de la URL analizada 
 (su exposición, entorno, etc.).
 
 
@@ -66,11 +66,11 @@ respuesta HTTP cuyo valor esté vacío.
 
 * 'humble' sigue de forma estricta la documentación y especificaciones de
 https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers y https://www.w3.org/.
-Algunas cabeceras HTTP, y sus valores requeridos, distinguen entre mayúsculas y
-minúsculas y este puede ser motivo por el cual se muestren advertencias tras el análisis.
+Los nombres de las cabeceras HTTP no distinguen entre mayúsculas y minúsculas, pero 
+algunos de sus valores sí; este puede ser el motivo de las advertencias tras un análisis.
 
-* Evalúa las notas en relación a la exposición de la URL, su criticidad
-y la naturaleza de la cabecera HTTP: https://mdn.io/Experimental_deprecated_obsolete.
+* Evalúa las notas en relación con la exposición de la URL, su criticidad y la 
+naturaleza de la cabecera HTTP: https://mdn.io/Experimental_deprecated_obsolete.
 
 * Usa el parámetro '-s', o el fichero 'humble.skip', para excluir cabeceras HTTP
 del análisis (las cabeceras excluidas se mostrarán en los resultados).

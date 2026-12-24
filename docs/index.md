@@ -1,5 +1,5 @@
 # humble.py
-Welcome to **humble.py** documentation!.
+Welcome to **humble.py** documentation!
 
 ## What is *humble.py*?
 It is a humble, and **fast**, security-oriented HTTP response headers analyzer.
@@ -17,7 +17,7 @@ In my experience, HTTP response headers are consistently overlooked in security 
 
 You have nothing to lose by trying it; are you up for it? :).
 
-And, if I may, a word of advice: use the information provided by this tool wisely. I believe there is *far* more merit in helping others, learning and teaching than in attacking, harming or taking advantage. Please, do not just be a <a href="https://en.wikipedia.org/wiki/Script_kiddie" target="_blank">Script kiddie</a>: if this really interests you learn, research and become a Security Analyst!.
+And, if I may, a word of advice: use the information provided by this tool wisely. I believe there is *far* more merit in helping others, learning and teaching than in attacking, harming or taking advantage. Please, do not just be a <a href="https://en.wikipedia.org/wiki/Script_kiddie" target="_blank">Script kiddie</a>: if this really interests you, learn, research and become a Security Analyst!
 
 ## Who Made It?
 Rafa *'Bluesman'* Faura Cucalón; you can read about me on <a href="https://www.linkedin.com/in/rafaelfaura/" target="_blank">LinkedIn</a>.
@@ -37,7 +37,7 @@ Rafa *'Bluesman'* Faura Cucalón; you can read about me on <a href="https://www.
 - Can use proxies for the analysis.
 - Allows specifying custom HTTP request headers.
 - Can output only analysis summary, totals and grade as JSON; suitable for <a href="https://www.redhat.com/en/topics/devops/what-is-ci-cd" target="_blank">CI/CD</a>.
-- Print browser support for enabled HTTP security headers, with data from <a href="https://caniuse.com/" target="_blank">Can I use</a>.
+- Prints browser support for enabled HTTP security headers, with data from <a href="https://caniuse.com/" target="_blank">Can I use</a>.
 - Highlights <a href="https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete" target="_blank">experimental</a> headers in each analysis.
 - Provides hundreds of relevant links to security resources, standards and technical blogs based on each analysis.
 - Supports displaying analysis, messages, and most errors in English or Spanish.
@@ -49,10 +49,10 @@ Rafa *'Bluesman'* Faura Cucalón; you can read about me on <a href="https://www.
 - Includes over 210 <a href="https://github.com/rfc-st/humble/#unit-tests" target="_blank">unit tests</a> to help verify it works correctly in your environment; requires <a href="https://pypi.org/project/pytest/" target="_blank">pytest</a> and <a href="https://pypi.org/project/pytest-cov/">pytest-cov</a>.
 - Code regularly audited with several quality, style and security <a href="https://github.com/rfc-st/humble/?tab=readme-ov-file#quality-style-and-security-tools" target="_blank">tools</a>.<br />
 - Tested, one by one, on thousands of URLs.
-- Tested on Docker 26.1, Kali Linux 2021.1, macOS 14.2.1 and Windows 10 20H2.
+- First tested on Docker 26.1, Kali Linux 2021.1, macOS 14.2.1 and Windows 10 20H2.
 - <a href="https://github.com/rfc-st/humble/blob/master/additional/fingerprint.txt" target="_blank">Almost</a> all the <a href="https://github.com/rfc-st/humble/blob/master/additional/owasp_best_practices.txt" target="_blank">code</a> available under one of the most permissive licenses: <a href="https://github.com/rfc-st/humble/blob/master/LICENSE" target="_blank">MIT</a>.
 - Developed in my spare time over the last six years; feel free to integrate it into your projects. <b>No strings attached!</b>.
-- And <a href="https://github.com/rfc-st/humble#features" target="_blank">more</a>!.
+- And <a href="https://github.com/rfc-st/humble#features" target="_blank">more</a>!
 
 ## How can I test it?
 - Start by taking a look at its <a href="https://github.com/rfc-st/humble/" target="_blank">repository</a>.
@@ -60,7 +60,7 @@ Rafa *'Bluesman'* Faura Cucalón; you can read about me on <a href="https://www.
 - Follow a real analysis, explained section by section, in <a href="https://humble.readthedocs.io/en/latest/first_analysis.html" target="_blank">Your First Analysis</a>.
 - Then, if you think it could be useful, <a href="https://github.com/rfc-st/humble/?tab=readme-ov-file#unit-tests" target="_blank">run</a> the <a href="https://humble.readthedocs.io/en/latest/unit_tests.html" target="_blank">unit tests</a> to check compatibility with your environment.
 
-Whatever you decide about **humble.py**, thank you for your time!.
+Whatever you decide about **humble.py**, thank you for your time!
 
 ## Notes
 About <a href="https://github.com/nocomplexity/codeaudit" target="_blank">codeaudit</a>, <a href="https://github.com/opengrep/opengrep" target="_blank">opengrep</a>, <a href="https://marketplace.visualstudio.com/items?itemName=sourcery.sourcery" target="_blank">Sourcery</a> and <a href="https://github.com/jendrikseipp/vulture" target="_blank">vulture</a> checks:
@@ -75,9 +75,9 @@ Inline comments are used to suppress certain tool-generated checks; the docstrin
 In the file <a href="https://github.com/rfc-st/humble/blob/master/pyproject.toml">pyproject.toml</a> you can review the specific exceptions to the ruff <a href="https://docs.astral.sh/ruff/rules/">rules</a> along with the reasons for doing so.
 
 ## Last but not least
-For those who maintain some essential tools for developing and testing **humble.py**, and to everyone who has contributed ideas, suggestions, or reported bugs: <a href="https://github.com/rfc-st/humble/?tab=readme-ov-file#acknowledgements" target="_blank">thank you</a>!.
+To those who maintain some essential tools for developing and testing **humble.py**, and to everyone who has contributed ideas, suggestions, or reported bugs: <a href="https://github.com/rfc-st/humble/?tab=readme-ov-file#acknowledgements" target="_blank">thank you</a>!
 
-And a special greeting to Alba, Aleix, Alejandro (x3), Álvaro, Ana, Carlos (x3), David (x3), Eduardo, Eloy, Fernando, Gabriel, Íñigo, Joanna, Juan Carlos, Juán, Julián, Julio, Iván, Lourdes, Luis Joaquín, María Antonia, Marta, Miguel, Miguel Ángel (x2), Montse, Naiara, Pablo, Sergio, Ricardo, and Rubén!.
+And a special greeting to Alba, Aleix, Alejandro (x3), Álvaro, Ana, Carlos (x3), David (x3), Eduardo, Eloy, Fernando, Gabriel, Íñigo, Joanna, Juan Carlos, Juan, Julián, Julio, Iván, Lourdes, Luis Joaquín, María Antonia, Marta, Miguel, Miguel Ángel (x2), Montse, Naiara, Pablo, Sergio, Ricardo, and Rubén!
 <br />
 <br />
 <aside class="md-source-file">

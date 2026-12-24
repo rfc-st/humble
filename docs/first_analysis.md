@@ -34,7 +34,7 @@ https://github.com/rfc-st/humble | v.2026-12-22
  Final URL  : https://www.google.com/ (1 redirect)
  Final IP   : 142.251.152.119
  Final Code : 200
- Note       : The final URL redirect was analyzed; use the '-df' parameter to change this behavior.
+ Note       : The last URL of the redirect chain was analyzed; use the '-df' parameter to change this behavior.
  File       : humble_https_google.com_20261222_213444_en.txt
 ```
 
@@ -138,7 +138,7 @@ https://github.com/rfc-st/humble | v.2026-12-22
 
 - **What it checks**: whether the response includes the security headers of <a href="https://github.com/rfc-st/humble/blob/master/additional/missing.txt" target="_blank">this list</a>.
 - **What it shows**: each missing header, a one-line description of what it does and a reference to learn more about it.
-- **Why it matters**: each entry is a protection the site is not using. They do not all weigh the same: `Content-Security-Policy` is the main defense against Cross Site Scripting, and it is missing here because the site sends `Content-Security-Policy-Report-Only`, which reports violations without blocking them. The `-g` parameter prints guidelines to enable these headers on popular frameworks, servers and services.
+- **Why it matters**: each entry is a protection the site is not using. They do not all weigh the same: `Content-Security-Policy` is the main defense against Cross-Site Scripting (XSS), and it is missing here because the site sends `Content-Security-Policy-Report-Only`, which reports violations without blocking them. The `-g` parameter prints guidelines to enable these headers on popular frameworks, servers and services.
 
 ## 3. Fingerprint HTTP Response Headers
 
@@ -271,8 +271,8 @@ https://github.com/rfc-st/humble | v.2026-12-22
     | A | None of the above, but one or more empty headers (section 5). |
     | A+ | None of the above, and no empty headers either. |
 
-- **What it shows**: the time taken, the totals of each section and, in parentheses, the change since the previous analysis of the same URL (`First Analysis` if there is none): `humble` saves each analysis in the file `analysis_h.txt`. `Findings to review` adds up the four kinds of findings (9 + 1 + 9 + 0 = 19). The last lines explain the symbols used in the analysis.
-- **Why it matters**: the totals let you measure progress from one analysis to the next, and the grade tells you where to start. This analysis gets a D because of section 4: once those nine findings were solved, the nine missing headers would make it a C. The `-grd` parameter prints these checks along with advice to improve the grade.
+- **What it shows**: the time taken, the totals of each section and, in parentheses, the change since the previous analysis of the same URL (`First Analysis` if there is none): `humble` saves each analysis in the file `analysis_h.txt`. `Findings to review` adds up the four kinds of findings (9 + 1 + 8 + 0 = 18). The last lines explain the symbols used in the analysis.
+- **Why it matters**: the totals let you measure progress from one analysis to the next, and the grade tells you where to start. This analysis gets a D because of section 4: once those eight findings were solved, the nine missing headers would make it a C. The `-grd` parameter prints these checks along with advice to improve the grade.
 
 ## What next?
 
