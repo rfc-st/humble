@@ -571,7 +571,7 @@
  Content-Security-Policy-Report-Only (Cabecera ignorada)
 
 [icsiroi]
- Define 'report-to' para informar de incumplimientos de la política.
+ Sin la directiva 'report-to' no se informa de ningún incumplimiento.
  Ref: https://mdn.io/Content-Security-Policy-Report-Only
 
 [icspmeta_d]
@@ -1448,7 +1448,7 @@ Cabeceras de respuesta HTTP
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
 
 [icsig]
- 'strict-dynamic' requiere un hash/nonce; sin ellos los navegadores bloquean todos los scripts.
+ 'strict-dynamic' sin un nonce o hash bloquea los scripts en navegadores CSP3.
  Ref: https://content-security-policy.com/strict-dynamic/
 
 [icskq_s]

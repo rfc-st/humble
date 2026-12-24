@@ -570,7 +570,7 @@
  Content-Security-Policy-Report-Only (Ignored Header)
 
 [icsiroi]
- Define 'report-to' so that policy violations are reported.
+ Without the 'report-to' directive no violation is reported.
  Ref: https://mdn.io/Content-Security-Policy-Report-Only
 
 [icspmeta_d]
@@ -1447,7 +1447,7 @@ HTTP Response Headers
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
 
 [icsig]
- 'strict-dynamic' requires a hash/nonce; without them browsers block every script.
+ 'strict-dynamic' without a nonce or hash blocks scripts in CSP3 browsers.
  Ref: https://content-security-policy.com/strict-dynamic/
 
 [icskq_s]

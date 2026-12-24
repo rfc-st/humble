@@ -78,7 +78,7 @@ Reference/Status/", "https://raw.githubusercontent.com/rfc-st/humble/master/\
 humble.py", "https://github.com/rfc-st/humble")
 DATE_FORMAT = "%Y/%m/%d - %H:%M:%S"
 current_time = datetime.now().astimezone().strftime(DATE_FORMAT)
-local_version = date.fromisoformat("2026-12-23")
+local_version = date.fromisoformat("2026-12-24")
 BANNER_VERSION = f"{URL_LIST[4]} | v.{local_version}"
 
 # Files, path resolution and system directories
@@ -1406,7 +1406,7 @@ def csp_ro_check_values(csp_ro_header):
     if matches_csp_ro := sorted(csp_ro_dirs.intersection(t_csp_ro_dep)):
         print_matched_details("[icsiro_d]", "[icsi_d_s]", ", ".join(
             f"'{x}'" for x in matches_csp_ro), "[icsiro_d_r]")
-    if "report-to" not in csp_ro_dirs:
+    if csp_ro_dirs.isdisjoint(("report-to", "report-uri")):
         print_details("[icsiroi_d]", "[icsiroi]", "d")
 
 

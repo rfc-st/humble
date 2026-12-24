@@ -282,8 +282,9 @@ TEST_CFGS = {
     "test_help": (["-h"], "want to contribute?"),
     "test_all_headers": (["-u", TEST_URLS[2], "-if", PATHS["ALL_HEADERS"]],
                          "Input "),
-    "test_unsafe_all_headers": (["-u", TEST_URLS[3], "-if",
-                                 PATHS["ALL_HEADERS"]], "Ignored Header"),
+    "test_unsafe_all_headers": (
+        ["-u", TEST_URLS[3], "-if", PATHS["ALL_HEADERS"]],
+        "Content-Security-Policy-Report-Only (Ignored Header)"),
     "test_grade_perfect_headers": (["-u", TEST_URLS[4], "-if",
                                     PATHS["PERFECT_GRADE"]], "A+ ("),
     "test_grade_a_headers": (["-u", TEST_URLS[4], "-if", PATHS["GRADE_A"]],
@@ -1423,7 +1424,7 @@ def test_csp_report_only():
         check=False,
     )
     output = result.stdout + result.stderr
-    assert "Content-Security-Policy-Report-Only (Ignored Header)" in output
+    assert "Content-Security-Policy-Report-Only (Ignored Header)" not in output
     assert "'report-uri'" in output
     assert "'plugin-types'" not in output
     assert "'sandbox'" not in output
@@ -2051,7 +2052,7 @@ def cleanup_analysis_history():
         fsync(original_file.fileno())
 
 
-local_version = date.fromisoformat("2026-12-23")
+local_version = date.fromisoformat("2026-12-24")
 parser = ArgumentParser(
     formatter_class=lambda prog: RawDescriptionHelpFormatter(
         prog, max_help_position=34,

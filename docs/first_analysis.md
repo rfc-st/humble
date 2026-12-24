@@ -174,10 +174,6 @@ https://github.com/rfc-st/humble | v.2026-12-22
  Avoid deprecated or ignored directives: 'report-uri'
  Ref: https://mdn.io/Content-Security-Policy-Report-Only
 
- Content-Security-Policy-Report-Only (Ignored Header)
- Define 'report-to' so that policy violations are reported.
- Ref: https://mdn.io/Content-Security-Policy-Report-Only
-
  Expires (Ignored Header)
  This header is ignored when "Cache-Control" includes 'max-age' or 's-maxage'.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Expires
@@ -253,9 +249,9 @@ https://github.com/rfc-st/humble | v.2026-12-22
 
  Missing headers:               9 (No changes)
  Fingerprint headers:           1 (No changes)
- Deprecated/Insecure headers:   9 (No changes)
+ Deprecated/Insecure headers:   8 (No changes)
  Empty headers:                 0 (No changes)
- Findings to review:           19 (No changes)
+ Findings to review:           18 (No changes)
 
  Analysis Grade:               D (Review 'Deprecated/Insecure headers')
 
@@ -294,6 +290,6 @@ And a last piece of advice: do not get obsessed with the grade. Keep a security 
 <aside class="md-source-file">
 <span class="md-source-file__fact">
 Last updated on
-<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime"><em>December 23, 2026</em></span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime"><em>December 24, 2026</em></span>
 </span>
 </aside>
