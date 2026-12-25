@@ -775,6 +775,9 @@
 [icskq_h]
  Content-Security-Policy (Unquoted Keywords)
 
+[icssc_h]
+ Content-Security-Policy (Missing Semicolon)
+
 [icsn_h]
  Content-Security-Policy (Incorrect Values)
 
@@ -1458,6 +1461,13 @@ HTTP Response Headers
 
 [icskq]
  Ref: https://www.w3.org/TR/CSP3/#grammardef-keyword-source
+
+[icssc_s]
+ Missing ';' before these directives, which are not applied: 
+
+[icssc]
+ Browsers read them as sources of the directive that precedes them.
+ Ref: https://www.w3.org/TR/CSP3/#parse-serialized-policy
 
 [icsn]
  '=' could be an incorrect value in the definition of this header.
@@ -2620,6 +2630,9 @@ Generator
 
 [test_csp_bypasses_eval]
  verify 'Content-Security-Policy' bypasses honor 'unsafe-eval', the 'default-src' fallback and 'strict-dynamic'.
+
+[test_csp_semicolon]
+ verify 'Content-Security-Policy' directives used as values, due to a missing ';', are reported.
 
 [test_detailed_analysis]
  verify the completion of a detailed analysis.

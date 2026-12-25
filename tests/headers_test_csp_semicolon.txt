@@ -1,0 +1,4 @@
+HTTP/2 200
+date: Fri, 25 Dec 2026 18:00:00 GMT
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self' Upgrade-Insecure-Requests; script-src 'self' https://object-src.example.com object-src 'none'; connect-src https://api.example.com/report-uri block-all-mixed-content; base-uri 'none'; frame-ancestors 'none'; form-action 'self', default-src 'self'; img-src 'self';, script-src 'self'

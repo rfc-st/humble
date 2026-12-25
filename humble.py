@@ -41,7 +41,7 @@ from functools import partial
 from html import escape
 from io import StringIO
 from ipaddress import ip_address
-from itertools import chain, islice, takewhile
+from itertools import chain, islice, pairwise, takewhile
 from json import dump, dumps, load
 from os import environ
 from pathlib import Path
@@ -1154,6 +1154,7 @@ def csp_analyze_content(csp_h, csp_dirs_vals, csp_dirs):
     csp_check_insecure(csp_dirs_vals)
     csp_check_eval(csp_dirs_vals)
     csp_check_inline(csp_dirs_vals)
+    csp_check_semicolon(csp_dirs_vals)
 
 
 def csp_check_values(csp_h, csp_dirs, csp_values):
@@ -1174,6 +1175,21 @@ def csp_check_values(csp_h, csp_dirs, csp_values):
     csp_check_hashes(csp_h)
     csp_check_nonces(csp_h)
     csp_check_ip(csp_h)
+
+
+def csp_check_semicolon(csp_dirs_vals):
+    """`Content-Security-Policy` header check related to a missing semicolon.
+
+    A directive name among the values of another directive lacks the ';' before
+    it. The one that follows a comma starts another policy and is not reported.
+    """
+    known_dirs = {*t_csp_dirs, *t_csp_dep}
+    if misplaced := sorted({
+            value for directive in csp_dirs_vals
+            for previous, value in pairwise(directive)
+            if value in known_dirs and not previous.endswith(",")}):
+        print_matched_details("[icssc_h]", "[icssc_s]", ", ".join(
+            f"'{value}'" for value in misplaced), "[icssc]", 2)
 
 
 def csp_check_ignored(csp_header):

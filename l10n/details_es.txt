@@ -776,6 +776,9 @@
 [icskq_h]
  Content-Security-Policy (Palabras clave sin comillas)
 
+[icssc_h]
+ Content-Security-Policy (Punto y coma ausente)
+
 [icsn_h]
  Content-Security-Policy (Valores incorrectos)
 
@@ -1459,6 +1462,13 @@ Cabeceras de respuesta HTTP
 
 [icskq]
  Ref: https://www.w3.org/TR/CSP3/#grammardef-keyword-source
+
+[icssc_s]
+ Falta un ';' antes de estas directivas, que no se aplican: 
+
+[icssc]
+ Los navegadores las leen como orígenes de la directiva que las precede.
+ Ref: https://www.w3.org/TR/CSP3/#parse-serialized-policy
 
 [icsn]
  '=', en el contexto de esta cabecera, puede ser un valor incorrecto.
@@ -2597,6 +2607,9 @@ Generador
 
 [test_csp_bypasses_eval]
  verifica que las evasiones de 'Content-Security-Policy' respeten 'unsafe-eval', el respaldo de 'default-src' y 'strict-dynamic'.
+
+[test_csp_semicolon]
+ verifica que se informen las directivas de 'Content-Security-Policy' usadas como valores por faltar un ';'.
 
 [test_detailed_analysis]
  verifica que un análisis detallado finalice correctamente.

@@ -90,7 +90,7 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_permissions_features]",
                  "[test_history_input_errors]", "[test_request_timeout]",
                  "[test_export_html_titles]", "[test_csp_bypasses]",
-                 "[test_csp_bypasses_eval]"]
+                 "[test_csp_bypasses_eval]", "[test_csp_semicolon]"]
 HUMBLE_TESTS_DIR = Path(__file__).parent
 HUMBLE_TEMP_HISTORY = HUMBLE_TESTS_DIR / "analysis_h.txt"
 HUMBLE_TEMP_PREFIX = "humble_"
@@ -120,6 +120,7 @@ HUMBLE_TEST_FILES = {
     "CSP_HEX_NONCE": "headers_test_csp_hex_nonce.txt",
     "CSP_STRICT_DYNAMIC": "headers_test_csp_strict_dynamic.txt",
     "CSP_KEYWORDS": "headers_test_csp_keywords.txt",
+    "CSP_SEMICOLON": "headers_test_csp_semicolon.txt",
     "CSP_TOKENS": "headers_test_csp_tokens.txt",
     "CORS_ORIGIN": "headers_test_cors_origin.txt",
     "CSP_UNSAFE_INLINE": "headers_test_csp_unsafe_inline.txt",
@@ -1333,6 +1334,32 @@ def test_csp_keywords():
     assert "'self', 'strict-dynamic'" in output
     assert "(Unknown Directive)" not in output
     assert "('default-src' Directive Missing)" not in output
+
+
+def test_csp_semicolon():
+    """Verify directive names used as values are reported.
+
+    Those directives lack the ';' before them, so they are not applied: none
+    of their own findings is printed. Hosts and paths that only contain a
+    directive name are not reported, nor are the directives that follow a
+    comma, as they start another policy.
+    """
+    result = subprocess.run(
+        [sys.executable, HUMBLE_MAIN_FILE, "-u", TEST_URLS[2], "-if",
+         PATHS["CSP_SEMICOLON"]],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = result.stdout + result.stderr
+    assert "(Missing Semicolon)" in output
+    assert ("'block-all-mixed-content', 'object-src', "
+            "'upgrade-insecure-requests'\n") in output
+    assert "(Deprecated Directives)" not in output
+    assert "(Unsafe Directive)" not in output
 
 
 def test_csp_base64url_nonce(tmp_path):
