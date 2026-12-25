@@ -2023,6 +2023,13 @@ def print_present(header, short_d, long_d, id_mode, num_lines=None):
         print_details(short_d, long_d, id_mode, num_lines)
 
 
+def print_meta_ignored(header, short_d, long_d):
+    """Report a header that browsers ignore in a `<meta http-equiv>` tag."""
+    if header not in skip_set and any(
+            name.casefold() == header for name, _ in http_equiv or ()):
+        print_details(short_d, long_d, "d")
+
+
 def print_header(header):
     """Print the header name."""
     print(f" {header}" if args.output else f"{STYLE[1]} {header}")
@@ -5632,9 +5639,8 @@ if http_equiv:
 if header_eligible("content-security-policy-report-only"):
     csp_ro_check_values(headers_l["content-security-policy-report-only"])
 
-if http_equiv and any(name.casefold() == "content-security-policy-report-only"
-                      for name, _ in http_equiv):
-    print_details("[icsirometa_d]", "[icsirometa]", "d")
+print_meta_ignored("content-security-policy-report-only", "[icsirometa_d]",
+                   "[icsirometa]")
 
 if header_eligible("content-type"):
     ctype_check_values(headers_l["content-type"].casefold())
@@ -5819,6 +5825,9 @@ if header_eligible("strict-transport-security"):
     else:
         sts_check_values(sts_header, sts_age, unsafe_scheme)
 
+# https://www.rfc-editor.org/rfc/rfc6797.html#section-8.5
+print_meta_ignored("strict-transport-security", "[istsmeta_h]", "[istsmeta]")
+
 if header_eligible("supports-loading-mode"):
     support_mode_check_values(headers_l["supports-loading-mode"],
                               unsafe_scheme)
@@ -5891,6 +5900,9 @@ if header_eligible("x-frame-options"):
         print_details("[ixfod_h]", "[ixfod]", "m")
     if xfo_header.upper() not in t_xfo_dir:
         print_details("[ixfoi_h]", "[ixfodi]", "m")
+
+# https://www.rfc-editor.org/rfc/rfc7034.html#section-4
+print_meta_ignored("x-frame-options", "[ixfometa_h]", "[ixfometa]")
 
 print_present("x-pad", "[ixpad_h]", "[ixpad]", "d")
 

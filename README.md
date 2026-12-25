@@ -85,7 +85,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 :heavy_check_mark: Covers 66 [enabled](#checks) security-related HTTP response headers.<br />
 :heavy_check_mark: 15 [checks](#checks) for missing security-related HTTP response headers (the ones I consider essential).<br />
 :heavy_check_mark: 1294 [checks](#checks) for fingerprinting through HTTP response headers.<br />
-:heavy_check_mark: 190 [checks](#checks) for deprecated HTTP response headers/protocols or with insecure/wrong values.<br />
+:heavy_check_mark: 192 [checks](#checks) for deprecated HTTP response headers/protocols or with insecure/wrong values.<br />
 :heavy_check_mark: 33 [checks](https://github.com/rfc-st/humble/blob/master/additional/insecure.txt#L57-L89) related to Content Security Policy [Level 3](https://www.w3.org/TR/CSP3/).<br />
 :heavy_check_mark: Can check for compliance with the OWASP <a href="https://secure-headers-project.owasp.org/best-practices/#configuration-proposal" target="_blank">Secure Headers Project</a> Best Practices.<br />
 :heavy_check_mark: Can exclude specific HTTP response headers from the analysis.<br />

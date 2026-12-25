@@ -170,6 +170,7 @@ Strict-Dynamic: Incorrect Header
 Strict-Transport-Security: Disabled Header
 Strict-Transport-Security: Duplicated Values
 Strict-Transport-Security: Ignored Header
+Strict-Transport-Security: Ignored Header - Response body
 Strict-Transport-Security: Recommended Values
 Strict-Transport-Security: Required Values
 Supports-Loading-Mode: Ignored Header
@@ -196,6 +197,7 @@ X-DNS-Prefetch-Control: Potentially Unsafe Header
 X-Download-Options: Deprecated Header
 X-Frame-Options: Deprecated Values
 X-Frame-Options: Duplicated Values
+X-Frame-Options: Ignored Header - Response body
 X-Frame-Options: Incorrect Values
 X-Pad: Deprecated Header
 X-Permitted-Cross-Domain-Policies: Duplicated Values

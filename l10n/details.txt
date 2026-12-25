@@ -970,6 +970,9 @@
 [ihsts_h]
  Strict-Transport-Security (Ignored Header)
 
+[istsmeta_h]
+ Strict-Transport-Security (Ignored Header - Response body)
+
 [itao_h]
  Timing-Allow-Origin (Potentially Unsafe Header)
 
@@ -1020,6 +1023,9 @@
 
 [ixfoi_h]
  X-Frame-Options (Incorrect Values)
+
+[ixfometa_h]
+ X-Frame-Options (Ignored Header - Response body)
 
 [ixpad_h]
  X-Pad (Deprecated Header)
@@ -1758,6 +1764,10 @@ HTTP Response Headers
  This header is ignored by the browser when accessing via HTTP.
  Ref: https://mdn.io/Strict-Transport-Security
 
+[istsmeta]
+ Not supported in the response body; send it as an HTTP response header.
+ Ref: https://www.rfc-editor.org/rfc/rfc6797.html#section-8.5
+
 [ihbas]
  The 'Basic' HTTP authentication scheme sends base64-encoded credentials, without encrypting them.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication
@@ -1838,6 +1848,10 @@ HTTP Response Headers
  The only values allowed for this header are 'DENY' or 'SAMEORIGIN'.
  Advice: Replace this header with the CSP 'frame-ancestors' directive.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
+
+[ixfometa]
+ Not supported in the response body; send it as an HTTP response header.
+ Ref: https://www.rfc-editor.org/rfc/rfc7034.html#section-4
 
 [ixpad]
  This header is deprecated since 2008.
@@ -2903,6 +2917,9 @@ Generator
 
 [test_meta_values]
  verify the 'Content-Type' and 'X-UA-Compatible' checks related to the response body.
+
+[test_meta_ignored]
+ verify the headers that browsers ignore in the response body are reported, unless skipped.
 
 [test_brief_findings]
  verify a brief analysis reports findings without their details.

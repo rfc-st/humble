@@ -90,7 +90,8 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_permissions_features]",
                  "[test_history_input_errors]", "[test_request_timeout]",
                  "[test_export_html_titles]", "[test_csp_bypasses]",
-                 "[test_csp_bypasses_eval]", "[test_csp_semicolon]"]
+                 "[test_csp_bypasses_eval]", "[test_csp_semicolon]",
+                 "[test_meta_ignored]"]
 HUMBLE_TESTS_DIR = Path(__file__).parent
 HUMBLE_TEMP_HISTORY = HUMBLE_TESTS_DIR / "analysis_h.txt"
 HUMBLE_TEMP_PREFIX = "humble_"
@@ -189,6 +190,8 @@ META_BODY = (
     b'<meta http-equiv="Content-Security-Policy-Report-Only" '
     b'content="default-src *">'
     b'<meta http-equiv="Content-Type" content="text/html; charset=latin1">'
+    b'<meta http-equiv="Strict-Transport-Security" content="max-age=31536000">'
+    b'<meta http-equiv="X-Frame-Options" content="DENY">'
     b'<meta http-equiv="X-UA-Compatible" content="IE=7"></head></html>'
 )
 
@@ -2036,6 +2039,39 @@ def test_meta_values():
     output = result.stdout + result.stderr
     assert "Content-Type (Incorrect Value - Response body)" in output
     assert "X-UA-Compatible (Incorrect Value - Response body)" in output
+
+
+def test_meta_ignored():
+    """Verify the headers that browsers ignore in the response body.
+
+    They are not reported when skipped via the '-s' option.
+    """
+    result = subprocess.run(
+        [sys.executable, HUMBLE_MAIN_FILE, "-u",
+         f"{LOCAL_SERVER_URL}/meta/200"],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = result.stdout + result.stderr
+    assert "Strict-Transport-Security (Ignored Header - Response" in output
+    assert "X-Frame-Options (Ignored Header - Response body)" in output
+    result = subprocess.run(
+        [sys.executable, HUMBLE_MAIN_FILE, "-u",
+         f"{LOCAL_SERVER_URL}/meta/200", "-s", "X-Frame-Options"],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = result.stdout + result.stderr
+    assert "Strict-Transport-Security (Ignored Header - Response" in output
+    assert "X-Frame-Options (Ignored Header - Response body)" not in output
 
 
 def test_brief_findings():

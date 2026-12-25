@@ -971,6 +971,9 @@
 [ihsts_h]
  Strict-Transport-Security (Cabecera ignorada)
 
+[istsmeta_h]
+ Strict-Transport-Security (Cabecera ignorada - Cuerpo de la respuesta)
+
 [itao_h]
  Timing-Allow-Origin (Cabecera potencialmente insegura)
 
@@ -1021,6 +1024,9 @@
 
 [ixfoi_h]
  X-Frame-Options (Valores incorrectos)
+
+[ixfometa_h]
+ X-Frame-Options (Cabecera ignorada - Cuerpo de la respuesta)
 
 [ixpad_h]
  X-Pad (Cabecera obsoleta)
@@ -1759,6 +1765,10 @@ Cabeceras de respuesta HTTP
  Al acceder mediante HTTP los navegadores ignoran esta cabecera.
  Ref: https://mdn.io/Strict-Transport-Security
 
+[istsmeta]
+ No se admite en el cuerpo de la respuesta; envíala como cabecera de respuesta HTTP.
+ Ref: https://www.rfc-editor.org/rfc/rfc6797.html#section-8.5
+
 [ihbas]
  La autenticación HTTP 'Basic' transmite credenciales codificadas en base64, sin cifrarlas.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication
@@ -1839,6 +1849,10 @@ Cabeceras de respuesta HTTP
  Los únicos valores permitidos en esta cabecera son 'DENY' o 'SAMEORIGIN'.
  Consejo: sustituye esta cabecera por la directiva 'frame-ancestors' de CSP.
  Ref: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
+
+[ixfometa]
+ No se admite en el cuerpo de la respuesta; envíala como cabecera de respuesta HTTP.
+ Ref: https://www.rfc-editor.org/rfc/rfc7034.html#section-4
 
 [ixpad]
  Esta cabecera está obsoleta desde 2008.
@@ -2880,6 +2894,9 @@ Generador
 
 [test_meta_values]
  verifica las comprobaciones de 'Content-Type' y 'X-UA-Compatible' relacionadas con el cuerpo de la respuesta.
+
+[test_meta_ignored]
+ verifica que se informen las cabeceras que los navegadores ignoran en el cuerpo de la respuesta, salvo las excluidas.
 
 [test_brief_findings]
  verifica que un análisis breve informe de los hallazgos sin sus detalles.
