@@ -23,7 +23,8 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-# Certain content of this file has been made possible by:
+# All the host names in this file come from the sources below, each under its
+# own license; 'humble' only selected, merged and sorted them:
 #
 # Google CSP Evaluator (Apache License 2.0, Copyright 2016 Google Inc.)
 # https://github.com/google/csp-evaluator/tree/master/allowlist_bypasses/json
@@ -33,8 +34,9 @@
 # https://github.com/ACK-J/CSP-B-Gone/blob/main/data.tsv
 # https://github.com/ACK-J/CSP-B-Gone/blob/main/LICENSE
 #
-# Only the host names of both sources are included. The ones of 'CSP B Gone'
-# already listed under 'Google CSP Evaluator' are omitted.
+# Only the host names of both sources are included. The 'Flash' list of
+# 'Google CSP Evaluator' is left out, and so are the ones of 'CSP B Gone'
+# already listed under 'Google CSP Evaluator'.
 
 [Google CSP Evaluator: AngularJS]
 96fe3ee995e96e922b6b-d10c35bd0a0de2c718b252bc575fdb73.ssl.cf1.rackcdn.com
