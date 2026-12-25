@@ -76,6 +76,7 @@ Content-Security-Policy: Incorrect Nonce
 Content-Security-Policy: Incorrect Values
 Content-Security-Policy: Insecure Schemes
 Content-Security-Policy: IP detected
+Content-Security-Policy: Known Bypasses
 Content-Security-Policy: No Valid Directives
 Content-Security-Policy: Too Permissive Sources
 Content-Security-Policy: Unknown Directive

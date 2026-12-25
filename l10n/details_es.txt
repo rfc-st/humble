@@ -788,6 +788,9 @@
 [icsw_h]
  Content-Security-Policy (Orígenes demasiado permisivos)
 
+[icsby_h]
+ Content-Security-Policy (Evasiones conocidas)
+
 [icsu_h]
  Content-Security-Policy (Funcionalidad insegura)
 
@@ -1471,6 +1474,9 @@ Cabeceras de respuesta HTTP
 [icsw]
  Y limita orígenes permisivos: 
 
+[icsby]
+ Y evita orígenes con evasiones conocidas: 
+
 [icsu]
  Evita 'unsafe-hashes' y traslada toda su lógica a un fichero JavaScript.
  Ref: https://content-security-policy.com/unsafe-hashes/
@@ -1577,6 +1583,11 @@ Cabeceras de respuesta HTTP
 
 [icsw_b]
  Ref: https://content-security-policy.com/
+
+[icsby_b]
+ Alojan endpoints JSONP o librerías AngularJS que permiten ejecutar scripts pese a la política.
+ Utiliza nonces o hashes con 'strict-dynamic' en lugar de listas de hosts permitidos.
+ Ref: https://web.dev/articles/strict-csp
 
 [iprag]
  Esta cabecera está obsoleta.
@@ -2580,6 +2591,12 @@ Generador
 
 [test_csp_unsafe_inline]
  verifica que 'unsafe-inline' se informe solo si la cabecera 'Content-Security-Policy' no incluye nonces ni hashes.
+
+[test_csp_bypasses]
+ verifica que se informen los orígenes con evasiones conocidas en la directiva de scripts de 'Content-Security-Policy'.
+
+[test_csp_bypasses_eval]
+ verifica que las evasiones de 'Content-Security-Policy' respeten 'unsafe-eval', el respaldo de 'default-src' y 'strict-dynamic'.
 
 [test_detailed_analysis]
  verifica que un análisis detallado finalice correctamente.

@@ -1,0 +1,4 @@
+HTTP/2 200
+date: Fri, 25 Dec 2026 17:00:00 GMT
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://*.googleapis.com https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js https://www.googletagmanager.com https://static.example.com; connect-src https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'

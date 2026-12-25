@@ -24,9 +24,9 @@
 # SOFTWARE.
 
 # Certain content of this file has been made possible by:
-#
-# OWASP Secure Headers Project
-# https://github.com/OWASP/www-project-secure-headers/blob/master/LICENSE.txt
+# OWASP Secure Headers Project (Apache License 2.0)
+# https://github.com/OWASP/secure-headers-project/blob/master/mainsite/03_best_practices.md
+# https://github.com/OWASP/secure-headers-project/blob/master/LICENSE.txt
 
 $WSEP (IBM WebSphere Application Server)
 Akamai-Cache-Status (Akamai Edge)

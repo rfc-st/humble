@@ -89,7 +89,8 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_meta_values]", "[test_brief_findings]",
                  "[test_permissions_features]",
                  "[test_history_input_errors]", "[test_request_timeout]",
-                 "[test_export_html_titles]"]
+                 "[test_export_html_titles]", "[test_csp_bypasses]",
+                 "[test_csp_bypasses_eval]"]
 HUMBLE_TESTS_DIR = Path(__file__).parent
 HUMBLE_TEMP_HISTORY = HUMBLE_TESTS_DIR / "analysis_h.txt"
 HUMBLE_TEMP_PREFIX = "humble_"
@@ -113,6 +114,8 @@ HUMBLE_TEST_FILES = {
     "COOKIE_PARTITIONED": "headers_test_cookie_partitioned.txt",
     "CSP_BASE64_NONCE": "headers_test_csp_base64_nonce.txt",
     "CSP_BASE64URL_NONCE": "headers_test_csp_base64url_nonce.txt",
+    "CSP_BYPASSES": "headers_test_csp_bypasses.txt",
+    "CSP_BYPASSES_EVAL": "headers_test_csp_bypasses_eval.txt",
     "CSP_HASH": "headers_test_csp_hash.txt",
     "CSP_HEX_NONCE": "headers_test_csp_hex_nonce.txt",
     "CSP_STRICT_DYNAMIC": "headers_test_csp_strict_dynamic.txt",
@@ -1372,6 +1375,71 @@ def test_csp_base64url_nonce(tmp_path):
     assert "(Unsafe Nonce)" not in output
 
 
+def test_csp_bypasses():
+    """Verify the script sources with known bypasses are reported.
+
+    An exact and a wildcard host of 'script-src' are; a source with a path, a
+    host that needs 'unsafe-eval', an unlisted one and the one of
+    'connect-src' are not.
+    """
+    result = subprocess.run(
+        [sys.executable, HUMBLE_MAIN_FILE, "-u", TEST_URLS[2], "-if",
+         PATHS["CSP_BYPASSES"]],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = result.stdout + result.stderr
+    assert "(Known Bypasses)" in output
+    assert ("'https://*.googleapis.com', "
+            "'https://cdnjs.cloudflare.com'\n") in output
+    assert "jquery.min.js'" not in output
+    assert "'https://www.googletagmanager.com'" not in output
+
+
+def test_csp_bypasses_eval(tmp_path):
+    """Verify the scope of the known bypasses of 'Content-Security-Policy'.
+
+    A host that needs 'unsafe-eval' is reported with it, also in 'default-src'
+    when 'script-src' is missing; with 'strict-dynamic' nothing is reported.
+    """
+    result = subprocess.run(
+        [sys.executable, HUMBLE_MAIN_FILE, "-u", TEST_URLS[2], "-if",
+         PATHS["CSP_BYPASSES_EVAL"]],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = result.stdout + result.stderr
+    assert "(Known Bypasses)" in output
+    assert "'https://www.googletagmanager.com'\n" in output
+    strict_input = tmp_path / "headers_test_csp_bypasses_strict.txt"
+    strict_input.write_text(
+        "HTTP/2 200\ncontent-security-policy: script-src "
+        "'nonce-f_NFD3FHL4xcol-s11ViqzDJTSIjTTOt' 'strict-dynamic' "
+        "https://cdnjs.cloudflare.com\n",
+        encoding="utf-8",
+    )
+    result = subprocess.run(
+        [sys.executable, HUMBLE_MAIN_FILE, "-u", TEST_URLS[2], "-if",
+         str(strict_input)],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = result.stdout + result.stderr
+    assert "(Known Bypasses)" not in output
+
+
 def get_response_info(insecure_hops, capsys):
     """Print the response info with `insecure_hops` hops and return it."""
     humble_module.insecure_hops = insecure_hops
@@ -2052,7 +2120,7 @@ def cleanup_analysis_history():
         fsync(original_file.fileno())
 
 
-local_version = date.fromisoformat("2026-12-24")
+local_version = date.fromisoformat("2026-12-25")
 parser = ArgumentParser(
     formatter_class=lambda prog: RawDescriptionHelpFormatter(
         prog, max_help_position=34,

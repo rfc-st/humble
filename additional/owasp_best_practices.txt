@@ -1,8 +1,8 @@
-# OWASP Secure Headers Project - Best Practices
-# https://owasp.github.io/www-project-secure-headers/best-practices/#configuration-proposal
+# OWASP Secure Headers Project - Best Practices (Apache License 2.0)
+# https://github.com/OWASP/secure-headers-project/blob/master/mainsite/03_best_practices.md#configuration-proposal
+# https://github.com/OWASP/secure-headers-project/blob/master/LICENSE.txt
+#
 # Note: 'interest-cohort=()' is omitted from 'Permissions-Policy' (deprecated).
-# Apache License 2.0
-# https://github.com/OWASP/www-project-secure-headers/blob/master/LICENSE.txt
 
 Cache-Control: no-store, max-age=0
 Clear-Site-Data: "cache","cookies","storage"

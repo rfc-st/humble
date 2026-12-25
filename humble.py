@@ -78,7 +78,7 @@ Reference/Status/", "https://raw.githubusercontent.com/rfc-st/humble/master/\
 humble.py", "https://github.com/rfc-st/humble")
 DATE_FORMAT = "%Y/%m/%d - %H:%M:%S"
 current_time = datetime.now().astimezone().strftime(DATE_FORMAT)
-local_version = date.fromisoformat("2026-12-24")
+local_version = date.fromisoformat("2026-12-25")
 BANNER_VERSION = f"{URL_LIST[4]} | v.{local_version}"
 
 # Files, path resolution and system directories
@@ -90,9 +90,11 @@ HUMBLE_FILES = (
     "license.txt", "license_es.txt", "testssl_windows.txt",
     "testssl_windows_es.txt", "security_guides.txt",
     "security_guides_es.txt", "security.txt", "owasp_best_practices.txt",
+    "csp_bypasses.txt",
 )
 PATHS = {
     "help_epilog": OS_PATH / HUMBLE_DIRS[1] / HUMBLE_FILES[4],
+    "csp_bypass": OS_PATH / HUMBLE_DIRS[0] / HUMBLE_FILES[18],
     "fingerprint_header": OS_PATH / HUMBLE_DIRS[0] / HUMBLE_FILES[2],
     "html_source": OS_PATH / HUMBLE_DIRS[0] / HUMBLE_FILES[7],
     "insecure_header": OS_PATH / HUMBLE_DIRS[0] / HUMBLE_FILES[6],
@@ -1148,6 +1150,7 @@ def csp_analyze_content(csp_h, csp_dirs_vals, csp_dirs):
         csp_check_ignored(csp_h)
     csp_check_missing(csp_dirs)
     csp_check_broad(csp_dirs_vals)
+    csp_check_bypass(csp_dirs_vals)
     csp_check_insecure(csp_dirs_vals)
     csp_check_eval(csp_dirs_vals)
     csp_check_inline(csp_dirs_vals)
@@ -1227,6 +1230,59 @@ def csp_check_broad(csp_dirs_vals):
     if csp_broad_v:
         csp_print_values(csp_broad_dirs, ("[icsw_h]", "[icsw]", "[icsw_b]"),
                          1, sorted(csp_broad_v))
+
+
+def csp_check_bypass(csp_dirs_vals):
+    """`Content-Security-Policy` header check related to bypassable sources.
+
+    Reports the sources of the directive that governs scripts (`script-src`,
+    or `default-src` without it) whose host serves JSONP endpoints or
+    AngularJS libraries. Browsers ignore those sources with
+    `'strict-dynamic'`, and so does this check.
+
+    ??? note
+        The file associated with this check is [csp_bypasses.txt](https://github.com/rfc-st/humble/blob/master/additional/csp_bypasses.txt){:target="_blank"}.
+    """
+    # Browsers only use the first directive of each name
+    policy = {name: values for name, *values in reversed(csp_dirs_vals)}
+    name = "script-src" if "script-src" in policy else "default-src"
+    values = policy.get(name, [])
+    if "'strict-dynamic'" in values:
+        return
+    if bypass := csp_bypass_sources(values):
+        csp_print_values({name}, ("[icsby_h]", "[icsby]", "[icsby_b]"), 3,
+                         bypass)
+
+
+def csp_bypass_sources(values):
+    """Return the sources of a directive that allow a whole bypassable host.
+
+    A source with a path is left out, and a port does not prevent the match.
+    """
+    hosts = csp_bypass_hosts(unsafe_eval="'unsafe-eval'" in values)
+    return sorted(
+        value for value in values
+        if "/" not in (source := value.rpartition("://")[2].rstrip("/"))
+        and source.partition(":")[0] in hosts)
+
+
+def csp_bypass_hosts(*, unsafe_eval):
+    """Return the hosts of `csp_bypasses.txt` and the wildcards allowing them.
+
+    A policy can allow a listed host without naming it: the sources
+    `*.googleapis.com` and `*.com` both allow `ajax.googleapis.com`. Those
+    wildcard forms are returned along with each host, so that a source of the
+    policy only has to be looked up. The hosts of the section that requires
+    `'unsafe-eval'` are only returned if the directive allows that keyword.
+    """
+    hosts = set()
+    sections = PATHS["csp_bypass"].read_text(encoding="utf8").split("\n[")[1:]
+    for section in sections:
+        title, _, listed = section.partition("]")
+        if unsafe_eval or "'unsafe-eval'" not in title:
+            hosts.update(listed.split())
+    return hosts | {f"*.{host.split('.', depth)[-1]}" for host in hosts
+                    for depth in range(1, host.count(".") + 1)}
 
 
 def csp_check_insecure(csp_dirs_vals):

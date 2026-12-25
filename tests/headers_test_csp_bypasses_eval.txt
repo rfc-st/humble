@@ -1,0 +1,4 @@
+HTTP/2 200
+date: Fri, 25 Dec 2026 17:00:00 GMT
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self' 'unsafe-eval' https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'

@@ -787,6 +787,9 @@
 [icsw_h]
  Content-Security-Policy (Too Permissive Sources)
 
+[icsby_h]
+ Content-Security-Policy (Known Bypasses)
+
 [icsu_h]
  Content-Security-Policy (Unsafe Functionality)
 
@@ -1470,6 +1473,9 @@ HTTP Response Headers
 [icsw]
  And limit permissive sources: 
 
+[icsby]
+ And avoid sources with known bypasses: 
+
 [icsu]
  Avoid 'unsafe-hashes' and move all the logic associated with it to a JavaScript file.
  Ref: https://content-security-policy.com/unsafe-hashes/
@@ -1576,6 +1582,11 @@ HTTP Response Headers
 
 [icsw_b]
  Ref: https://content-security-policy.com/
+
+[icsby_b]
+ They serve JSONP endpoints or AngularJS libraries that let scripts run despite the policy.
+ Use nonces or hashes with 'strict-dynamic' instead of host allowlists.
+ Ref: https://web.dev/articles/strict-csp
 
 [iprag]
  This header is deprecated.
@@ -2603,6 +2614,12 @@ Generator
 
 [test_csp_unsafe_inline]
  verify 'unsafe-inline' is only reported in 'Content-Security-Policy' directives without a nonce or hash.
+
+[test_csp_bypasses]
+ verify the sources with known bypasses of the 'Content-Security-Policy' script directive are reported.
+
+[test_csp_bypasses_eval]
+ verify 'Content-Security-Policy' bypasses honor 'unsafe-eval', the 'default-src' fallback and 'strict-dynamic'.
 
 [test_detailed_analysis]
  verify the completion of a detailed analysis.
