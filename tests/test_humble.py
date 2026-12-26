@@ -184,7 +184,8 @@ TESTSSL_SKIP = pytest.mark.skipif(
     reason="testssl.sh requires a Unix environment (Cygwin, MSYS2 or WSL)")
 
 META_BODY = (
-    b'<html><head><meta http-equiv="Content-Security-Policy" content="'
+    b'<html><head><meta name="description" content="A <script> and a <!--">'
+    b'<meta http-equiv="Content-Security-Policy" content="'
     b"default-src 'self' https://sandbox.example.com; frame-ancestors 'none'; "
     b'report-uri /csp">'
     b'<meta http-equiv="Content-Security-Policy-Report-Only" '
@@ -193,6 +194,8 @@ META_BODY = (
     b'<meta http-equiv="Strict-Transport-Security" content="max-age=31536000">'
     b'<meta http-equiv="X-Frame-Options" content="DENY">'
     b'<!-- <meta http-equiv="Content-Security-Policy" content="sandbox"> -->'
+    b"<script>var tag = '<meta http-equiv=\"Content-Security-Policy\" "
+    b"content=\"sandbox\">';</script>"
     b'<meta http-equiv="X-UA-Compatible" content="IE=7"></head></html>'
 )
 
@@ -1494,7 +1497,8 @@ def test_downgrade_note(capsys):
 def test_csp_meta():
     """Verify the 'Content-Security-Policy' checks of the response body.
 
-    The tag inside an HTML comment, with 'sandbox', is not analyzed.
+    The tags inside an HTML comment and a script, with 'sandbox', are not
+    analyzed; '<script>' and '<!--' inside an attribute hide no tag.
     """
     result = subprocess.run(
         [sys.executable, HUMBLE_MAIN_FILE, "-u",

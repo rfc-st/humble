@@ -53,7 +53,7 @@ Reading aid for the symbols used below:
 | [`RE_PATTERN[26]`](#re_pattern26) | `Content-Security-Policy` lines in the PDF export |
 | [`RE_PATTERN[27]`](#re_pattern27) | Request headers that look like credentials (`-H`) |
 | [`RE_PATTERN[28]`](#re_pattern28) | Parameters of a URL, as `name=value` pairs |
-| [`RE_PATTERN[29]`](#re_pattern29) | HTML comments of the response body |
+| [`RE_PATTERN[29]`](#re_pattern29) | Comments, raw text elements and tags of the response body |
 
 ## Patterns
 
@@ -159,7 +159,7 @@ Reading aid for the symbols used below:
 <meta\s+http-equiv=["\']((?:[^"\'<\n]|["\'](?!\s+content=))*+)["\']\s+content=["\']((?:[^"\'<\n]|["\'](?!\s*/?>))*+)["\']\s*/?>
 ```
 
-- **Needed by:** the main flow of `humble.py`, right after the response is received and only when its body is HTML (it is not inside a function), once its comments are removed with [`RE_PATTERN[29]`](#re_pattern29). Upper and lower case are ignored.
+- **Needed by:** the main flow of `humble.py`, right after the response is received and only when its body is HTML (it is not inside a function), as a part of [`RE_PATTERN[29]`](#re_pattern29). Upper and lower case are ignored.
 - **What it does:** finds each `<meta http-equiv="..." content="...">` tag and keeps two values: the name and the content. Both may use single or double quotes, the content may contain quotes itself (`'self'`), and `http-equiv` must come before `content`. The possessive `*+` keeps the search fast on hostile HTML.
 - **Values it looks for:** headers declared in the page instead of in the response, such as `Content-Security-Policy`, `Content-Security-Policy-Report-Only`, `Content-Type` and `X-UA-Compatible`.
 - **Why `humble` needs it:** browsers honor some of those tags, ignore others and restrict what they may contain, so their values are checked along with the real headers.
@@ -404,14 +404,14 @@ Reading aid for the symbols used below:
 ### RE_PATTERN[29]
 
 ```text
-(?s)<!--(?:-?>|.*?(?:--!?>|$))
+(?is)<!--(?:-?>|.*?(?:--!?>|$))|<(script|style|title|textarea|noscript|template|iframe)(?=[\s/>]).*?(?:</\1[\s/>]|$)|{meta}|<[a-z/](?:=\s*+(?:"[^"]*+(?:"|$)|\'[^\']*+(?:\'|$))|[^>])*+
 ```
 
-- **Needed by:** the main flow of `humble.py`, right after the response is received and only when its body is HTML (it is not inside a function), before [`RE_PATTERN[8]`](#re_pattern8) looks for its `<meta http-equiv>` tags.
-- **What it does:** finds each HTML comment, so it can be removed: from `<!--` to the first `-->` or `--!>`, or to the end of the body if the comment is never closed, as browsers do. `<!-->` and `<!--->` are complete, empty comments. `(?s)` lets `.` match line breaks too, so a comment may span several lines.
-- **Values it looks for:** HTML that was commented out, such as a `<meta http-equiv>` tag that is no longer in use.
-- **Why `humble` needs it:** browsers do not read what is inside a comment, so a tag written there must not be analyzed.
-- **Matches:** `<!-- <meta http-equiv="X-Frame-Options" content="DENY"> -->`, `<!-->`
+- **Needed by:** the main flow of `humble.py`, right after the response is received and only when its body is HTML (it is not inside a function). `{meta}` is replaced with [`RE_PATTERN[8]`](#re_pattern8) before the search.
+- **What it does:** reads the body piece by piece, as a browser does. Each piece is the first of these that fits: a comment, from `<!--` to the first `-->` or `--!>`, or to the end of the body if it is never closed (`<!-->` and `<!--->` are complete, empty comments); a `script`, `style`, `title`, `textarea`, `noscript`, `template` or `iframe` element, from its start tag to its end tag (`\1` is the same name again) or to the end of the body; a `<meta http-equiv>` tag, the only piece whose values are kept; or any other tag, whose quoted attribute values may contain `>`. `(?is)` ignores upper and lower case and lets `.` match line breaks too. The possessive `*+` and the "or the end of the body" alternatives keep the search fast on hostile HTML.
+- **Values it looks for:** the `<meta http-equiv>` tags that are real tags of the page.
+- **Why `humble` needs it:** browsers do not treat as a tag what is written inside a comment, inside those elements or inside an attribute value, so a `<meta http-equiv>` found there must not be analyzed; and a `<script>` or a `<!--` written inside an attribute value must not hide the tags that follow it.
+- **Matches:** `<!-- <meta http-equiv="X-Frame-Options" content="DENY"> -->`, `<script>var tag = '<meta http-equiv="X-Frame-Options" content="DENY">';</script>`, `<meta name="description" content="About <script> tags">`
 
 <br />
 <aside class="md-source-file">
