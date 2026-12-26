@@ -1,0 +1,5 @@
+HTTP/2 200
+date: Sat, 26 Dec 2026 18:00:00 GMT
+content-type: text/html; charset=utf-8
+nel: {"report_to":"default","max_age":31536000}
+report-to: {"group":"default","max_age":31536000,"endpoints":[{"url":"https://example.com/reports"}]}

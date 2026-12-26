@@ -5779,7 +5779,9 @@ if header_eligible("refresh") \
         and any(elem in refresh_header for elem in t_refresh):
     print_details("[irefr_h]", "[irefr]", "d")
 
-print_present("report-to", "[irept_h]", "[irept]", "d")
+# https://developer.chrome.com/blog/reporting-api-migration
+if "report_to" not in headers_l.get("nel", ""):
+    print_present("report-to", "[irept_h]", "[irept]", "d")
 
 report_h = headers_l.get("reporting-endpoints", "")
 if header_eligible("reporting-endpoints") and "http:" in report_h:

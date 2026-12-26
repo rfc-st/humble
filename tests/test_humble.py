@@ -91,7 +91,7 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_history_input_errors]", "[test_request_timeout]",
                  "[test_export_html_titles]", "[test_csp_bypasses]",
                  "[test_csp_bypasses_eval]", "[test_csp_semicolon]",
-                 "[test_meta_ignored]"]
+                 "[test_meta_ignored]", "[test_report_to_nel]"]
 HUMBLE_TESTS_DIR = Path(__file__).parent
 HUMBLE_TEMP_HISTORY = HUMBLE_TESTS_DIR / "analysis_h.txt"
 HUMBLE_TEMP_PREFIX = "humble_"
@@ -139,6 +139,7 @@ HUMBLE_TEST_FILES = {
     "PERFECT_OWASP": "headers_test_perfect_owasp.txt",
     "REDIRECTS": "headers_test_redirects.txt",
     "REPORT_ONLY": "headers_test_report_only.txt",
+    "REPORT_TO_NEL": "headers_test_report_to_nel.txt",
     "UNCOMMON_VALUES": "headers_test_uncommon_values.txt",
     "UNCOMMON_VALUES_HTTP": "headers_test_uncommon_values_http.txt",
     "UNICODE": "headers_test_unicode.txt",
@@ -2084,6 +2085,39 @@ def test_meta_ignored():
     assert "X-Frame-Options (Ignored Header - Response body)" not in output
     assert "Content-Security-Policy (Ignored Directives" not in output
     assert "(Incorrect Value - Response body)" not in output
+
+
+def test_report_to_nel():
+    """Verify 'Report-To' is not reported as deprecated when 'NEL' needs it.
+
+    It is still reported when 'NEL' names no group through 'report_to'.
+    """
+    result = subprocess.run(
+        [sys.executable, HUMBLE_MAIN_FILE, "-u", TEST_URLS[2], "-if",
+         PATHS["REPORT_TO_NEL"]],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = result.stdout + result.stderr
+    assert "Analysis Grade" in output
+    assert "Report-To (Deprecated Header)" not in output
+    result = subprocess.run(
+        [sys.executable, HUMBLE_MAIN_FILE, "-u", TEST_URLS[2], "-if",
+         PATHS["ALL_HEADERS"]],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = result.stdout + result.stderr
+    assert "NEL (Missing Directives)" in output
+    assert "Report-To (Deprecated Header)" in output
 
 
 def test_brief_findings():

@@ -2921,6 +2921,9 @@ Generator
 [test_meta_ignored]
  verify the headers that browsers ignore in the response body are reported, unless skipped.
 
+[test_report_to_nel]
+ verify 'Report-To' is not reported as deprecated when 'NEL' needs it.
+
 [test_brief_findings]
  verify a brief analysis reports findings without their details.
 
