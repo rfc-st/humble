@@ -277,7 +277,7 @@ RE_PATTERN = (
      r"((?i:content-security-policy)[^:]*): (.*)"),
     (r"(?i)^[^:]*(?:auth|credential|key|password|secret|session|token)|"
      r"(?<![\w-])(?=[a-z_-]*\d)[\w-]{20,}"),
-    r"(?<=[?&;#])([^?&;#=]+)=([^?&;#]+)",
+    r"(?<=[?&;#])([^?&;#=]+)=([^?&;#]+)", r"(?s)<!--(?:-?>|.*?(?:--!?>|$))",
 )
 
 
@@ -5155,7 +5155,8 @@ if args.input_file is None:
         process_http_request(proxy, custom_headers)
     )
     if body and is_html:
-        http_equiv = re.findall(RE_PATTERN[8], body, re.IGNORECASE)
+        http_equiv = re.findall(RE_PATTERN[8], re.sub(RE_PATTERN[29], "", body),
+                                re.IGNORECASE)
 
 # An empty header is treated as not sent: it is only reported in section 5.
 headers_l = {header.lower(): value for header, value in headers.items()

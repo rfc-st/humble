@@ -53,6 +53,7 @@ Reading aid for the symbols used below:
 | [`RE_PATTERN[26]`](#re_pattern26) | `Content-Security-Policy` lines in the PDF export |
 | [`RE_PATTERN[27]`](#re_pattern27) | Request headers that look like credentials (`-H`) |
 | [`RE_PATTERN[28]`](#re_pattern28) | Parameters of a URL, as `name=value` pairs |
+| [`RE_PATTERN[29]`](#re_pattern29) | HTML comments of the response body |
 
 ## Patterns
 
@@ -158,7 +159,7 @@ Reading aid for the symbols used below:
 <meta\s+http-equiv=["\']((?:[^"\'<\n]|["\'](?!\s+content=))*+)["\']\s+content=["\']((?:[^"\'<\n]|["\'](?!\s*/?>))*+)["\']\s*/?>
 ```
 
-- **Needed by:** the main flow of `humble.py`, right after the response is received and only when its body is HTML (it is not inside a function). Upper and lower case are ignored.
+- **Needed by:** the main flow of `humble.py`, right after the response is received and only when its body is HTML (it is not inside a function), once its comments are removed with [`RE_PATTERN[29]`](#re_pattern29). Upper and lower case are ignored.
 - **What it does:** finds each `<meta http-equiv="..." content="...">` tag and keeps two values: the name and the content. Both may use single or double quotes, the content may contain quotes itself (`'self'`), and `http-equiv` must come before `content`. The possessive `*+` keeps the search fast on hostile HTML.
 - **Values it looks for:** headers declared in the page instead of in the response, such as `Content-Security-Policy`, `Content-Security-Policy-Report-Only`, `Content-Type` and `X-UA-Compatible`.
 - **Why `humble` needs it:** browsers honor some of those tags, ignore others and restrict what they may contain, so their values are checked along with the real headers.
@@ -399,6 +400,18 @@ Reading aid for the symbols used below:
 - **Values it looks for:** the parameters of a URL: those of its query string (`?page=2&token=abc`), of its path (`;jsessionid=abc`) and of its fragment (`#access_token=abc`).
 - **Why `humble` needs it:** each pair is checked with [`RE_PATTERN[27]`](#re_pattern27) and the values that look like credentials are replaced with `****` in the analysis, its exports and the analysis history file; the request is still made to the URL as typed.
 - **Matches:** `token=abc` in `https://example.com/?page=2&token=abc`
+
+### RE_PATTERN[29]
+
+```text
+(?s)<!--(?:-?>|.*?(?:--!?>|$))
+```
+
+- **Needed by:** the main flow of `humble.py`, right after the response is received and only when its body is HTML (it is not inside a function), before [`RE_PATTERN[8]`](#re_pattern8) looks for its `<meta http-equiv>` tags.
+- **What it does:** finds each HTML comment, so it can be removed: from `<!--` to the first `-->` or `--!>`, or to the end of the body if the comment is never closed, as browsers do. `<!-->` and `<!--->` are complete, empty comments. `(?s)` lets `.` match line breaks too, so a comment may span several lines.
+- **Values it looks for:** HTML that was commented out, such as a `<meta http-equiv>` tag that is no longer in use.
+- **Why `humble` needs it:** browsers do not read what is inside a comment, so a tag written there must not be analyzed.
+- **Matches:** `<!-- <meta http-equiv="X-Frame-Options" content="DENY"> -->`, `<!-->`
 
 <br />
 <aside class="md-source-file">

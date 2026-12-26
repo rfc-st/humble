@@ -192,6 +192,7 @@ META_BODY = (
     b'<meta http-equiv="Content-Type" content="text/html; charset=latin1">'
     b'<meta http-equiv="Strict-Transport-Security" content="max-age=31536000">'
     b'<meta http-equiv="X-Frame-Options" content="DENY">'
+    b'<!-- <meta http-equiv="Content-Security-Policy" content="sandbox"> -->'
     b'<meta http-equiv="X-UA-Compatible" content="IE=7"></head></html>'
 )
 
@@ -1491,7 +1492,10 @@ def test_downgrade_note(capsys):
 
 
 def test_csp_meta():
-    """Verify the 'Content-Security-Policy' checks of the response body."""
+    """Verify the 'Content-Security-Policy' checks of the response body.
+
+    The tag inside an HTML comment, with 'sandbox', is not analyzed.
+    """
     result = subprocess.run(
         [sys.executable, HUMBLE_MAIN_FILE, "-u",
          f"{LOCAL_SERVER_URL}/meta/200"],
