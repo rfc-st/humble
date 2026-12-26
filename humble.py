@@ -5628,7 +5628,7 @@ if header_eligible("content-security-policy"):
     csp_check_values(csp_h, csp_dirs, csp_values)
 
 # https://www.w3.org/TR/CSP3/#meta-element
-if http_equiv:
+if http_equiv and "content-security-policy" not in skip_set:
     csp_meta = [content for name, content in http_equiv
                 if name.casefold() == "content-security-policy"]
     csp_meta_dirs = {directive.split()[0].casefold() for content in csp_meta
@@ -5648,7 +5648,7 @@ if header_eligible("content-type"):
 
 # https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta#charset
 # https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/http-equiv#content-type
-if http_equiv:
+if http_equiv and "content-type" not in skip_set:
     ctype_meta = [content.casefold() for name, content in http_equiv
                   if name.casefold() == "content-type"]
     if ctype_meta and all(" ".join(val.replace(";", "; ").split())
@@ -5933,7 +5933,7 @@ print_present("x-sourcemap", "[ixsrc_h]", "[ixsrc]", "d")
 
 print_present("x-ua-compatible", "[ixuacom_h]", "[ixuacom]", "m")
 
-if http_equiv:
+if http_equiv and "x-ua-compatible" not in skip_set:
     x_ua_meta = [content.casefold() for name, content in http_equiv
                  if "x-ua-compatible" in name.casefold()]
     if x_ua_meta and "ie=edge" not in x_ua_meta:

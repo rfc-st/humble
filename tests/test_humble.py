@@ -2048,7 +2048,8 @@ def test_meta_values():
 def test_meta_ignored():
     """Verify the headers that browsers ignore in the response body.
 
-    They are not reported when skipped via the '-s' option.
+    No check of the response body is reported for a header skipped via the
+    '-s' option.
     """
     result = subprocess.run(
         [sys.executable, HUMBLE_MAIN_FILE, "-u",
@@ -2065,7 +2066,8 @@ def test_meta_ignored():
     assert "X-Frame-Options (Ignored Header - Response body)" in output
     result = subprocess.run(
         [sys.executable, HUMBLE_MAIN_FILE, "-u",
-         f"{LOCAL_SERVER_URL}/meta/200", "-s", "X-Frame-Options"],
+         f"{LOCAL_SERVER_URL}/meta/200", "-s", "X-Frame-Options",
+         "Content-Security-Policy", "Content-Type", "X-UA-Compatible"],
         capture_output=True,
         text=True,
         timeout=15,
@@ -2076,6 +2078,8 @@ def test_meta_ignored():
     output = result.stdout + result.stderr
     assert "Strict-Transport-Security (Ignored Header - Response" in output
     assert "X-Frame-Options (Ignored Header - Response body)" not in output
+    assert "Content-Security-Policy (Ignored Directives" not in output
+    assert "(Incorrect Value - Response body)" not in output
 
 
 def test_brief_findings():
