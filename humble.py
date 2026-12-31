@@ -78,7 +78,7 @@ Reference/Status/", "https://raw.githubusercontent.com/rfc-st/humble/master/\
 humble.py", "https://github.com/rfc-st/humble")
 DATE_FORMAT = "%Y/%m/%d - %H:%M:%S"
 current_time = datetime.now().astimezone().strftime(DATE_FORMAT)
-local_version = date.fromisoformat("2026-12-26")
+local_version = date.fromisoformat("2026-12-31")
 BANNER_VERSION = f"{URL_LIST[4]} | v.{local_version}"
 
 # Files, path resolution and system directories
@@ -4488,24 +4488,37 @@ def parse_input_file(input_source):
     """Parse the headers and values of the last response in the file.
 
     A file can hold several responses, one per redirect (e.g. curl with
-    `--location`); as in a live analysis, the last one is analyzed.
+    `--location`); as in a live analysis, the last one is analyzed. Its
+    headers end at the first blank line, so a body after them is not read,
+    and the '< ' that curl's `--verbose` writes before each line is removed.
+
+    The status line is optional: without it the file is read as a list of
+    headers, where the blank lines and the notes between them are ignored.
 
     Related to `-if` option.
     """
-    input_headers, status_code = {}, 0
-    content = input_source.read()
+    content = ("\n" + input_source.read().lstrip("\ufeff")).replace(
+        "\n< ", "\n")
     status_line, *lines = content[content.rfind("\nHTTP/") + 1:].split("\n")
-    parts = status_line.split()
-    if len(parts) > 1 and parts[1].isdecimal():
-        status_code = int(parts[1][:3])
-    for line in lines:
-        if ":" in line:
-            input_header, input_value = line.strip().split(":", 1)
-            input_headers[sanitize_header_value(input_header.title())] = (
-                sanitize_header_value(input_value.strip()))
+    input_headers = parse_input_headers(
+        takewhile(str.strip, lines) if status_line else lines)
     if not input_headers:
         print_error_detail("[args_inputlines]")
-    return input_headers, status_code
+    parts = status_line.split()
+    if len(parts) > 1 and parts[1].isdecimal():
+        return input_headers, int(parts[1][:3])
+    return input_headers, 0
+
+
+def parse_input_headers(lines):
+    """Return the headers of the lines with a 'name: value' format."""
+    input_headers = {}
+    for line in lines:
+        name, sep, value = line.strip().partition(":")
+        if sep and len(name.split()) == 1:
+            input_headers[sanitize_header_value(name.title())] = (
+                sanitize_header_value(value.strip()))
+    return input_headers
 
 
 def normalize_output_file(filename):

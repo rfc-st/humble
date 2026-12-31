@@ -2804,6 +2804,9 @@ Generator
 [test_input_file_nonexistent]
  verify an error message is displayed for non-existent raw response file.
 
+[test_input_file_verbose]
+ verify the output of curl's '--verbose' option is analyzed as an input file.
+
 [test_input_traversal]
  verify checks are performed to prevent input traversal.
 
@@ -2923,6 +2926,12 @@ Generator
 
 [test_report_to_nel]
  verify 'Report-To' is not reported as deprecated when 'NEL' needs it.
+
+[test_input_file_no_status]
+ verify an input file without a status line is read as a header list.
+
+[test_input_file_body]
+ verify the body of a response in an input file is not parsed.
 
 [test_brief_findings]
  verify a brief analysis reports findings without their details.

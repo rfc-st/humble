@@ -1,0 +1,8 @@
+HTTP/2 200
+content-type: text/html; charset=utf-8
+x-frame-options: DENY
+
+<html><body><pre>
+Empty-In-Body:
+Server: not-a-header
+</pre></body></html>

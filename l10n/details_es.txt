@@ -2781,6 +2781,9 @@ Generador
 [test_input_file_nonexistent]
  verifica que se muestre mensaje de error con un fichero de input inexistente.
 
+[test_input_file_verbose]
+ verifica que la salida de la opción '--verbose' de curl se analice como fichero de entrada.
+
 [test_input_traversal]
  verifica que se realicen comprobaciones básicas sobre 'input traversal'.
 
@@ -2900,6 +2903,12 @@ Generador
 
 [test_report_to_nel]
  verifica que 'Report-To' no se informe como obsoleta cuando 'NEL' la necesita.
+
+[test_input_file_no_status]
+ verifica que un fichero de entrada sin línea de estado se lea como una lista de cabeceras.
+
+[test_input_file_body]
+ verifica que el cuerpo de una respuesta en un fichero de entrada no se analice.
 
 [test_brief_findings]
  verifica que un análisis breve informe de los hallazgos sin sus detalles.

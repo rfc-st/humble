@@ -91,13 +91,15 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_history_input_errors]", "[test_request_timeout]",
                  "[test_export_html_titles]", "[test_csp_bypasses]",
                  "[test_csp_bypasses_eval]", "[test_csp_semicolon]",
-                 "[test_meta_ignored]", "[test_report_to_nel]"]
+                 "[test_meta_ignored]", "[test_report_to_nel]",
+                 "[test_input_file_no_status]", "[test_input_file_body]"]
 HUMBLE_TESTS_DIR = Path(__file__).parent
 HUMBLE_TEMP_HISTORY = HUMBLE_TESTS_DIR / "analysis_h.txt"
 HUMBLE_TEMP_PREFIX = "humble_"
 HUMBLE_TEST_FILES = {
     "CORNER_CASES": "headers_test_corner_cases.txt",
     "ALL_HEADERS": "headers_test_all.txt",
+    "BODY": "headers_test_body.txt",
     "BRACKETS": "headers_test_brackets.txt",
     "MARKDOWN": "headers_test_markdown.txt",
     "PERFECT_CASE": "headers_test_perfect_case.txt",
@@ -135,6 +137,7 @@ HUMBLE_TEST_FILES = {
     "NO_HEADERS": "headers_test_none.txt",
     "NO_VARY_SEARCH": "headers_test_no_vary_search.txt",
     "NO_SEC_HEADERS": "headers_test_nonesecurity.txt",
+    "NO_STATUS": "headers_test_no_status.txt",
     "NONEXISTENT": "headers_test_nonexistent.txt",
     "PERFECT_OWASP": "headers_test_perfect_owasp.txt",
     "REDIRECTS": "headers_test_redirects.txt",
@@ -143,6 +146,7 @@ HUMBLE_TEST_FILES = {
     "UNCOMMON_VALUES": "headers_test_uncommon_values.txt",
     "UNCOMMON_VALUES_HTTP": "headers_test_uncommon_values_http.txt",
     "UNICODE": "headers_test_unicode.txt",
+    "VERBOSE": "headers_test_verbose.txt",
 }
 CSP_FALLBACK_MISSING = ("child-src", "connect-src", "img-src", "object-src",
                         "worker-src")
@@ -469,6 +473,8 @@ TEST_CFGS = {
                                    PATHS["REDIRECTS"]], "Code  : 200"),
     "test_input_file_nonexistent": (["-u", TEST_URLS[2], "-if",
                                      PATHS["NONEXISTENT"]], "found"),
+    "test_input_file_verbose": (["-u", TEST_URLS[2], "-if",
+                                 PATHS["VERBOSE"]], "X-Frame-Options: DENY"),
     "test_input_traversal": (["-u", TEST_URLS[9], "-op",
                               HUMBLE_INPUT_TRAVERSAL], "wrong:"),
     "test_integrity_policy_ignored": (
@@ -2120,6 +2126,47 @@ def test_report_to_nel():
     assert "Report-To (Deprecated Header)" in output
 
 
+def test_input_file_no_status():
+    """Verify an input file without a status line is read as a header list.
+
+    Its first header is kept, its notes are ignored and no status code is
+    reported, as the file does not provide one.
+    """
+    result = subprocess.run(
+        [sys.executable, HUMBLE_MAIN_FILE, "-u", TEST_URLS[2], "-if",
+         PATHS["NO_STATUS"]],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = result.stdout + result.stderr
+    assert "Access-Control-Max-Age: 600" in output
+    assert "X-Frame-Options: DENY" in output
+    assert "Code  :" not in output
+    assert "Hardening Notes" not in output
+
+
+def test_input_file_body():
+    """Verify the body of a response in an input file is not parsed."""
+    result = subprocess.run(
+        [sys.executable, HUMBLE_MAIN_FILE, "-u", TEST_URLS[2], "-if",
+         PATHS["BODY"]],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = result.stdout + result.stderr
+    assert "X-Frame-Options: DENY" in output
+    assert "Empty-In-Body" not in output
+    assert "not-a-header" not in output
+
+
 def test_brief_findings():
     """Verify a brief analysis reports findings without their details."""
     result = subprocess.run(
@@ -2229,7 +2276,7 @@ def cleanup_analysis_history():
         fsync(original_file.fileno())
 
 
-local_version = date.fromisoformat("2026-12-26")
+local_version = date.fromisoformat("2026-12-31")
 parser = ArgumentParser(
     formatter_class=lambda prog: RawDescriptionHelpFormatter(
         prog, max_help_position=34,

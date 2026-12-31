@@ -1,0 +1,6 @@
+access-control-max-age: 600
+content-type: text/html; charset=utf-8
+
+Hardening notes:
+x-content-type-options: nosniff
+x-frame-options: DENY
