@@ -109,7 +109,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 
 ## Quality and security
 
-:heavy_check_mark: Includes over 210 [unit tests](#unit-tests) to help verify it works correctly in your environment; requires <a href="https://pypi.org/project/pytest/" target="_blank">pytest</a> and <a href="https://pypi.org/project/pytest-cov/">pytest-cov</a>.<br />
+:heavy_check_mark: Includes over 220 [unit tests](#unit-tests) to help verify it works correctly in your environment; requires <a href="https://pypi.org/project/pytest/" target="_blank">pytest</a> and <a href="https://pypi.org/project/pytest-cov/">pytest-cov</a>.<br />
 :heavy_check_mark: Classes, functions and regular expressions documented at <a href="https://humble.readthedocs.io/en/latest/" target="_blank">Read the Docs</a>.<br />
 :heavy_check_mark: Code regularly audited with several quality, style and security [tools](#quality-style-and-security-tools).<br />
 :heavy_check_mark: Tested, one by one, on thousands of URLs.<br />
@@ -778,7 +778,7 @@ Each analysis of *humble* reviews the HTTP response headers of a URL in five way
 > And that's **OK**! :smiley: You should **never** blindly trust the results of security tools: there should be further work to decide whether the risk is non-existent, potential or real depending on the analyzed URL (its exposure, environment, etc).
 
 ## Guidelines included to enable security HTTP headers
-* Amazon Web Services, Angular, Apache HTTP Server, Apache Tomcat, ASP.NET Core, Caddy, Cloudflare, Django, Envoy, Flask, Google Cloud, HAProxy, LiteSpeed Web Server, Microsoft Azure, Microsoft Internet Information Services, Netlify, Next.js, Nginx, Node.js, PHP Frameworks, Ruby on Rails, Spring, Traefik Proxy, Vercel and WordPress.
+* Amazon Web Services (AWS), Angular, Apache HTTP Server, Apache Tomcat, ASP.NET Core, Caddy, Cloudflare, Django, Envoy, Flask, Google Cloud (GCP), HAProxy, LiteSpeed Web Server, Microsoft Azure, Microsoft Internet Information Services (IIS), Netlify, Next.js, Nginx, Node.js, PHP Frameworks, Ruby on Rails, Spring, Traefik Proxy, Vercel and WordPress.
 
 ## Further reading
 * Web browsers' experimental features, roadmaps, technology previews and trials:<br />

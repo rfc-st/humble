@@ -511,18 +511,27 @@ def get_guides(args):
 def print_guides_term(args, guide_term):
     """Print the security guidelines related to a term and exit.
 
-    If no title includes the term (e.g. 'list'), the titles of all the
-    guidelines are printed instead; related to `-g` option.
+    If no title includes the term, the titles of all the guidelines or a
+    notice are printed instead; related to `-g` option.
     """
     guides = get_guides(args)
     related = [title for title in guides if guide_term in title.casefold()]
     if not related:
-        print(f"\n{get_detail('[guides_list]', replace=True)}\n")
-        print("\n".join(f" {title}" for title in guides))
+        print_guides_unmatched(guides, guide_term)
     for title in related:
         print(f"\n {STYLE[0]}[{title}]")
         print("  " + guides[title].replace("\n", "\n  "))
     sys.exit(0)
+
+
+def print_guides_unmatched(guides, guide_term):
+    """Print the titles of the guidelines for 'list', or else a notice."""
+    if guide_term == "list":
+        print(f"\n{get_detail('[guides_list]', replace=True)}\n")
+        print("\n".join(f" {title}" for title in guides))
+    else:
+        print(f"\n{get_detail('[guides_zero]', replace=True)} '{guide_term}'."
+              f"\n\n{get_detail('[guides_zero_2]', replace=True)}.\n")
 
 
 def validate_testssl_uri(uri):

@@ -2189,6 +2189,12 @@ Tu versión     :
 [fng_top_2]
  cabeceras del fichero fuente.
 
+[guides_zero]
+ No se han encontrado referencias relacionadas con
+
+[guides_zero_2]
+ Consejo: usa '-g list' para ver los títulos de las referencias disponibles
+
 [guides_list]
  Referencias disponibles; ej. '-g tomcat'
 
@@ -2910,6 +2916,9 @@ Generador
 [test_input_file_body]
  verifica que el cuerpo de una respuesta en un fichero de entrada no se analice.
 
+[test_security_guidelines_zero]
+ verifica que se muestren un aviso y un consejo para un término sin directrices de seguridad.
+
 [test_brief_findings]
  verifica que un análisis breve informe de los hallazgos sin sus detalles.
 
@@ -2944,10 +2953,13 @@ Generador
  verifica que la guía con directrices de seguridad se muestre correctamente.
 
 [test_security_guidelines_list]
- verifica que se muestren los títulos de las directrices de seguridad para un término sin resultados.
+ verifica que se muestren los títulos de las directrices de seguridad con 'list'.
 
 [test_security_guidelines_term]
  verifica que las directrices de seguridad del término 'tomcat' se muestren correctamente.
+
+[test_security_guidelines_acronym]
+ verifica que las directrices de seguridad se muestren para el acrónimo de un título.
 
 [test_server_error_response]
  verifica que se muestre mensaje de error ante códigos de estado HTTP 5xx.

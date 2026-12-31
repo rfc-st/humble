@@ -92,7 +92,8 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_export_html_titles]", "[test_csp_bypasses]",
                  "[test_csp_bypasses_eval]", "[test_csp_semicolon]",
                  "[test_meta_ignored]", "[test_report_to_nel]",
-                 "[test_input_file_no_status]", "[test_input_file_body]"]
+                 "[test_input_file_no_status]", "[test_input_file_body]",
+                 "[test_security_guidelines_zero]"]
 HUMBLE_TESTS_DIR = Path(__file__).parent
 HUMBLE_TEMP_HISTORY = HUMBLE_TESTS_DIR / "analysis_h.txt"
 HUMBLE_TEMP_PREFIX = "humble_"
@@ -560,6 +561,7 @@ TEST_CFGS = {
     "test_security_guidelines_list": (["-g", "list"], "-g tomcat"),
     "test_security_guidelines_term": (["-g", "tomcat"],
                                       "HTTP_Header_Security_Filter"),
+    "test_security_guidelines_acronym": (["-g", "iis"], "(IIS)]"),
     "test_server_error_response": (["-u", f"{LOCAL_SERVER_URL}/status/502"],
                                    "Server"),
     "test_server_error_unusual": (["-u", f"{LOCAL_SERVER_URL}/status/529"],
@@ -2165,6 +2167,26 @@ def test_input_file_body():
     assert "X-Frame-Options: DENY" in output
     assert "Empty-In-Body" not in output
     assert "not-a-header" not in output
+
+
+def test_security_guidelines_zero():
+    """Verify a notice and a tip are displayed for a term without guidelines.
+
+    The titles of the guidelines are not displayed: 'list' is the term for it.
+    """
+    result = subprocess.run(
+        [sys.executable, HUMBLE_MAIN_FILE, "-g", "zzz"],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = result.stdout + result.stderr
+    assert "'zzz'." in output
+    assert "'-g list'" in output
+    assert "Apache Tomcat" not in output
 
 
 def test_brief_findings():

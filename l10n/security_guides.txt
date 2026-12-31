@@ -25,7 +25,7 @@
 
 Guidelines for enabling security HTTP response headers on popular frameworks, servers and services:
 
-[Amazon Web Services]
+[Amazon Web Services (AWS)]
 https://dev.to/slsbytheodo/deliver-perfect-http-security-headers-with-aws-cloudfront-4din
 https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/example_cloudfront_functions_add_security_headers_section.html
 
@@ -61,7 +61,7 @@ https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_conn_man/hea
 [Flask]
 https://flask.palletsprojects.com/en/stable/web-security/
 
-[Google Cloud]
+[Google Cloud (GCP)]
 https://cloud.google.com/cdn/docs/web-security-best-practices
 
 [HAProxy]
@@ -76,7 +76,7 @@ https://docs.litespeedtech.com/lsws/security-headers/
 https://learn.microsoft.com/en-us/azure/frontdoor/front-door-security-headers
 https://neelborghs.com/implement-security-headers-on-azure-application-gateway
 
-[Microsoft Internet Information Services]
+[Microsoft Internet Information Services (IIS)]
 https://geekflare.com/cybersecurity/http-header-implementation/
 https://beaglesecurity.com/blog/article/hardening-server-security-by-implementing-security-headers.html
 

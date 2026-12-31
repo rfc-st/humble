@@ -2188,6 +2188,12 @@ Your version   :
 [fng_top_2]
  headers of the source file.
 
+[guides_zero]
+ No references found related to
+
+[guides_zero_2]
+ Tip: use '-g list' to print the titles of the available references
+
 [guides_list]
  References available; for example, '-g tomcat'
 
@@ -2933,6 +2939,9 @@ Generator
 [test_input_file_body]
  verify the body of a response in an input file is not parsed.
 
+[test_security_guidelines_zero]
+ verify a notice and a tip are displayed for a term without security guidelines.
+
 [test_brief_findings]
  verify a brief analysis reports findings without their details.
 
@@ -2967,10 +2976,13 @@ Generator
  verify the security guidelines guide is displayed in Spanish.
 
 [test_security_guidelines_list]
- verify the titles of the security guidelines are displayed for a term without results.
+ verify the titles of the security guidelines are displayed with 'list'.
 
 [test_security_guidelines_term]
  verify the security guidelines are displayed for a specific term.
+
+[test_security_guidelines_acronym]
+ verify the security guidelines are displayed for the acronym of a title.
 
 [test_server_error_response]
  verify an error message is displayed for HTTP 5xx status codes.
