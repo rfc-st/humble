@@ -699,6 +699,7 @@ HELPER_CASES = (
     ("format_md_info", ("humble",), "\nhumble\n"),
     ("format_md_link", ("https://a.com/(b)", "Ref"),
      "Ref: https&#58;//a.com/(b)"),
+    ("get_analysis_ip", (f"http://{'a' * 64}.test/",), None),
     ("get_skipped_unsupported_headers", (["x\x1b]0;h"], set(), []),
      (["x\\x1b]0;h"], [])),
     ("mask_proxy_credentials", ("http://user:pass@a.com:8080",),

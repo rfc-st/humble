@@ -4295,7 +4295,7 @@ def get_analysis_ip(final_url):
     """
     try:
         return getaddrinfo(urlparse(final_url).hostname, None)[0][4][0]
-    except (OSError, TypeError):
+    except (OSError, TypeError, UnicodeError):
         return None
 
 
