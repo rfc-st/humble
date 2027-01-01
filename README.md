@@ -457,10 +457,11 @@ $ sudo apt install --only-upgrade humble
 (Linux)   $ python3 humble.py
 (macOS)   $ python3 humble.py
 
-usage: humble.py [-h] [-a] [-b] [-c] [-cicd [GRADE]] [-df] [-e [TESTSSL_PATH ...]] [-f [FINGERPRINT_TERM]] [-g [GUIDE_TERM]] [-grd] [-H REQUEST_HEADER] [-if INPUT_FILE] [-l {es}] [-lic]
-                 [-o {all,csv,html,json,md,pdf,txt,xlsx,xml}] [-of OUTPUT_FILE] [-op OUTPUT_PATH] [-p PROXY] [-r] [-s [SKIP_HEADERS ...]] [-u URL] [-ua USER_AGENT] [-v]
+usage: humble.py [-h] [-a] [-b] [-c] [-cicd [GRADE]] [-df] [-e [TESTSSL_PATH ...]] [-f [FINGERPRINT_TERM]] [-g [GUIDE_TERM]] [-grd] [-H REQUEST_HEADER] [-if INPUT_FILE]
+                 [-l {es}] [-lic] [-o {all,csv,html,json,md,pdf,txt,xlsx,xml}] [-of OUTPUT_FILE] [-op OUTPUT_PATH] [-p PROXY] [-r] [-s [SKIP_HEADERS ...]] [-u URL]
+                 [-ua USER_AGENT] [-v]
 
-'humble' (HTTP Headers Analyzer) | https://github.com/rfc-st/humble | v.2026-12-20
+'humble' (HTTP Headers Analyzer) | https://github.com/rfc-st/humble | v.2027-01-01
 
 options:
   -h, --help                                  show this help message and exit
@@ -838,5 +839,5 @@ Thanks for downloading _humble_, for trying it and for your time!
 
 ## License
 
-MIT © 2020-2026 Rafa 'Bluesman' Faura (rafael.fcucalon@gmail.com)<br/>
+MIT © 2020-2027 Rafa 'Bluesman' Faura (rafael.fcucalon@gmail.com)<br/>
 Original Creator - Rafa 'Bluesman' Faura (rafael.fcucalon@gmail.com)
