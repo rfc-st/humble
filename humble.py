@@ -343,7 +343,7 @@ def check_proxy_url(proxy_host, proxy_port, timeout, failed_proxy):
     try:
         with create_connection((proxy_host, proxy_port), timeout=timeout):
             pass
-    except OSError:
+    except (OSError, UnicodeError):
         failed_proxy.set()
 
 

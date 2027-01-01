@@ -1173,6 +1173,8 @@ def test_proxy_wrong():
     run_test(["-u", TEST_URLS[9], "-p", "http://[::1"], "Invalid proxy format")
     run_test(["-u", TEST_URLS[9], "-p", "http://127.0.0.1:test"],
              "Invalid proxy port")
+    run_test(["-u", TEST_URLS[9], "-p", f"http://{'a' * 64}.test:8080"],
+             "Proxy not reachable")
 
 
 def test_skip_file(tmp_path, monkeypatch):
