@@ -93,7 +93,8 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_csp_bypasses_eval]", "[test_csp_semicolon]",
                  "[test_meta_ignored]", "[test_report_to_nel]",
                  "[test_input_file_no_status]", "[test_input_file_body]",
-                 "[test_security_guidelines_zero]", "[test_export_html_dark]"]
+                 "[test_security_guidelines_zero]", "[test_export_html_dark]",
+                 "[test_export_html_main]"]
 HUMBLE_TESTS_DIR = Path(__file__).parent
 HUMBLE_TEMP_HISTORY = HUMBLE_TESTS_DIR / "analysis_h.txt"
 HUMBLE_TEMP_PREFIX = "humble_"
@@ -1783,6 +1784,15 @@ def test_export_html_dark(tmp_path):
               "-op", tmp_path, "-of", "humble_dark"], "saved")
     content = (tmp_path / "humble_dark.html").read_text(encoding="utf-8")
     assert "@media screen and (prefers-color-scheme: dark)" in content
+
+
+def test_export_html_main(tmp_path):
+    """Verify a HTML export holds all its content in a main landmark."""
+    run_test(["-u", TEST_URLS[2], "-if", PATHS["SECURE_SESSION"], "-o", "html",
+              "-op", tmp_path, "-of", "humble_main"], "saved")
+    content = (tmp_path / "humble_main.html").read_text(encoding="utf-8")
+    assert "</head><body><main><pre>" in content
+    assert content.endswith("</main></body></html>")
 
 
 def test_export_pdf_markers(tmp_path):

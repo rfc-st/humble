@@ -2592,6 +2592,9 @@ Generador
 [test_export_filename]
  verifica que el nombre de un fichero exportado no conserve caracteres de ruta tomados de la URL.
 
+[test_export_html_main]
+ verifica que al exportar a HTML todo el contenido quede dentro de un elemento 'main'.
+
 [test_export_html_scheme]
  verifica que al exportar a HTML solo se enlacen las URL con esquema 'http' o 'https'.
 

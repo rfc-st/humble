@@ -200,7 +200,7 @@ HTML_TAGS = (
     "</span>", '<span class="ok">',
     "</pre><div><details open><summary><strong>", "</strong></summary><pre>",
     'class="ko"', '    class="ko"', "<br>", "</pre></details></div><pre>",
-    "</pre><br></body></html>", "<strong>", "</strong>",
+    "</pre><br></main></body></html>", "<strong>", "</strong>",
     '&nbsp;<font color="', "</font><br><br>", "</font>", '<font color="',
     '<span class="line">',
 )
@@ -3773,7 +3773,7 @@ def generate_html():
                     "humble_URL": URL_LIST[4],
                     "humble_local_v": local_version,
                     "URL_analyzed": escape(URL),
-                    "html_body": "<body><pre>"}
+                    "html_body": "<body><main><pre>"}
     html_final = StringIO()
     html_final.write(Template(html_shell).substitute(html_replace))
     return html_final

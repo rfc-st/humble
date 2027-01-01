@@ -109,7 +109,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 
 ## Quality and security
 
-:heavy_check_mark: Includes over 220 [unit tests](#unit-tests) to help verify it works correctly in your environment; requires <a href="https://pypi.org/project/pytest/" target="_blank">pytest</a> and <a href="https://pypi.org/project/pytest-cov/">pytest-cov</a>.<br />
+:heavy_check_mark: Includes over 230 [unit tests](#unit-tests) to help verify it works correctly in your environment; requires <a href="https://pypi.org/project/pytest/" target="_blank">pytest</a> and <a href="https://pypi.org/project/pytest-cov/">pytest-cov</a>.<br />
 :heavy_check_mark: Classes, functions and regular expressions documented at <a href="https://humble.readthedocs.io/en/latest/" target="_blank">Read the Docs</a>.<br />
 :heavy_check_mark: Code regularly audited with several quality, style and security [tools](#quality-style-and-security-tools).<br />
 :heavy_check_mark: Tested, one by one, on thousands of URLs.<br />
@@ -736,7 +736,7 @@ And is regularly audited manually using the following tools (for each of them, I
 - <a href="https://github.com/jendrikseipp/vulture" target="_blank">vulture</a>: `vulture --min-confidence 60 humble.py`
 - <a href="https://github.com/zizmorcore/zizmor" target="_blank">zizmor</a>: `zizmor --no-progress --persona pedantic --gh-token "$(gh auth token)" .`
 
-<a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/20261223_2113_audit-report.html">Example</a> of one of these audits.
+<a href="https://htmlpreview.github.io/?https://github.com/rfc-st/humble/blob/master/samples/20270101_1843_audit-report.html">Example</a> of one of these audits.
 
 ## AI-assisted review
 
