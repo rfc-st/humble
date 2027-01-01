@@ -2597,6 +2597,9 @@ Generator
 [test_export_json_brackets]
  verify a JSON export keeps a header value ending in ']' inside its section, and the quotes of a quoted one.
 
+[test_export_html_dark]
+ verify a HTML export has a dark color scheme for screens set to dark.
+
 [test_export_html_info]
  verify a HTML export aligns and links the lines of the '[0. Info]' section.
 
