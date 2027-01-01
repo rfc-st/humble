@@ -1121,7 +1121,7 @@ def test_unsupported_python_version(capsys):
 
 
 def test_updates_error(capsys):
-    """Verify an error message is displayed if the GitHub update check fails.
+    """Verify the local version and an error if the update check fails.
 
     Either the request fails or its response has no version date.
     """
@@ -1130,16 +1130,17 @@ def test_updates_error(capsys):
     humble_module.l10n_main = l10n_main
     humble_module.l10n_map = l10n_map
     humble_module.args = args
-    with patch("requests.get", side_effect=RequestException):
+    with patch("requests.get",
+               side_effect=(RequestException, MagicMock(text="humble"))):
         with pytest.raises(SystemExit) as wrapped_exit:
             humble_module.check_updates(date(2026, 1, 1))
         assert wrapped_exit.value.code == 1
-    captured = capsys.readouterr()
-    assert ASSERT_STR[0] in captured.out.lower()
-    with patch("requests.get", return_value=MagicMock(text="humble")), \
-            pytest.raises(SystemExit):
-        humble_module.get_github_version()
-    assert ASSERT_STR[0] in capsys.readouterr().out.lower()
+        request_failed = capsys.readouterr().out
+        with pytest.raises(SystemExit):
+            humble_module.check_updates(date(2026, 1, 1))
+    assert request_failed == capsys.readouterr().out
+    assert "2026-01-01" in request_failed
+    assert ASSERT_STR[0] in request_failed.lower()
 
 
 def test_missing_arguments():

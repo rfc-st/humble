@@ -2166,7 +2166,7 @@ Tu versión     :
  Comprueba las actualizaciones en https://github.com/rfc-st/humble/
 
 [update_error]
- Hubo un error al comprobar si usas la versión más reciente; espera unos minutos y vuelve a intentarlo.
+ Hubo un error al comprobar la última versión en GitHub; revisa tu conexión a Internet o vuelve a intentarlo en unos minutos.
 
 [fng_stats]
  Estadísticas de huella digital por cabeceras
@@ -3034,7 +3034,7 @@ Generador
  verifica que la lógica para comprobar actualizaciones funcione correctamente.
 
 [test_updates_error]
- verifica que se muestre un error cuando falle la comprobación de actualizaciones.
+ verifica que se muestren la versión local y un error cuando falle la comprobación de actualizaciones.
 
 [test_url_empty]
  verifica que se muestre un error para una URL vacía.

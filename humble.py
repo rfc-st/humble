@@ -358,7 +358,7 @@ def get_github_version():
     github_response.raise_for_status()
     github_repo = github_response.text
     if (github_match := re.search(RE_PATTERN[4], github_repo)) is None:
-        print_error_detail("[update_error]")
+        raise ValueError
     return date.fromisoformat(github_match.group())
 
 
@@ -376,6 +376,8 @@ def check_updates(local_version):
         days_diff = (github_version - local_version).days
         check_updates_diff(days_diff, github_version, local_version)
     except (requests.exceptions.RequestException, ValueError):
+        print(f"\n{STYLE[0]} {get_detail('[humble_local]', replace=True)} "
+              f"{local_version}{STYLE[4]}")
         print_error_detail("[update_error]")
     sys.exit(0)
 

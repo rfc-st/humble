@@ -2165,7 +2165,7 @@ Your version   :
  Check for updates at https://github.com/rfc-st/humble/
 
 [update_error]
- There was an error checking if you are using the latest version; wait a few minutes and try again.
+ There was an error checking the latest version on GitHub; check your Internet connection or try again in a few minutes.
 
 [fng_stats]
  HTTP fingerprint headers statistics
@@ -3057,7 +3057,7 @@ Generator
  verify the functionality of checking for updates.
 
 [test_updates_error]
- verify an error is displayed when the update check fails.
+ verify the local version and an error are displayed when the update check fails.
 
 [test_url_empty]
  verify an error is displayed for an empty URL.
