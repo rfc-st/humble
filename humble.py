@@ -4394,7 +4394,7 @@ def print_owasp_missing(header_dict):
         print(f"{STYLE[10]}  {get_detail(DIR_MSG[2])}{STYLE[5]}", end="")
     for header in missing_owasp:
         prefix = "(*) " if header == "Permissions-Policy" else ""
-        print(f"{STYLE[1]}  {prefix}{header}{STYLE[5]}")
+        print(f"{STYLE[1]}  {prefix}{header}{STYLE[4]}: {header_dict[header]}")
     return missing_owasp
 
 

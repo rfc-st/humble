@@ -2864,6 +2864,9 @@ Generator
 [test_owasp_compliance_info]
  verify the labels of the OWASP 'Secure Headers Project' compliance overview are aligned.
 
+[test_owasp_missing_values]
+ verify the OWASP 'Secure Headers Project' compliance check displays the recommended value of each missing header.
+
 [test_owasp_perfect_compliance]
  verify the results of a perfect OWASP 'Secure Headers Project' compliance check are displayed.
 
