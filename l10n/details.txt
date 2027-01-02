@@ -2633,6 +2633,9 @@ Generator
 [test_export_xlsx_hostile]
  verify a XLSX export keeps link-like and formula-like header lines inert.
 
+[test_export_xlsx_long_value]
+ verify a XLSX export cuts a value longer than a cell can hold.
+
 [test_downgrade_note]
  verify the note about HTTPS to HTTP downgrades in the redirect chain.
 

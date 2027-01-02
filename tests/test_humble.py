@@ -77,11 +77,11 @@ EXTENDED_TAGS = ["[test_python_version]", "[test_missing_arguments]",
                  "[test_csp_report_only]", "[test_permissions_report_only]",
                  "[test_request_unhandled_exception]", "[test_csp_meta]",
                  "[test_downgrade_note]", "[test_export_md_hostile]",
-                 "[test_export_xlsx_hostile]", "[test_export_html_info]",
-                 "[test_export_pdf_info]", "[test_export_txt_info]",
-                 "[test_export_path_kept]", "[test_export_filename]",
-                 "[test_export_html_scheme]", "[test_export_pdf_markers]",
-                 "[test_credentials_downgrade]",
+                 "[test_export_xlsx_hostile]", "[test_export_xlsx_long_value]",
+                 "[test_export_html_info]", "[test_export_pdf_info]",
+                 "[test_export_txt_info]", "[test_export_path_kept]",
+                 "[test_export_filename]", "[test_export_html_scheme]",
+                 "[test_export_pdf_markers]", "[test_credentials_downgrade]",
                  "[test_credentials_cookie_redirect]", "[test_netrc_ignored]",
                  "[test_request_headers_redirect]",
                  "[test_request_headers_masked]", "[test_clean_values]",
@@ -1706,6 +1706,19 @@ def test_export_xlsx_hostile(tmp_path):
     assert b"<f>" not in sheet
     assert "external: \\\\evil.example" in strings
     assert "mailto: humble@evil.example" in strings
+
+
+def test_export_xlsx_long_value(tmp_path):
+    """Verify a XLSX export cuts a value longer than a cell can hold."""
+    headers = tmp_path / "headers.txt"
+    headers.write_text(f"HTTP/2 200\nserver: {'a' * 140000}\n",
+                       encoding="utf-8")
+    run_test(["-u", TEST_URLS[2], "-if", headers, "-o", "xlsx", "-op",
+              tmp_path, "-of", "humble_long"], "saved")
+    with ZipFile(tmp_path / "humble_long.xlsx") as xlsx:
+        strings = xlsx.read("xl/sharedStrings.xml").decode()
+    assert "a" * 32700 in strings
+    assert "a" * 32768 not in strings
 
 
 def test_export_html_info(tmp_path):

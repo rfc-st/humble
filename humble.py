@@ -178,6 +178,7 @@ SECTION_V = (
 # Export formats, structs and parsing logic
 CSV_SECTION = ("0section", "0headers", "1enabled", "2missing", "3fingerprint",
                "4depinsecure", "5empty", "6compat", "7result")
+CSV_FIELD_LIMIT = 2**31 - 1
 DTD_CONTENT = """<!ELEMENT analysis (section+)>
 <!ATTLIST analysis version CDATA #REQUIRED>
 <!ATTLIST analysis generated CDATA #REQUIRED>
@@ -3151,6 +3152,7 @@ def set_xlsx_format(fmts, col_wd, final_filename, worksheet):
         by sanitizing potentially dangerous values.
     """
     prev_section = None
+    defusedcsv_logic.field_size_limit(CSV_FIELD_LIMIT)
     with Path(final_filename).open(encoding="utf-8", newline="") as csv_final:
         for row_index, row_data in enumerate(
                 defusedcsv_logic.reader(csv_final)):
