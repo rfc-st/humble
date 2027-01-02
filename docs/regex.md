@@ -28,7 +28,7 @@ Reading aid for the symbols used below:
 | [`RE_PATTERN[1]`](#re_pattern1) | IP addresses in `Content-Security-Policy` |
 | [`RE_PATTERN[2]`](#re_pattern2) | Path traversal in `-of` and `-op` |
 | [`RE_PATTERN[3]`](#re_pattern3) | Services of the fingerprint statistics (`-f`) |
-| [`RE_PATTERN[4]`](#re_pattern4) | Date of the latest version (`-v`) |
+| [`RE_PATTERN[4]`](#re_pattern4) | Date of the latest version (`-v`) and of the closing line of `testssl.sh` (`-e`) |
 | [`RE_PATTERN[5]`](#re_pattern5) | Section titles of an analysis (`-o json`, `-o xml`) |
 | [`RE_PATTERN[6]`](#re_pattern6) | Quoted nonces in `Content-Security-Policy` |
 | [`RE_PATTERN[7]`](#re_pattern7) | Response header names in the PDF export |
@@ -111,11 +111,11 @@ Reading aid for the symbols used below:
 \d{4}-\d{2}-\d{2}
 ```
 
-- **Needed by:** [`get_github_version`][humble.get_github_version] (`-v` option).
+- **Needed by:** [`get_github_version`][humble.get_github_version] (`-v` option) and [`testssl_analysis`][humble.testssl_analysis] (`-e` option), where it follows the text ` Done `.
 - **What it does:** finds the first text shaped like `YYYY-MM-DD`: four digits, a hyphen, two digits, a hyphen and two digits.
-- **Values it looks for:** the date that identifies a version of `humble`, read from the copy of `humble.py` published in the repository.
-- **Why `humble` needs it:** that date is compared with the local one to tell whether a newer version is available.
-- **Matches:** `local_version = date.fromisoformat("2026-11-28")`
+- **Values it looks for:** the date that identifies a version of `humble`, read from the copy of `humble.py` published in the repository; and the date that `testssl.sh` prints in its closing line.
+- **Why `humble` needs it:** the first date is compared with the local one to tell whether a newer version is available; the second one tells the closing line of `testssl.sh`, where the analysis ends, from a value sent by the server that contains the word `Done`.
+- **Matches:** `local_version = date.fromisoformat("2026-11-28")`, ` Done 2027-01-02 18:56:18 (UTC offset: +0100) [  41s] -->> 216.58.206.14:443 (google.com) <<--`
 
 ### RE_PATTERN[5]
 

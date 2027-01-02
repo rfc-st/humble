@@ -33,7 +33,7 @@ Para ejecutar un análisis SSL/TLS en Windows con 'testssl' tienes tres opciones
 - Ejecuta el fichero del paso anterior, seleccionando los paquetes que desees (incluye en la selección el paquete 'bash')
 - Ejecuta Cygwin Terminal
 - Cambia al directorio donde esté 'testssl.sh' (primer paso) y ejecuta el análisis con 'bash':
--- Ej. bash testssl.sh -f -g -p -U -s --hints https://www.spacex.com
+-- Ej. bash testssl.sh -f -g -p -U -s -S --hints https://www.spacex.com
 
 [Opción: MSYS2]
 
@@ -42,7 +42,7 @@ Para ejecutar un análisis SSL/TLS en Windows con 'testssl' tienes tres opciones
 - Ejecuta el fichero del paso anterior
 - Ejecuta MSYS2 MinGW 64-bit terminal
 - Cambia al directorio donde esté 'testssl.sh' (primer paso) y ejecuta el análisis con 'bash':
--- Ej. bash testssl.sh -f -g -p -U -s --hints https://www.spacex.com
+-- Ej. bash testssl.sh -f -g -p -U -s -S --hints https://www.spacex.com
 
 [Opción: WSL (Subsistema de Windows para Linux)]
 
@@ -50,4 +50,4 @@ Para ejecutar un análisis SSL/TLS en Windows con 'testssl' tienes tres opciones
 - Revisa las indicaciones sobre WSL de https://learn.microsoft.com/en-us/windows/wsl/install
 - Ejecuta la distribución Linux desde el menú 'Inicio' o ejecuta 'wsl' desde el símbolo del sistema
 - Cambia al directorio donde esté 'testssl.sh' (primer paso) y ejecuta el análisis con 'bash':
--- Ej. bash testssl.sh -f -g -p -U -s --hints https://www.spacex.com
+-- Ej. bash testssl.sh -f -g -p -U -s -S --hints https://www.spacex.com

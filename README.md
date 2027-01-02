@@ -168,6 +168,7 @@ From source code, or for more options: [Docker](#installation--maintenance-docke
 > - `-p`: checks the availability of SSL/TLS protocols
 > - `-U`: tests all vulnerabilities, like Heartbleed, ROBOT and sweet32
 > - `-s`: tests lists of cipher suites/categories by strength
+> - `-S`: displays the server's default picks and certificate info
 > - `--hints`: (available in the future) give hints how to fix a finding
 
 <p></p>

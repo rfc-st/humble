@@ -178,6 +178,7 @@ SECTION_V = (
 # Export formats, structs and parsing logic
 CSV_SECTION = ("0section", "0headers", "1enabled", "2missing", "3fingerprint",
                "4depinsecure", "5empty", "6compat", "7result")
+# Largest positive field limit shared by 32-bit and 64-bit CPython
 CSV_FIELD_LIMIT = 2**31 - 1
 DTD_CONTENT = """<!ELEMENT analysis (section+)>
 <!ATTLIST analysis version CDATA #REQUIRED>
@@ -252,7 +253,7 @@ STYLE = (
     f"(humble_sec_style){Fore.GREEN}", "(humble_sec_style)",
     f"{Style.RESET_ALL}{Fore.RESET}", Fore.GREEN,
 )
-TESTSSL_OPTIONS = ("-f", "-g", "-p", "-U", "-s", "--hints")
+TESTSSL_OPTIONS = ("-f", "-g", "-p", "-U", "-s", "-S", "--hints")
 
 # Regular expressions patterns
 # https://humble.readthedocs.io/en/latest/regex.html
@@ -571,6 +572,7 @@ def testssl_command(testssl_temp_path, uri, *, accepted):
         - `-p`: checks the availability of SSL/TLS protocols
         - `-U`: tests all vulnerabilities, like Heartbleed, ROBOT and sweet32
         - `-s`: tests lists of cipher suites/categories by strength
+        - `-S`: displays the server's default picks and certificate info
         - `--hints`: (available in the future) give hints how to fix a finding
 
         Check the testssl.sh [documentation](https://testssl.sh/doc/testssl.1.html){:target="_blank"}
@@ -611,6 +613,10 @@ def testssl_prompt_accepted():
 def testssl_analysis(testssl_cmd):
     """Run TLS/SSL analysis with testssl.sh, related to `-e` option.
 
+    The analysis ends at the closing line of `testssl.sh`, the one that
+    starts with ' Done ' and a date: the word 'Done' alone can also be part
+    of a value sent by the server.
+
     ??? note
         This function is safe from injection: `shell=True` is not used,
         arguments are passed as a list and `testssl.sh` options are defined in
@@ -622,7 +628,7 @@ def testssl_analysis(testssl_cmd):
                    text=True) as process:  # false-positive
             for ln in iter(process.stdout.readline, ""):
                 print(ln, end="")
-                if "Done" in ln:
+                if re.match(rf"(?:\x1b\[[\d;]*m)* Done {RE_PATTERN[4]} ", ln):
                     process.terminate()
                     break
     except (OSError, ValueError):

@@ -628,7 +628,7 @@ TEST_CFGS = {
 }
 
 TESTSSL_CMD = ["/non_existant_home_for_humble_test/testssl.sh", "-f", "-g",
-               "-p", "-U", "-s", "--hints", "https://google.com"]
+               "-p", "-U", "-s", "-S", "--hints", "https://google.com"]
 
 SANITIZE_CASES = {
     "PHP\x1b[2K\x1b[32m[OK]\x1b[0m": "PHP\\x1b[2K\\x1b[32m[OK]\\x1b[0m",
@@ -963,9 +963,9 @@ def test_testssl_command_accepted(capsys, tmp_path):
 def test_testssl_analysis(capsys):
     """Verify the streamed `testssl.sh` output stops upon completion.
 
-    The mocked process emits a line containing 'Done'; the loop must
-    print up to that line, terminate the process and never read past
-    it.
+    The mocked process emits a result with the word 'Done', as sent by a
+    server, and then the closing line; the loop must print up to the
+    closing line, terminate the process and never read past it.
     """
     with suppress(SystemExit):
         _spec.loader.exec_module(humble_module)
@@ -973,13 +973,17 @@ def test_testssl_analysis(capsys):
     humble_module.l10n_map = l10n_map
     mock_process = MagicMock()
     mock_process.stdout.readline.side_effect = [
-        "Testing protocols\n", "Done\n", "never printed\n", ""]
+        ' BREACH (CVE-2013-3587) "Done" HTTP compression detected.\n',
+        " POODLE, SSL (CVE-2014-3566) not vulnerable (OK)\n",
+        "\x1b[7m Done 2027-01-02 18:56:18 [  41s] -->> 127.0.0.1:443\n",
+        "never printed\n", ""]
     with patch.object(humble_module, "Popen") as mock_popen:
         mock_popen.return_value.__enter__.return_value = mock_process
         humble_module.testssl_analysis(TESTSSL_CMD)
     mock_process.terminate.assert_called_once()
     output = capsys.readouterr().out
-    assert "Done" in output
+    assert "POODLE" in output
+    assert "-->>" in output
     assert "never printed" not in output
 
 
