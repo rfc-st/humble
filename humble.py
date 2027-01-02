@@ -78,7 +78,7 @@ Reference/Status/", "https://raw.githubusercontent.com/rfc-st/humble/master/\
 humble.py", "https://github.com/rfc-st/humble")
 DATE_FORMAT = "%Y/%m/%d - %H:%M:%S"
 current_time = datetime.now().astimezone().strftime(DATE_FORMAT)
-local_version = date.fromisoformat("2027-01-01")
+local_version = date.fromisoformat("2027-01-02")
 BANNER_VERSION = f"{URL_LIST[4]} | v.{local_version}"
 
 # Files, path resolution and system directories
@@ -244,7 +244,7 @@ PERM_KEY_FIRST = frozenset(f"{ascii_lowercase}*")
 PERM_STRING_CHARS = frozenset(map(chr, range(0x20, 0x7F))) - {'"', "\\"}
 PERM_TOKEN_CHARS = frozenset(f"!#$%&'*+-.^_`|~:/{ascii_letters}{digits}")
 SECONDS_BOUNDS = (86400, 31536000)
-SLICE_INT = (30, 43, 25, 24, -4, -5, 46, 31, 6, 21, 10, 4, 22)
+SLICE_INT = (30, 46, 25, 24, -4, -5, 46, 31, 6, 21, 10, 4, 22)
 STYLE = (
     Style.BRIGHT, f"{Style.BRIGHT}{Fore.RED}", Fore.CYAN, Style.NORMAL,
     Style.RESET_ALL, Fore.RESET, "(humble_pdf_style)",
